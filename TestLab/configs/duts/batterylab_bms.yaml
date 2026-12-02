@@ -1,0 +1,131 @@
+# BatteryLab BMS（BQ76922 采集保护板）规格
+#
+# 来源：
+#   BatteryLab/configs/battery_system.yaml
+#   BatteryLab/configs/protection_config.yaml
+#   BatteryLab/configs/afe_config.yaml
+#   BatteryLab/configs/current_sensing.yaml
+#   BatteryLab/configs/ntc_config.yaml
+#   BatteryLab/configs/sensing_tolerances.yaml
+#   BatteryLab/docs/stage2/03_Analog_Accuracy_Report.md
+#
+# 边界：保护阈值与采集链路均为教学设计值；AFE 直采精度只有 Datasheet 值，
+# 没有硬件实测。BMS 不是稳压电源，output 段描述的是电池组输出通路。
+
+id: batterylab_bms
+name: BatteryLab 3S1P BMS 采集保护板（BQ76922）
+project: BatteryLab
+family: bms
+
+source:
+  evidence_level: project_assumption
+  hardware_verified: false
+  spec_files:
+    - BatteryLab/configs/battery_system.yaml
+    - BatteryLab/configs/protection_config.yaml
+    - BatteryLab/configs/afe_config.yaml
+    - BatteryLab/configs/current_sensing.yaml
+    - BatteryLab/configs/ntc_config.yaml
+    - BatteryLab/configs/sensing_tolerances.yaml
+    - BatteryLab/docs/stage2/03_Analog_Accuracy_Report.md
+  verification_refs:
+    - BatteryLab/docs/stage2/07_Board_Test_Plan.md
+    - BatteryLab/docs/stage2/09_Fault_Verification_Report.md
+    - BatteryLab/docs/stage2/11_KiCad10_API_Compatibility_and_V3_Closure.md
+    - BatteryLab/results/stage2/kicad_api_regression.json
+    - BatteryLab/hardware/eda/BatteryLab_BMS_V3/release/routing_metrics.json
+  pcb_version: V3
+  pcb_status: "BMS V3: 361 走线 / 63 过孔 / DRC 0 error / 0 unconnected；NOT APPROVED FOR MANUFACTURING"
+
+input:
+  min_v: 9.0
+  nominal_v: 11.1
+  max_v: 12.6
+
+output:
+  min_v: 9.0
+  nominal_v: 11.1
+  max_v: 12.6
+  rated_current_a: 2.0
+  max_current_a: 4.0
+
+protection:
+  series_cells: 3
+  cell_overvoltage_trip_v: 4.25
+  cell_overvoltage_release_v: 4.15
+  cell_undervoltage_trip_v: 2.80
+  cell_undervoltage_release_v: 3.00
+  charge_overcurrent_trip_a: 1.50
+  charge_overcurrent_release_a: 1.30
+  discharge_overcurrent_trip_a: 4.00
+  discharge_overcurrent_release_a: 3.60
+  short_circuit_trip_a: 8.00
+  short_circuit_release_a: 6.00
+  over_temperature_trip_c: 65.0
+  over_temperature_release_c: 55.0
+  charge_temperature_min_c: 0.0
+  charge_temperature_max_c: 45.0
+  discharge_temperature_min_c: -20.0
+  discharge_temperature_max_c: 60.0
+  delays_s:
+    overvoltage: 0.050
+    undervoltage: 0.100
+    charge_overcurrent: 0.500
+    discharge_overcurrent: 0.200
+    short_circuit: 0.005
+    over_temperature: 2.000
+  source: "BatteryLab/configs/protection_config.yaml"
+
+thermal:
+  operating_min_c: -20.0
+  operating_max_c: 60.0
+  over_temperature_trip_c: 65.0
+  max_junction_c: 125.0
+
+model_parameters:
+  chemistry: lithium_ion
+  series_cells: 3
+  parallel_cells: 1
+  cell_model: INR18650-20R
+  cell_capacity_ah: 2.0280827046460144
+  cell_reference_min_v: 3.0
+  cell_reference_max_v: 4.2
+  afe_measurement_min_v: 2.5
+  afe_measurement_max_v: 4.25
+  afe_adc_bits: 16
+  cell_voltage_accuracy_mv_25c: 5.0
+  cell_voltage_accuracy_mv_0_60c: 10.0
+  cell_voltage_accuracy_source: "BQ76922 Datasheet p.7（±5 mV@25 °C、±10 mV@0-60 °C，需板级 offset 校准）；未做硬件验证"
+  external_frontend_voltage_accuracy_mv: 3.837
+  external_frontend_current_accuracy_ma: 31.979
+  external_frontend_current_rss_ma: 25.195
+  external_frontend_note: "外部四电阻+运放+12bit ADC 前端模型值；V3 BOM 选用 Vishay WSK2512R0100FEA（10 mΩ、±1.0%、TCR ±35 ppm/°C、1 W、四端），WCCA 31.979 mA / RSS 25.195 mA；不是 BQ76922 直采精度，也未实测"
+  shunt_resistance_ohm: 0.01
+  shunt_tolerance_percent: 1.0
+  shunt_tcr_ppm_per_c: 35.0
+  current_amplifier: INA240A2
+  current_gain: 50.0
+  current_range_a: 2.5
+  ntc_r25_ohm: 10000.0
+  ntc_beta_k: 3950.0
+  ntc_temperature_min_c: 0.0
+  ntc_temperature_max_c: 60.0
+  balancing:
+    method: passive_resistor_dissipation
+    resistor_ohm: 100.0
+    mosfet_rds_on_ohm: 0.04
+    start_cell_voltage_v: 4.10
+    start_delta_v: 0.030
+    stop_delta_v: 0.010
+    max_simultaneous_cells: 1
+
+test_limits:
+  cell_voltage_test_points_v: [3.6, 3.8, 4.0]
+  current_test_points_a: [-2.0, 0.0, 2.0]
+  ambient_temperature_c: 25.0
+
+notes:
+  - "3.837 mV / 31.979 mA 来自外部前端数学模型，不能写成 BMS 硬件实测精度。"
+  - "BQ76922 直采精度只有 Datasheet 值，硬件验证状态 NOT_VERIFIED。"
+  - "V2 的 12 个单端网络问题在 V3 已闭环：BMS V3 DRC 0 unconnected、pin audit 0 mismatch（3 项允许悬空）。"
+  - "V3 PCB 仅为工程设计原型，未投板、未上电、未来料检验。"

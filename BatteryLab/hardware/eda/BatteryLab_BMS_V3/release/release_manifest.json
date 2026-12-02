@@ -1,0 +1,130 @@
+{
+  "project": "BatteryLab_BMS_V3",
+  "kicad_version": "10.0.8",
+  "generated_by": "scripts/export_release_v2.py",
+  "disclaimer": "ENGINEERING DESIGN PROTOTYPE\nNOT HARDWARE VALIDATED\nNOT APPROVED FOR MANUFACTURING",
+  "export_status": {
+    "schematic.pdf": "OK",
+    "pcb_top.png": "NOT_VERIFIED",
+    "pcb_bottom.png": "NOT_VERIFIED",
+    "pcb_3d.png": "NOT_VERIFIED (需要 KiCad GUI 3D 查看器，CLI 仅输出 STEP)"
+  },
+  "files": {
+    "board.step": {
+      "bytes": 561325,
+      "sha256": "0480fc9bf4a3c66b865a8daf27ecf321d2be4f354dab951f0a9c98706af2c20f"
+    },
+    "bom.csv": {
+      "bytes": 2279,
+      "sha256": "5e98506f1ff8ea2587fa7dd964c15afcd6bb1c6557fb77c25d329e099dc4b442"
+    },
+    "drc.json": {
+      "bytes": 6262,
+      "sha256": "04fc50c5b715bf9569d5f5c7821b95fca044c87e8a4699c0418aa38dc1b1ffd8"
+    },
+    "drc_api_regression.json": {
+      "bytes": 6262,
+      "sha256": "bc760bd791b9209fd6afb01e4e11210527e06a4ea3eef8a46e0aaed6a9cefff1"
+    },
+    "drill/BatteryLab_BMS_V3-drl_map.gbr": {
+      "bytes": 54697,
+      "sha256": "ffb258e50bd50eb9c46744ebb3a2499fbd8b7cff3773cef453351b7fe54bf9a8"
+    },
+    "drill/BatteryLab_BMS_V3.drl": {
+      "bytes": 1592,
+      "sha256": "b4f75e84901cfe3c1754712b7c590cf5027174ef4536194855c7ad0581cae820"
+    },
+    "erc.json": {
+      "bytes": 38461,
+      "sha256": "724b5236fdfecfaea68792ca86bb790e536bea78009edc6ea72068a6e6b34136"
+    },
+    "erc_api_regression.json": {
+      "bytes": 38461,
+      "sha256": "812d41d0d51046c59799b73799d3481b705ed51103ed4b42e841de2d56e83536"
+    },
+    "gerbers/BatteryLab_BMS_V3-B_Cu.gbl": {
+      "bytes": 61458,
+      "sha256": "4161b01f41a264f6faf03656fae2902af7cbbb93c5930873351a9537f4cbf4f3"
+    },
+    "gerbers/BatteryLab_BMS_V3-B_Mask.gbs": {
+      "bytes": 1155,
+      "sha256": "aff847cab513a3660f3c1d23f616fce05dfc49d792e06d8bb584efba67bbf0b9"
+    },
+    "gerbers/BatteryLab_BMS_V3-B_Paste.gbp": {
+      "bytes": 477,
+      "sha256": "4bef9cae70c95623856a432d0aa92648e5209e38ff22e6d45f2e684ecb05fc67"
+    },
+    "gerbers/BatteryLab_BMS_V3-B_Silkscreen.gbo": {
+      "bytes": 478,
+      "sha256": "aa64a1fb27ebbab5184aba382072ea3b586aacecea63f0b235da3bde5626f691"
+    },
+    "gerbers/BatteryLab_BMS_V3-Edge_Cuts.gm1": {
+      "bytes": 654,
+      "sha256": "4bcc4d7b17e32297f44fbda6473e4da81a69b7a646911a28afb81862d9761262"
+    },
+    "gerbers/BatteryLab_BMS_V3-F_Cu.gtl": {
+      "bytes": 130836,
+      "sha256": "9465c0467b221f33b182e31168d9337363ecccc1903756f32c296c333e5a5d98"
+    },
+    "gerbers/BatteryLab_BMS_V3-F_Mask.gts": {
+      "bytes": 7350,
+      "sha256": "85023a20ebb9571e732bfb73146898a2fbb955c840fc38f464bfe3c4527cd2e5"
+    },
+    "gerbers/BatteryLab_BMS_V3-F_Paste.gtp": {
+      "bytes": 6464,
+      "sha256": "87c5705b57c197be2efaaa52a82b7c5145d72ed6611f6a3bf16f32634e56a1f7"
+    },
+    "gerbers/BatteryLab_BMS_V3-F_Silkscreen.gto": {
+      "bytes": 79442,
+      "sha256": "e63b7de7592a30a6e107bd26fe940df0cf7c420a96008476633da4c27cc2ec08"
+    },
+    "gerbers/BatteryLab_BMS_V3-In1_Cu.g1": {
+      "bytes": 61323,
+      "sha256": "7d019cc8f0c105e25884103059be5b077fea67fa6bffeedd86c91350d725eb7b"
+    },
+    "gerbers/BatteryLab_BMS_V3-In2_Cu.g2": {
+      "bytes": 7592,
+      "sha256": "d52ae44724c692fce4c54c7dbd84f6ccf80a39dfbafa9b1281e09b2851bce156"
+    },
+    "gerbers/BatteryLab_BMS_V3-job.gbrjob": {
+      "bytes": 3957,
+      "sha256": "8ba6947c9b8aed6317aafed96d05e5efadc6dcfe22bd0ea5219b3a932a06ea3e"
+    },
+    "layout_review.csv": {
+      "bytes": 1306,
+      "sha256": "b5ce58480896a785e42568cc8e187cfe991cb1e71d8348b36fdded2f88549b50"
+    },
+    "netlist.xml": {
+      "bytes": 53354,
+      "sha256": "b6225bb20d91f752aa8863a5a633cdf74a4fa602723d5d16b856f410058db96f"
+    },
+    "pcb_bottom.svg": {
+      "bytes": 97873,
+      "sha256": "34f5056fcfda6753b6e13c5574d5ff5fa70bab56dd087cbc8dfc93801891505f"
+    },
+    "pcb_top.svg": {
+      "bytes": 326928,
+      "sha256": "eac930bc6dd5ec22b2c66d3ac5d46a203ca30579b82e249000053281f6431bb9"
+    },
+    "pin_mapping_audit.csv": {
+      "bytes": 2036,
+      "sha256": "f98fb983b87d9e66d00719450b04f6d4e7bc280626853b807fe95cf77f8260cb"
+    },
+    "positions.csv": {
+      "bytes": 2490,
+      "sha256": "4c26a20eaf46102a31a2a6eedcb6ee962096ecf3be3dbf9ad079853307ac412e"
+    },
+    "routing_metrics.json": {
+      "bytes": 10095,
+      "sha256": "0d769f67c348ba43ae7bbfc2a162e1b13a45d5330b60cc42f13d4605b2bad773"
+    },
+    "schematic.pdf": {
+      "bytes": 157831,
+      "sha256": "1d7cd11f83e1326d38b43e64bdcdabe747534eca62b85d01ba5d959a9d932135"
+    },
+    "unconnected_nets.csv": {
+      "bytes": 31,
+      "sha256": "b8027fbdf3eb5bf9328ead78f7f0e9d8beaa5770f14918f259192eaa25e0087e"
+    }
+  }
+}

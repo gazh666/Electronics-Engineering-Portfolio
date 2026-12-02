@@ -1,0 +1,203 @@
+{
+  "all_ok": true,
+  "checks": [
+    {
+      "scope": "batterylab_bms",
+      "item": "spec_file",
+      "value": "BatteryLab/configs/battery_system.yaml",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_bms",
+      "item": "spec_file",
+      "value": "BatteryLab/configs/protection_config.yaml",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_bms",
+      "item": "spec_file",
+      "value": "BatteryLab/configs/afe_config.yaml",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_bms",
+      "item": "spec_file",
+      "value": "BatteryLab/configs/current_sensing.yaml",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_bms",
+      "item": "spec_file",
+      "value": "BatteryLab/configs/ntc_config.yaml",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_bms",
+      "item": "spec_file",
+      "value": "BatteryLab/configs/sensing_tolerances.yaml",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_bms",
+      "item": "spec_file",
+      "value": "BatteryLab/docs/stage2/03_Analog_Accuracy_Report.md",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_bms",
+      "item": "verification_ref",
+      "value": "BatteryLab/docs/stage2/07_Board_Test_Plan.md",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_bms",
+      "item": "verification_ref",
+      "value": "BatteryLab/docs/stage2/09_Fault_Verification_Report.md",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_charger",
+      "item": "spec_file",
+      "value": "BatteryLab/configs/charger_config.yaml",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_charger",
+      "item": "spec_file",
+      "value": "BatteryLab/configs/battery_system.yaml",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_charger",
+      "item": "spec_file",
+      "value": "BatteryLab/configs/protection_config.yaml",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_charger",
+      "item": "spec_file",
+      "value": "BatteryLab/docs/52_stage6_baseline_review.md",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_charger",
+      "item": "spec_file",
+      "value": "BatteryLab/docs/103_system_design_review.md",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_charger",
+      "item": "verification_ref",
+      "value": "BatteryLab/results/stage6",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_charger",
+      "item": "verification_ref",
+      "value": "BatteryLab/docs/stage2/05_PCB_Design_Review.md",
+      "ok": true
+    },
+    {
+      "scope": "powerlab_buck",
+      "item": "spec_file",
+      "value": "PowerLab/configs/buck_config.yaml",
+      "ok": true
+    },
+    {
+      "scope": "powerlab_buck",
+      "item": "spec_file",
+      "value": "PowerLab/configs/performance_limits.yaml",
+      "ok": true
+    },
+    {
+      "scope": "powerlab_buck",
+      "item": "spec_file",
+      "value": "PowerLab/configs/transient_limits.yaml",
+      "ok": true
+    },
+    {
+      "scope": "powerlab_buck",
+      "item": "spec_file",
+      "value": "PowerLab/docs/Design_Specification.md",
+      "ok": true
+    },
+    {
+      "scope": "powerlab_buck",
+      "item": "spec_file",
+      "value": "PowerLab/docs/Verification_Report.md",
+      "ok": true
+    },
+    {
+      "scope": "powerlab_buck",
+      "item": "verification_ref",
+      "value": "PowerLab/results/hardware_audit_20261202_163313_396f00af/audit_report.json",
+      "ok": true
+    },
+    {
+      "scope": "powerlab_buck",
+      "item": "verification_ref",
+      "value": "PowerLab/results/hardware_loop_20261202_155634_cc48637c/loop_summary.json",
+      "ok": true
+    },
+    {
+      "scope": "powerlab_buck",
+      "item": "verification_ref",
+      "value": "PowerLab/results/hardware_loop_20261202_155634_cc48637c/load_step_results.json",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_bms",
+      "item": "verification_ref",
+      "value": "BatteryLab/docs/stage2/11_KiCad10_API_Compatibility_and_V3_Closure.md",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_bms",
+      "item": "verification_ref",
+      "value": "BatteryLab/docs/stage2/kicad_api_regression.json",
+      "ok": true
+    },
+    {
+      "scope": "batterylab_charger",
+      "item": "verification_ref",
+      "value": "BatteryLab/hardware/eda/BatteryLab_Charger_V3/release/unconnected_nets.csv",
+      "ok": true
+    },
+    {
+      "scope": "requirements",
+      "item": "count",
+      "value": "40",
+      "ok": true
+    },
+    {
+      "scope": "plan",
+      "item": "count",
+      "value": "55",
+      "ok": true
+    },
+    {
+      "scope": "trace",
+      "item": "missing_cases",
+      "value": "0",
+      "ok": true
+    },
+    {
+      "scope": "testlab",
+      "item": "pass_rate",
+      "value": "95.122",
+      "ok": true
+    },
+    {
+      "scope": "testlab",
+      "item": "coverage",
+      "value": "70.0",
+      "ok": true
+    },
+    {
+      "scope": "jd",
+      "item": "capabilities",
+      "value": "13",
+      "ok": true
+    }
+  ]
+}

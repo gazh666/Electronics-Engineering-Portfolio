@@ -1,0 +1,86 @@
+# 任务二：芯片引脚核查矩阵（58 项）
+
+## 1. 范围与方法
+
+- 对象：BQ76922（33 项，含热焊盘）与 BQ24610（25 项，含热焊盘），共 58 项。
+- 方法：KiCad 网表 netname 对 Datasheet 引脚表逐项比对；`EXACT_NET` 要求网络名一致，`SAME_NET_AS` 要求与指定引脚同网，`ALLOWED_UNCONNECTED` 为 Datasheet 允许悬空。
+- 追加检查：对每个 MATCH 网络统计网表节点数；只有芯片单端节点的网络标记 `SINGLE_NODE_NET`，表示“网名对但实际悬空”。
+- 证据：`hardware/eda/BatteryLab_BMS_V2/release/pin_mapping_audit.csv`、`BatteryLab_Charger_V2/release/pin_mapping_audit.csv`、`netlist.xml`。
+
+## 2. 核查矩阵
+
+| 板卡/芯片 | 引脚 | 名称 | 规则 | 期望网络 | 实际网络 | 结果 | Datasheet |
+|---|---|---|---|---|---|---|---|
+| BMS/U1 | 1 | BAT | EXACT_NET | BAT_AFE | BAT_AFE | MATCH | SLUSE86A p.3 |
+| BMS/U1 | 2 | VC5 | EXACT_NET | CELL_2_POS | CELL_2_POS | MATCH | SLUSE86A p.3 |
+| BMS/U1 | 3 | VC4A | EXACT_NET | CELL_2_NEG | CELL_2_NEG | MATCH | SLUSE86A p.3 |
+| BMS/U1 | 4 | VC4B | SAME_NET_AS | CELL_2_NEG | CELL_2_NEG | MATCH | SLUSE86A p.3 |
+| BMS/U1 | 5 | VC3A | EXACT_NET | CELL_1_POS | CELL_1_POS | MATCH | SLUSE86A p.3 |
+| BMS/U1 | 6 | VC3B | SAME_NET_AS | CELL_1_POS | CELL_1_POS | MATCH | SLUSE86A p.3 |
+| BMS/U1 | 7 | VC2 | EXACT_NET | CELL_1_POS | CELL_1_POS | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 8 | VC1 | EXACT_NET | CELL_0_POS | CELL_0_POS | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 9 | VC0 | EXACT_NET | CELL_0_NEG | CELL_0_NEG | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 10 | VSS | EXACT_NET | GND | GND | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 11 | SRP | EXACT_NET | SENSE_P | SENSE_P | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 12 | SRN | EXACT_NET | SENSE_N | SENSE_N | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 13 | TS1 | EXACT_NET | NTC_INPUT | NTC_INPUT | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 14 | TS2 | ALLOWED_UNCONNECTED |  | unconnected-(U1-TS2-Pad14) | OK_UNCONNECTED | SLUSE86A p.62 |
+| BMS/U1 | 15 | REG18 | EXACT_NET | REG18 | REG18 | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 16 | ALERT | EXACT_NET | ALERT | ALERT | SINGLE_NODE_NET | SLUSE86A p.4 |
+| BMS/U1 | 17 | SCL | EXACT_NET | I2C_SCL | I2C_SCL | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 18 | SDA | EXACT_NET | I2C_SDA | I2C_SDA | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 19 | CFETOFF | EXACT_NET | CFETOFF_CTRL | CFETOFF_CTRL | SINGLE_NODE_NET | SLUSE86A p.4 |
+| BMS/U1 | 20 | DFETOFF | EXACT_NET | DFETOFF_CTRL | DFETOFF_CTRL | SINGLE_NODE_NET | SLUSE86A p.4 |
+| BMS/U1 | 21 | RST_SHUT | EXACT_NET | GND | GND | MATCH | SLUSE86A p.62 |
+| BMS/U1 | 22 | REG1 | EXACT_NET | REG1_3V3 | REG1_3V3 | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 23 | REGIN | EXACT_NET | REGIN | REGIN | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 24 | BREG | SAME_NET_AS | REGIN | REGIN | MATCH | SLUSE86A p.62 |
+| BMS/U1 | 25 | FUSE | EXACT_NET | GND | GND | MATCH | SLUSE86A p.62 |
+| BMS/U1 | 26 | PDSG | ALLOWED_UNCONNECTED |  | unconnected-(U1-PDSG-Pad26) | OK_UNCONNECTED | SLUSE86A p.62 |
+| BMS/U1 | 27 | PCHG | ALLOWED_UNCONNECTED |  | unconnected-(U1-PCHG-Pad27) | OK_UNCONNECTED | SLUSE86A p.62 |
+| BMS/U1 | 28 | LD | EXACT_NET | LD_SENSE | LD_SENSE | SINGLE_NODE_NET | SLUSE86A p.4 |
+| BMS/U1 | 29 | PACK | EXACT_NET | PACK_SENSE | PACK_SENSE | SINGLE_NODE_NET | SLUSE86A p.4 |
+| BMS/U1 | 30 | DSG | EXACT_NET | DSG_GATE | DSG_GATE | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 31 | CHG | EXACT_NET | CHG_GATE | CHG_GATE | MATCH | SLUSE86A p.4 |
+| BMS/U1 | 32 | CP1 | EXACT_NET | CP1_NODE | CP1_NODE | MATCH | SLUSE86A p.62 |
+| BMS/U1 | PAD | Thermal Pad | EXACT_NET | GND | GND | MATCH | SLUSE86A p.3 |
+| Charger/U2 | 1 | ACN | EXACT_NET | ADAPTER_N | ADAPTER_N | MATCH | SLUS892D p.4 |
+| Charger/U2 | 2 | ACP | EXACT_NET | ADAPTER_P | ADAPTER_P | MATCH | SLUS892D p.4 |
+| Charger/U2 | 3 | ACDRV | EXACT_NET | ACDRV_GATE | ACDRV_GATE | SINGLE_NODE_NET | SLUS892D p.4 |
+| Charger/U2 | 4 | CE | EXACT_NET | CHARGE_ENABLE | CHARGE_ENABLE | SINGLE_NODE_NET | SLUS892D p.4 |
+| Charger/U2 | 5 | STAT1 | EXACT_NET | STAT1_LED | STAT1_LED | SINGLE_NODE_NET | SLUS892D p.4 |
+| Charger/U2 | 6 | TS | EXACT_NET | TS_NTC | TS_NTC | MATCH | SLUS892D p.4 |
+| Charger/U2 | 7 | TTC | EXACT_NET | TTC | TTC | MATCH | SLUS892D p.4 |
+| Charger/U2 | 8 | PG | EXACT_NET | PG_LED | PG_LED | SINGLE_NODE_NET | SLUS892D p.4 |
+| Charger/U2 | 9 | STAT2 | EXACT_NET | STAT2_LED | STAT2_LED | SINGLE_NODE_NET | SLUS892D p.4 |
+| Charger/U2 | 10 | VREF | EXACT_NET | VREF_3V3 | VREF_3V3 | MATCH | SLUS892D p.4 |
+| Charger/U2 | 11 | ISET1 | EXACT_NET | ISET1 | ISET1 | MATCH | SLUS892D p.4 |
+| Charger/U2 | 12 | VFB | EXACT_NET | VFB | VFB | MATCH | SLUS892D p.4 |
+| Charger/U2 | 13 | SRN | EXACT_NET | SENSE_N | SENSE_N | MATCH | SLUS892D p.4 |
+| Charger/U2 | 14 | SRP | EXACT_NET | SENSE_P | SENSE_P | MATCH | SLUS892D p.4 |
+| Charger/U2 | 15 | ISET2 | EXACT_NET | ISET2 | ISET2 | MATCH | SLUS892D p.4 |
+| Charger/U2 | 16 | ACSET | EXACT_NET | ACSET | ACSET | MATCH | SLUS892D p.4 |
+| Charger/U2 | 17 | GND | EXACT_NET | GND | GND | MATCH | SLUS892D p.4 |
+| Charger/U2 | 18 | REGN | EXACT_NET | REGN | REGN | MATCH | SLUS892D p.4 |
+| Charger/U2 | 19 | LODRV | EXACT_NET | LODRV_GATE | LODRV_GATE | MATCH | SLUS892D p.4 |
+| Charger/U2 | 20 | PH | EXACT_NET | PHASE | PHASE | MATCH | SLUS892D p.4 |
+| Charger/U2 | 21 | HIDRV | EXACT_NET | HIDRV_GATE | HIDRV_GATE | MATCH | SLUS892D p.4 |
+| Charger/U2 | 22 | BTST | EXACT_NET | BTST | BTST | MATCH | SLUS892D p.4 |
+| Charger/U2 | 23 | BATDRV | EXACT_NET | BATDRV_GATE | BATDRV_GATE | SINGLE_NODE_NET | SLUS892D p.4 |
+| Charger/U2 | 24 | VCC | EXACT_NET | VCC | VCC | SINGLE_NODE_NET | SLUS892D p.4 |
+| Charger/U2 | PAD | Thermal Pad | EXACT_NET | GND | GND | MATCH | SLUS892D p.4 |
+
+## 3. 统计
+
+- BMS：33 项，MATCH 30 项，OK_UNCONNECTED 3 项（TS2/PDSG/PCHG，Datasheet 允许），不一致 0。
+- Charger：25 项，MATCH 25 项，不一致 0。
+- 合计 58 项，不一致 0；其中 12 项为 SINGLE_NODE_NET，网名匹配但实际未引出或未供电。
+- 严重项：BMS 的 REGIN/BREG 仅互连（无预稳压晶体管/电源）、LD_SENSE/PACK_SENSE 单端、ALERT/CFETOFF/DFETOFF 单端；Charger 的 VCC/CE/ACDRV/BATDRV/STAT1/STAT2/PG 全部单端。
+- 这 12 个单端网络对应 ERC 的 isolated_pin_label 警告（BMS 5、Charger 7）；ERC 0 error 只说明规则未报错，不说明电路可工作。
+
+## 4. 核查边界
+
+- 本矩阵验证的是“网络连接与引脚名称”，不验证寄存器配置、OTP 烧写、时序与电气应力。
+- SINGLE_NODE_NET 不影响 Datasheet“是否允许悬空”的判定，但意味着没有外部监控/控制：ALERT 未接 MCU，CFETOFF/DFETOFF 未接控制源，RST_SHUT 固定 GND。
+- 引脚 3/4（VC4A/VC4B）接 cell3 负端，引脚 5/6（VC3A/VC3B）接 cell2 正端，属于 3S 使用通道 1/2/5 的方案；通道 3/4 未用并按 Datasheet 要求短接。
+- BQ76922 的 cell 通道配置寄存器必须与硬件映射一致，否则会读错单体电压；当前仅有硬件连接核查，寄存器写入状态为 NOT_VERIFIED。

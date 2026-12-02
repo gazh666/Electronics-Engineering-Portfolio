@@ -1,0 +1,120 @@
+# 从 PowerLab / BatteryLab 既有真实仿真产物导入的测量值。
+#
+# 用途：TestLab 第二阶段只负责统一测试与判定，不重复运行 PowerLab 的
+# ngspice 或 BatteryLab 的 SPICE。导入值逐条记录来源文件与数据来源标签。
+#
+# 禁止把这里的值改写为“硬件实测”。
+
+version: "1.0"
+data_policy:
+  imported_values_are_simulation: true
+  editable_after_run: false
+  note: "所有值均为上游工程实际运行产物，不是本文件新造；报告必须保留来源路径。"
+
+measurements:
+  pl_steady_rated:
+    description: "12 V / 2 A 稳态：复现历史组合 C（真实 SPICE 波形后处理）"
+    source_type: imported_spice_simulation
+    source_file: "PowerLab/results/hardware_audit_20261202_111039_37596fdb/audit_report.json"
+    source_run_id: "20261202_111039_b0b73f07"
+    values:
+      vout_v: 4.996035253771446
+      vout_min_v: 4.994573485783239
+      vout_max_v: 5.004695460010955
+      ripple_vpp: 0.010121974227716102
+      efficiency_percent: 94.88077327170056
+      total_loss_w: 0.5884048461302966
+      iin_a: 0.9947821308458623
+      iout_a: 2.0
+
+  pl_soft_start_2ms:
+    description: "2 ms 软启动过冲与峰值电流"
+    source_type: imported_spice_simulation
+    source_file: "PowerLab/results/hardware_audit_20261202_111039_37596fdb/audit_report.json"
+    source_run_id: "20261202_111046_02f5458e"
+    values:
+      overshoot_percent: 0.45798245534541593
+      peak_inductor_current_a: 2.4446602729987603
+      peak_input_current_a: 3.830548840566268
+
+  pl_load_step_100uf_1to2:
+    description: "1→2 A 负载阶跃，100 µF 历史配置：真实 FAIL"
+    source_type: imported_spice_simulation
+    source_file: "PowerLab/results/hardware_loop_20261202_104125_b34b4280/load_step_results.json"
+    values:
+      deviation_v: 0.5492807356893383
+      recovery_s: 0.007285004783805487
+      final_mean_v: 4.998901296954332
+
+  pl_load_step_330uf_1to2:
+    description: "1→2 A 负载阶跃，330 µF 候选：0.3035 V 仍超 0.30 V，真实 FAIL"
+    source_type: imported_spice_simulation
+    source_file: "PowerLab/results/hardware_loop_20261202_104125_b34b4280/load_step_results.json"
+    values:
+      deviation_v: 0.3034786407661576
+      recovery_s: 0.006595003832461988
+      final_mean_v: 5.000013210328813
+
+  pl_load_step_660uf_1to2:
+    description: "1→2 A 负载阶跃，660 µF 当前 BOM：PASS"
+    source_type: imported_spice_simulation
+    source_file: "PowerLab/results/hardware_loop_20261202_104125_b34b4280/load_step_results.json"
+    values:
+      deviation_v: 0.20309585302471245
+      recovery_s: 0.006345045336925366
+      final_mean_v: 4.999089142832973
+
+  pl_load_step_660uf_2to1:
+    description: "2→1 A 负载突卸，660 µF 当前 BOM"
+    source_type: imported_spice_simulation
+    source_file: "PowerLab/results/hardware_loop_20261202_104125_b34b4280/load_step_results.json"
+    values:
+      deviation_v: 0.23260223711931527
+      recovery_s: 0.00587500036741587
+      final_mean_v: 4.999412668512402
+
+  pl_line_step_down:
+    description: "输入 12→9 V 阶跃"
+    source_type: imported_spice_simulation
+    source_file: "PowerLab/results/hardware_loop_20261202_104125_b34b4280/line_step_results.json"
+    source_run_id: "20261202_104243_cef45d2a"
+    values:
+      vout_final_v: 4.989701650233835
+      vout_min_v: 4.442476570450087
+      deviation_v: 0.557523429549913
+
+  pl_line_step_up:
+    description: "输入 12→16 V 阶跃"
+    source_type: imported_spice_simulation
+    source_file: "PowerLab/results/hardware_loop_20261202_104125_b34b4280/line_step_results.json"
+    source_run_id: "20261202_104253_7b543316"
+    values:
+      vout_final_v: 5.002076910434663
+      vout_max_v: 5.542650086312619
+      deviation_v: 0.542650086312619
+
+  pl_loop_margins:
+    description: "平均模型环路裕度（660 µF 当前 BOM）"
+    source_type: imported_model
+    source_file: "PowerLab/results/hardware_loop_20261202_104125_b34b4280/loop_summary.json"
+    values:
+      phase_margin_deg: 59.99228601744319
+      bandwidth_hz: 117.3065189397367
+      gain_margin_db: null
+
+  pl_thermal:
+    description: "一维热模型结温（85 °C、2 A）"
+    source_type: imported_model
+    source_file: "PowerLab/docs/Verification_Report.md"
+    values:
+      q1_junction_c: 86.3
+      d1_junction_c: 109.0
+      max_junction_c: 125.0
+
+  bms_accuracy_model:
+    description: "BatteryLab 外部前端模型精度；不是 BQ76922 直采实测"
+    source_type: imported_model
+    source_file: "BatteryLab/docs/stage2/03_Analog_Accuracy_Report.md"
+    values:
+      voltage_worst_case_mv: 3.837
+      current_worst_case_ma: 36.666

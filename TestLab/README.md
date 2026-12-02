@@ -1,5 +1,11 @@
 # TestLab — 基于 PyVISA-sim 的工业自动化测试与虚拟仪器平台
 
+> **阶段快照说明**：本目录保留发布时的历史记录（557 passed）。2026-12-02 联合验收后
+> 最新回归为 **568 passed**，第二阶段 3 DUT / 40 需求 / 55 用例 / 94 条执行，
+> 通过率 95.12%、覆盖率 70%。最新证据见
+> [../docs/final_acceptance/Engineering_Final_Audit.md](../docs/final_acceptance/Engineering_Final_Audit.md)
+> 与 [../docs/final_acceptance/Live_Demo_Guide.md](../docs/final_acceptance/Live_Demo_Guide.md)。
+
 TestLab 在 PyVISA-sim 之上构建独立的应用层：用虚拟程控电源、数字万用表、
 电子负载与 12 V→5 V DC-DC 行为模型，完成电源类产品的自动化测试、工程指标
 计算、PASS/FAIL 判定、故障注入、可靠性验证、历史管理与可打印报告。

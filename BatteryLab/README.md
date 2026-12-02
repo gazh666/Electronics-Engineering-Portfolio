@@ -1,5 +1,12 @@
 # BatteryLab
 
+> **阶段快照说明**：本目录保留发布时的历史记录（594 passed）。2026-12-02 联合验收后
+> 最新回归为 **605 passed**；V2 的 12 个单端网络已用 V3 原理图修复至 0，V3 两块 PCB 已完成
+> 布局布线（BMS 0 未连接；Charger 仍有 1 条 `HIDRV_GATE` OPEN），**两板均不可投板**。
+> 最新证据见
+> [../docs/final_acceptance/Engineering_Final_Audit.md](../docs/final_acceptance/Engineering_Final_Audit.md)
+> 与 [../docs/final_acceptance/Known_Limitations.md](../docs/final_acceptance/Known_Limitations.md)。
+
 3S 锂电池管理、模拟采集与充放电保护电路设计（第一阶段）。
 
 英文名称：BatteryLab — Battery Management, Power Electronics & Engineering Validation。

@@ -1,0 +1,16 @@
+﻿metric,source,type,std,distribution,note
+vout,DMM 增益,B,0.00010103629710818452,rectangular,
+vout,DMM 偏置,B,2.8867513459481293e-06,rectangular,
+vout,DMM 分辨率,B,5.773502691896258e-07,rectangular,
+vout,DMM 噪声,A,2e-05,normal,虚拟噪声，非实测
+vout,电源设定,B,0.002886751345948129,rectangular,
+vout,ADC 量化,B,4.4048329863710466e-05,rectangular,
+iout,DMM 增益,B,9.237604307034013e-05,rectangular,
+iout,DMM 偏置,B,0.00011547005383792517,rectangular,
+iout,DMM 分辨率,B,5.773502691896259e-06,rectangular,
+iout,DMM 噪声,A,0.0003,normal,虚拟噪声，非实测
+iout,负载设定,B,0.0011547005383792516,rectangular,
+iout,Shunt 容差,B,0.011547005383792516,rectangular,按 F 档 ±1.0%
+temperature,探头偏置,B,0.5773502691896258,rectangular,
+temperature,采集分辨率,B,0.05773502691896258,rectangular,
+temperature,冷端补偿,B,0.2886751345948129,rectangular,

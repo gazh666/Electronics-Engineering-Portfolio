@@ -1,0 +1,390 @@
+[
+  {
+    "project": "BatteryLab_BMS_V3",
+    "board": "D:\\桌面\\kaifa\\BatteryLab\\hardware\\eda\\BatteryLab_BMS_V3\\BatteryLab_BMS_V3.kicad_pcb",
+    "object_counts": {
+      "tracks": 361,
+      "arcs": 0,
+      "vias": 63
+    },
+    "track_width_mm_values": [
+      0.15,
+      0.18,
+      0.25,
+      1.2,
+      1.5
+    ],
+    "arc_width_mm_values": [],
+    "via_drill_mm_values": [
+      0.3
+    ],
+    "via_diameter_mm_values": [
+      0.6
+    ],
+    "via_types": [
+      "through"
+    ],
+    "via_layer_counts": {
+      "B.Cu": 63,
+      "F.Cu": 63,
+      "In1.Cu": 63,
+      "In2.Cu": 63
+    },
+    "via_sample": [
+      {
+        "net": "REG18",
+        "type": "through",
+        "top_layer": "F.Cu",
+        "bottom_layer": "B.Cu",
+        "layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "diameter_mm_by_layer": {
+          "F.Cu": 0.6,
+          "B.Cu": 0.6,
+          "In1.Cu": 0.6,
+          "In2.Cu": 0.6
+        },
+        "diameter_min_mm": 0.6,
+        "diameter_max_mm": 0.6,
+        "drill_mm": 0.3
+      },
+      {
+        "net": "REG18",
+        "type": "through",
+        "top_layer": "F.Cu",
+        "bottom_layer": "B.Cu",
+        "layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "diameter_mm_by_layer": {
+          "F.Cu": 0.6,
+          "B.Cu": 0.6,
+          "In1.Cu": 0.6,
+          "In2.Cu": 0.6
+        },
+        "diameter_min_mm": 0.6,
+        "diameter_max_mm": 0.6,
+        "drill_mm": 0.3
+      },
+      {
+        "net": "GND",
+        "type": "through",
+        "top_layer": "F.Cu",
+        "bottom_layer": "B.Cu",
+        "layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "diameter_mm_by_layer": {
+          "F.Cu": 0.6,
+          "B.Cu": 0.6,
+          "In1.Cu": 0.6,
+          "In2.Cu": 0.6
+        },
+        "diameter_min_mm": 0.6,
+        "diameter_max_mm": 0.6,
+        "drill_mm": 0.3
+      },
+      {
+        "net": "GND",
+        "type": "through",
+        "top_layer": "F.Cu",
+        "bottom_layer": "B.Cu",
+        "layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "diameter_mm_by_layer": {
+          "F.Cu": 0.6,
+          "B.Cu": 0.6,
+          "In1.Cu": 0.6,
+          "In2.Cu": 0.6
+        },
+        "diameter_min_mm": 0.6,
+        "diameter_max_mm": 0.6,
+        "drill_mm": 0.3
+      },
+      {
+        "net": "GND",
+        "type": "through",
+        "top_layer": "F.Cu",
+        "bottom_layer": "B.Cu",
+        "layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "diameter_mm_by_layer": {
+          "F.Cu": 0.6,
+          "B.Cu": 0.6,
+          "In1.Cu": 0.6,
+          "In2.Cu": 0.6
+        },
+        "diameter_min_mm": 0.6,
+        "diameter_max_mm": 0.6,
+        "drill_mm": 0.3
+      }
+    ],
+    "connectivity_summary": {
+      "track_count": 361,
+      "arc_count": 0,
+      "via_count": 63,
+      "track_width_mm_distribution": {
+        "0.1500": 1,
+        "0.1800": 349,
+        "0.2500": 2,
+        "1.2000": 8,
+        "1.5000": 1
+      },
+      "arc_width_mm_distribution": {},
+      "via_drill_mm_values": [
+        0.3
+      ],
+      "via_diameter_mm_values": [
+        0.6
+      ],
+      "via_types": [
+        "through"
+      ],
+      "via_diameter_by_layer": {
+        "B.Cu": [
+          0.6
+        ],
+        "F.Cu": [
+          0.6
+        ],
+        "In1.Cu": [
+          0.6
+        ],
+        "In2.Cu": [
+          0.6
+        ]
+      }
+    },
+    "reload_check": {
+      "saved_and_reloaded": true,
+      "footprints_before": 42,
+      "footprints_after": 42,
+      "tracks_before": 361,
+      "tracks_after": 361,
+      "arcs_before": 0,
+      "arcs_after": 0,
+      "vias_before": 63,
+      "vias_after": 63
+    },
+    "erc_total": 59,
+    "drc": {
+      "by_severity": {
+        "warning": 1
+      },
+      "by_type": {
+        "warning:lib_footprint_mismatch": 1
+      },
+      "unconnected_items": 0
+    }
+  },
+  {
+    "project": "BatteryLab_Charger_V3",
+    "board": "D:\\桌面\\kaifa\\BatteryLab\\hardware\\eda\\BatteryLab_Charger_V3\\BatteryLab_Charger_V3.kicad_pcb",
+    "object_counts": {
+      "tracks": 376,
+      "arcs": 0,
+      "vias": 58
+    },
+    "track_width_mm_values": [
+      0.18,
+      1.2,
+      1.5
+    ],
+    "arc_width_mm_values": [],
+    "via_drill_mm_values": [
+      0.3
+    ],
+    "via_diameter_mm_values": [
+      0.6
+    ],
+    "via_types": [
+      "through"
+    ],
+    "via_layer_counts": {
+      "B.Cu": 58,
+      "F.Cu": 58,
+      "In1.Cu": 58,
+      "In2.Cu": 58
+    },
+    "via_sample": [
+      {
+        "net": "INPUT_RAW",
+        "type": "through",
+        "top_layer": "F.Cu",
+        "bottom_layer": "B.Cu",
+        "layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "diameter_mm_by_layer": {
+          "F.Cu": 0.6,
+          "B.Cu": 0.6,
+          "In1.Cu": 0.6,
+          "In2.Cu": 0.6
+        },
+        "diameter_min_mm": 0.6,
+        "diameter_max_mm": 0.6,
+        "drill_mm": 0.3
+      },
+      {
+        "net": "ADAPTER_P",
+        "type": "through",
+        "top_layer": "F.Cu",
+        "bottom_layer": "B.Cu",
+        "layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "diameter_mm_by_layer": {
+          "F.Cu": 0.6,
+          "B.Cu": 0.6,
+          "In1.Cu": 0.6,
+          "In2.Cu": 0.6
+        },
+        "diameter_min_mm": 0.6,
+        "diameter_max_mm": 0.6,
+        "drill_mm": 0.3
+      },
+      {
+        "net": "ADAPTER_P",
+        "type": "through",
+        "top_layer": "F.Cu",
+        "bottom_layer": "B.Cu",
+        "layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "diameter_mm_by_layer": {
+          "F.Cu": 0.6,
+          "B.Cu": 0.6,
+          "In1.Cu": 0.6,
+          "In2.Cu": 0.6
+        },
+        "diameter_min_mm": 0.6,
+        "diameter_max_mm": 0.6,
+        "drill_mm": 0.3
+      },
+      {
+        "net": "ADAPTER_P",
+        "type": "through",
+        "top_layer": "F.Cu",
+        "bottom_layer": "B.Cu",
+        "layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "diameter_mm_by_layer": {
+          "F.Cu": 0.6,
+          "B.Cu": 0.6,
+          "In1.Cu": 0.6,
+          "In2.Cu": 0.6
+        },
+        "diameter_min_mm": 0.6,
+        "diameter_max_mm": 0.6,
+        "drill_mm": 0.3
+      },
+      {
+        "net": "SENSE_P",
+        "type": "through",
+        "top_layer": "F.Cu",
+        "bottom_layer": "B.Cu",
+        "layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "diameter_mm_by_layer": {
+          "F.Cu": 0.6,
+          "B.Cu": 0.6,
+          "In1.Cu": 0.6,
+          "In2.Cu": 0.6
+        },
+        "diameter_min_mm": 0.6,
+        "diameter_max_mm": 0.6,
+        "drill_mm": 0.3
+      }
+    ],
+    "connectivity_summary": {
+      "track_count": 376,
+      "arc_count": 0,
+      "via_count": 58,
+      "track_width_mm_distribution": {
+        "0.1800": 351,
+        "1.2000": 17,
+        "1.5000": 8
+      },
+      "arc_width_mm_distribution": {},
+      "via_drill_mm_values": [
+        0.3
+      ],
+      "via_diameter_mm_values": [
+        0.6
+      ],
+      "via_types": [
+        "through"
+      ],
+      "via_diameter_by_layer": {
+        "B.Cu": [
+          0.6
+        ],
+        "F.Cu": [
+          0.6
+        ],
+        "In1.Cu": [
+          0.6
+        ],
+        "In2.Cu": [
+          0.6
+        ]
+      }
+    },
+    "reload_check": {
+      "saved_and_reloaded": true,
+      "footprints_before": 44,
+      "footprints_after": 44,
+      "tracks_before": 376,
+      "tracks_after": 376,
+      "arcs_before": 0,
+      "arcs_after": 0,
+      "vias_before": 58,
+      "vias_after": 58
+    },
+    "erc_total": 43,
+    "drc": {
+      "by_severity": {
+        "warning": 1
+      },
+      "by_type": {
+        "warning:lib_footprint_mismatch": 1
+      },
+      "unconnected_items": 1
+    }
+  }
+]

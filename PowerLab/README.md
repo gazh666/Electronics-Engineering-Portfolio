@@ -1,5 +1,10 @@
 # PowerLab — 电源电路仿真与性能验证平台
 
+> **阶段快照说明**：本目录保留发布时的历史记录。2026-12-02 联合验收后最新回归为
+> **876 passed**，效率 94.88%、纹波 10.12 mVpp、负载阶跃 0.203 V。最新证据见
+> [../docs/final_acceptance/Engineering_Final_Audit.md](../docs/final_acceptance/Engineering_Final_Audit.md)
+> 与 [../docs/final_acceptance/Project_Evidence_Index.md](../docs/final_acceptance/Project_Evidence_Index.md)。
+
 PowerLab 是基于 PySpice 1.5 与 ngspice 的应用层二次开发项目，面向电源测试、电源硬件、
 模拟芯片 AE/FAE 与半导体测试岗位的工程能力训练。
 

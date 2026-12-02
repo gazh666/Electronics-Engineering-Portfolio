@@ -1,0 +1,1107 @@
+{
+  "controller": {
+    "kp": 0.0585,
+    "ki": 117.66
+  },
+  "margins": {
+    "cinternal_100uF": {
+      "duty": 0.4448006283608265,
+      "phase_margin_deg": 63.4937322053662,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 113.85998748614276,
+      "status": "STABLE",
+      "model_source": "averaged_model",
+      "not_full_spice_ac_analysis": true
+    },
+    "cbom_330uF": {
+      "duty": 0.4448006283608265,
+      "phase_margin_deg": 54.24937767284766,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 115.22781151403251,
+      "status": "STABLE",
+      "model_source": "averaged_model",
+      "not_full_spice_ac_analysis": true
+    },
+    "cbom_660uF": {
+      "duty": 0.4448006283608265,
+      "phase_margin_deg": 59.99228601744319,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 117.3065189397367,
+      "status": "STABLE",
+      "model_source": "averaged_model",
+      "not_full_spice_ac_analysis": true
+    }
+  },
+  "load_steps": [
+    {
+      "case": "load_step_1a_to_2a",
+      "run_id": "20261202_155643_9037ef54",
+      "metrics": [
+        {
+          "event": {
+            "event_id": "load_step_0",
+            "event_type": "load_step",
+            "start_time_s": 0.005,
+            "end_time_s": 0.00501,
+            "initial_value": 1.0,
+            "final_value": 2.0,
+            "step_size": 1.0,
+            "unit": "A"
+          },
+          "data_source": "spice_simulation",
+          "target_v": 5.0,
+          "tolerance_v": 0.05,
+          "period_s": 1e-05,
+          "pre_window_s": 0.001,
+          "post_window_s": 0.0069900000000000006,
+          "pre_event_mean_v": 4.969909318324626,
+          "post_event_mean_v": 4.982750407560486,
+          "post_event_min_v": 4.420628582635287,
+          "post_event_max_v": 5.398929446925978,
+          "post_event_peak_time_s": 0.005095215556765772,
+          "droop_v": 0.5492807356893383,
+          "overshoot_v": 0.4290201286013522,
+          "maximum_absolute_deviation_v": 0.5492807356893383,
+          "maximum_relative_deviation_percent": 11.052127926440775,
+          "final_mean_v": 4.998901296954332,
+          "steady_state_error_v": -0.001098703045667726,
+          "iae_vs": 0.00038985405344437146,
+          "ise_v2s": 8.787617529236748e-05,
+          "recovery_strict": {
+            "status": "OK",
+            "recovery_time_s": 0.007285004783805487,
+            "mode": "strict",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "recovery_loose": {
+            "status": "OK",
+            "recovery_time_s": 0.007287335587581198,
+            "mode": "loose",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "status": "OK",
+          "notes": []
+        }
+      ],
+      "limit_check": {
+        "checks": [
+          {
+            "name": "maximum_absolute_deviation_v",
+            "limit": 0.3,
+            "value": 0.5492807356893383,
+            "status": "FAIL"
+          },
+          {
+            "name": "recovery_time_s",
+            "limit": 0.01,
+            "value": 0.007285004783805487,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_tolerance_v",
+            "limit": 0.05,
+            "value": 0.05,
+            "status": "PASS"
+          }
+        ],
+        "status": "FAIL"
+      },
+      "point_count": 484561,
+      "data_source": "spice_simulation",
+      "capacitance": "cinternal_100uF"
+    },
+    {
+      "case": "load_step_2a_to_1a",
+      "run_id": "20261202_155653_90cd2e42",
+      "metrics": [
+        {
+          "event": {
+            "event_id": "load_step_0",
+            "event_type": "load_step",
+            "start_time_s": 0.005,
+            "end_time_s": 0.00501,
+            "initial_value": 2.0,
+            "final_value": 1.0,
+            "step_size": -1.0,
+            "unit": "A"
+          },
+          "data_source": "spice_simulation",
+          "target_v": 5.0,
+          "tolerance_v": 0.05,
+          "period_s": 1e-05,
+          "pre_window_s": 0.001,
+          "post_window_s": 0.0069900000000000006,
+          "pre_event_mean_v": 4.964319627192015,
+          "post_event_mean_v": 5.005226475914886,
+          "post_event_min_v": 4.642262550461377,
+          "post_event_max_v": 5.522025979688728,
+          "post_event_peak_time_s": 0.005089771621432118,
+          "droop_v": 0.32205707673063877,
+          "overshoot_v": 0.5577063524967123,
+          "maximum_absolute_deviation_v": 0.5577063524967123,
+          "maximum_relative_deviation_percent": 11.23429582257115,
+          "final_mean_v": 4.998769303278686,
+          "steady_state_error_v": -0.0012306967213140396,
+          "iae_vs": 0.0003038679221255958,
+          "ise_v2s": 5.860071180474678e-05,
+          "recovery_strict": {
+            "status": "OK",
+            "recovery_time_s": 0.0072549914808311446,
+            "mode": "strict",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "recovery_loose": {
+            "status": "OK",
+            "recovery_time_s": 0.007261903980831103,
+            "mode": "loose",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "status": "OK",
+          "notes": []
+        }
+      ],
+      "limit_check": {
+        "checks": [
+          {
+            "name": "maximum_absolute_deviation_v",
+            "limit": 0.6,
+            "value": 0.5577063524967123,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_time_s",
+            "limit": 0.012,
+            "value": 0.0072549914808311446,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "point_count": 483132,
+      "data_source": "spice_simulation",
+      "capacitance": "cinternal_100uF"
+    },
+    {
+      "case": "load_step_1a_to_2a",
+      "run_id": "20261202_155701_b6fd9004",
+      "metrics": [
+        {
+          "event": {
+            "event_id": "load_step_0",
+            "event_type": "load_step",
+            "start_time_s": 0.005,
+            "end_time_s": 0.00501,
+            "initial_value": 1.0,
+            "final_value": 2.0,
+            "step_size": 1.0,
+            "unit": "A"
+          },
+          "data_source": "spice_simulation",
+          "target_v": 5.0,
+          "tolerance_v": 0.05,
+          "period_s": 1e-05,
+          "pre_window_s": 0.001,
+          "post_window_s": 0.0069900000000000006,
+          "pre_event_mean_v": 4.97243993195445,
+          "post_event_mean_v": 4.98300168047229,
+          "post_event_min_v": 4.6689612911882925,
+          "post_event_max_v": 5.165364533102299,
+          "post_event_peak_time_s": 0.005155258873457395,
+          "droop_v": 0.3034786407661576,
+          "overshoot_v": 0.19292460114784848,
+          "maximum_absolute_deviation_v": 0.3034786407661576,
+          "maximum_relative_deviation_percent": 6.103213812919271,
+          "final_mean_v": 5.000013210328813,
+          "steady_state_error_v": 1.3210328813073602e-05,
+          "iae_vs": 0.0002356954381588338,
+          "ise_v2s": 3.136034992584279e-05,
+          "recovery_strict": {
+            "status": "OK",
+            "recovery_time_s": 0.006595003832461988,
+            "mode": "strict",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "recovery_loose": {
+            "status": "OK",
+            "recovery_time_s": 0.006596099751644454,
+            "mode": "loose",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "status": "OK",
+          "notes": []
+        }
+      ],
+      "limit_check": {
+        "checks": [
+          {
+            "name": "maximum_absolute_deviation_v",
+            "limit": 0.3,
+            "value": 0.3034786407661576,
+            "status": "FAIL"
+          },
+          {
+            "name": "recovery_time_s",
+            "limit": 0.01,
+            "value": 0.006595003832461988,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_tolerance_v",
+            "limit": 0.05,
+            "value": 0.05,
+            "status": "PASS"
+          }
+        ],
+        "status": "FAIL"
+      },
+      "point_count": 484355,
+      "data_source": "spice_simulation",
+      "capacitance": "cbom_330uF"
+    },
+    {
+      "case": "load_step_2a_to_1a",
+      "run_id": "20261202_155708_c705e462",
+      "metrics": [
+        {
+          "event": {
+            "event_id": "load_step_0",
+            "event_type": "load_step",
+            "start_time_s": 0.005,
+            "end_time_s": 0.00501,
+            "initial_value": 2.0,
+            "final_value": 1.0,
+            "step_size": -1.0,
+            "unit": "A"
+          },
+          "data_source": "spice_simulation",
+          "target_v": 5.0,
+          "tolerance_v": 0.05,
+          "period_s": 1e-05,
+          "pre_window_s": 0.001,
+          "post_window_s": 0.0069900000000000006,
+          "pre_event_mean_v": 4.968450132152981,
+          "post_event_mean_v": 5.005415015529561,
+          "post_event_min_v": 4.822844890465327,
+          "post_event_max_v": 5.281615796389581,
+          "post_event_peak_time_s": 0.005159669839242796,
+          "droop_v": 0.14560524168765365,
+          "overshoot_v": 0.3131656642366005,
+          "maximum_absolute_deviation_v": 0.3131656642366005,
+          "maximum_relative_deviation_percent": 6.303085588199238,
+          "final_mean_v": 4.999824643554813,
+          "steady_state_error_v": -0.0001753564451867362,
+          "iae_vs": 0.00019137763232680098,
+          "ise_v2s": 2.205144587015373e-05,
+          "recovery_strict": {
+            "status": "OK",
+            "recovery_time_s": 0.0065350085144348135,
+            "mode": "strict",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "recovery_loose": {
+            "status": "OK",
+            "recovery_time_s": 0.006550791234611911,
+            "mode": "loose",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "status": "OK",
+          "notes": []
+        }
+      ],
+      "limit_check": {
+        "checks": [
+          {
+            "name": "maximum_absolute_deviation_v",
+            "limit": 0.6,
+            "value": 0.3131656642366005,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_time_s",
+            "limit": 0.012,
+            "value": 0.0065350085144348135,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "point_count": 482774,
+      "data_source": "spice_simulation",
+      "capacitance": "cbom_330uF"
+    },
+    {
+      "case": "load_step_1a_to_2a",
+      "run_id": "20261202_155716_abba3e25",
+      "metrics": [
+        {
+          "event": {
+            "event_id": "load_step_0",
+            "event_type": "load_step",
+            "start_time_s": 0.005,
+            "end_time_s": 0.00501,
+            "initial_value": 1.0,
+            "final_value": 2.0,
+            "step_size": 1.0,
+            "unit": "A"
+          },
+          "data_source": "spice_simulation",
+          "target_v": 5.0,
+          "tolerance_v": 0.05,
+          "period_s": 1e-05,
+          "pre_window_s": 0.001,
+          "post_window_s": 0.0069900000000000006,
+          "pre_event_mean_v": 4.9736879533735365,
+          "post_event_mean_v": 4.9827950073967076,
+          "post_event_min_v": 4.770592100348824,
+          "post_event_max_v": 5.081546492950808,
+          "post_event_peak_time_s": 0.005225282987281226,
+          "droop_v": 0.20309585302471245,
+          "overshoot_v": 0.1078585395772711,
+          "maximum_absolute_deviation_v": 0.20309585302471245,
+          "maximum_relative_deviation_percent": 4.083405612267196,
+          "final_mean_v": 4.999089142832973,
+          "steady_state_error_v": -0.0009108571670273236,
+          "iae_vs": 0.0001755953168013601,
+          "ise_v2s": 1.7085934797114926e-05,
+          "recovery_strict": {
+            "status": "OK",
+            "recovery_time_s": 0.006345045336925366,
+            "mode": "strict",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "recovery_loose": {
+            "status": "OK",
+            "recovery_time_s": 0.00636567341426657,
+            "mode": "loose",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "status": "OK",
+          "notes": []
+        }
+      ],
+      "limit_check": {
+        "checks": [
+          {
+            "name": "maximum_absolute_deviation_v",
+            "limit": 0.3,
+            "value": 0.20309585302471245,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_time_s",
+            "limit": 0.01,
+            "value": 0.006345045336925366,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_tolerance_v",
+            "limit": 0.05,
+            "value": 0.05,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "point_count": 484364,
+      "data_source": "spice_simulation",
+      "capacitance": "cbom_660uF"
+    },
+    {
+      "case": "load_step_2a_to_1a",
+      "run_id": "20261202_155724_ea6247ae",
+      "metrics": [
+        {
+          "event": {
+            "event_id": "load_step_0",
+            "event_type": "load_step",
+            "start_time_s": 0.005,
+            "end_time_s": 0.00501,
+            "initial_value": 2.0,
+            "final_value": 1.0,
+            "step_size": -1.0,
+            "unit": "A"
+          },
+          "data_source": "spice_simulation",
+          "target_v": 5.0,
+          "tolerance_v": 0.05,
+          "period_s": 1e-05,
+          "pre_window_s": 0.001,
+          "post_window_s": 0.0069900000000000006,
+          "pre_event_mean_v": 4.976539854130394,
+          "post_event_mean_v": 5.005313774847336,
+          "post_event_min_v": 4.892552730522268,
+          "post_event_max_v": 5.209142091249709,
+          "post_event_peak_time_s": 0.0051997024513859074,
+          "droop_v": 0.08398712360812599,
+          "overshoot_v": 0.23260223711931527,
+          "maximum_absolute_deviation_v": 0.23260223711931527,
+          "maximum_relative_deviation_percent": 4.673975170243271,
+          "final_mean_v": 4.999412668512402,
+          "steady_state_error_v": -0.0005873314875977087,
+          "iae_vs": 0.00016374596509683434,
+          "ise_v2s": 1.3886018459129111e-05,
+          "recovery_strict": {
+            "status": "OK",
+            "recovery_time_s": 0.00587500036741587,
+            "mode": "strict",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "recovery_loose": {
+            "status": "OK",
+            "recovery_time_s": 0.006329821582173059,
+            "mode": "loose",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "status": "OK",
+          "notes": []
+        }
+      ],
+      "limit_check": {
+        "checks": [
+          {
+            "name": "maximum_absolute_deviation_v",
+            "limit": 0.6,
+            "value": 0.23260223711931527,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_time_s",
+            "limit": 0.012,
+            "value": 0.00587500036741587,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "point_count": 242151,
+      "data_source": "spice_simulation",
+      "capacitance": "cbom_660uF"
+    }
+  ],
+  "light_load_steps": [
+    {
+      "case": "load_step_0p5a_to_2a",
+      "run_id": "20261202_155731_1a97bfd7",
+      "metrics": [
+        {
+          "event": {
+            "event_id": "load_step_0",
+            "event_type": "load_step",
+            "start_time_s": 0.005,
+            "end_time_s": 0.00501,
+            "initial_value": 0.5,
+            "final_value": 2.0,
+            "step_size": 1.5,
+            "unit": "A"
+          },
+          "data_source": "spice_simulation",
+          "target_v": 5.0,
+          "tolerance_v": 0.05,
+          "period_s": 1e-05,
+          "pre_window_s": 0.001,
+          "post_window_s": 0.0069900000000000006,
+          "pre_event_mean_v": 4.96223607043928,
+          "post_event_mean_v": 4.973594331128355,
+          "post_event_min_v": 4.645242199516366,
+          "post_event_max_v": 5.122919825657961,
+          "post_event_peak_time_s": 0.00522527982904983,
+          "droop_v": 0.3169938709229143,
+          "overshoot_v": 0.16068375521868106,
+          "maximum_absolute_deviation_v": 0.3169938709229143,
+          "maximum_relative_deviation_percent": 6.38812556321716,
+          "final_mean_v": 4.999276145028971,
+          "steady_state_error_v": -0.0007238549710288922,
+          "iae_vs": 0.00026692850429107384,
+          "ise_v2s": 4.225004677193256e-05,
+          "recovery_strict": {
+            "status": "OK",
+            "recovery_time_s": 0.006385040171362377,
+            "mode": "strict",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "recovery_loose": {
+            "status": "OK",
+            "recovery_time_s": 0.006395605863942458,
+            "mode": "loose",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "status": "OK",
+          "notes": []
+        }
+      ],
+      "limit_check": {
+        "checks": [
+          {
+            "name": "maximum_absolute_deviation_v",
+            "limit": 0.6,
+            "value": 0.3169938709229143,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_time_s",
+            "limit": 0.012,
+            "value": 0.006385040171362377,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "point_count": 483078,
+      "data_source": "spice_simulation",
+      "capacitance": "cbom_660uF"
+    },
+    {
+      "case": "load_step_2a_to_0p5a",
+      "run_id": "20261202_155739_69232792",
+      "metrics": [
+        {
+          "event": {
+            "event_id": "load_step_0",
+            "event_type": "load_step",
+            "start_time_s": 0.005,
+            "end_time_s": 0.00501,
+            "initial_value": 2.0,
+            "final_value": 0.5,
+            "step_size": -1.5,
+            "unit": "A"
+          },
+          "data_source": "spice_simulation",
+          "target_v": 5.0,
+          "tolerance_v": 0.05,
+          "period_s": 1e-05,
+          "pre_window_s": 0.001,
+          "post_window_s": 0.0069900000000000006,
+          "pre_event_mean_v": 4.972816705968591,
+          "post_event_mean_v": 5.015012461737044,
+          "post_event_min_v": 4.923310111837825,
+          "post_event_max_v": 5.310085376160538,
+          "post_event_peak_time_s": 0.005209669218080326,
+          "droop_v": 0.04950659413076597,
+          "overshoot_v": 0.3372686701919472,
+          "maximum_absolute_deviation_v": 0.3372686701919472,
+          "maximum_relative_deviation_percent": 6.782246162162836,
+          "final_mean_v": 4.999598676891714,
+          "steady_state_error_v": -0.00040132310828600026,
+          "iae_vs": 0.00027845365240634874,
+          "ise_v2s": 4.2246850533883335e-05,
+          "recovery_strict": {
+            "status": "OK",
+            "recovery_time_s": 0.006014998021748708,
+            "mode": "strict",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "recovery_loose": {
+            "status": "OK",
+            "recovery_time_s": 0.0060304355217486155,
+            "mode": "loose",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "status": "OK",
+          "notes": []
+        }
+      ],
+      "limit_check": {
+        "checks": [
+          {
+            "name": "maximum_absolute_deviation_v",
+            "limit": 0.6,
+            "value": 0.3372686701919472,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_time_s",
+            "limit": 0.012,
+            "value": 0.006014998021748708,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "point_count": 482703,
+      "data_source": "spice_simulation",
+      "capacitance": "cbom_660uF"
+    }
+  ],
+  "tolerance_sensitivity": [
+    {
+      "case": "nominal",
+      "variation": "标称",
+      "kp": 0.0585,
+      "ki": 117.66,
+      "phase_margin_deg": 59.99228601744319,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 117.3065189397367,
+      "operating_duty": 0.4448006283608265,
+      "status": "STABLE"
+    },
+    {
+      "case": "L_minus20",
+      "variation": "电感 −20%",
+      "kp": 0.0585,
+      "ki": 117.66,
+      "phase_margin_deg": 70.01201086275626,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 116.68851153739598,
+      "operating_duty": 0.4448006283608265,
+      "status": "STABLE"
+    },
+    {
+      "case": "L_plus20",
+      "variation": "电感 +20%",
+      "kp": 0.0585,
+      "ki": 117.66,
+      "phase_margin_deg": 53.377486691252955,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 117.94123197877852,
+      "operating_duty": 0.4448006283608265,
+      "status": "STABLE"
+    },
+    {
+      "case": "C_minus20",
+      "variation": "电容 −20%",
+      "kp": 0.0585,
+      "ki": 117.66,
+      "phase_margin_deg": 57.316386013331254,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 116.45765553339022,
+      "operating_duty": 0.4448006283608265,
+      "status": "STABLE"
+    },
+    {
+      "case": "C_plus20",
+      "variation": "电容 +20%",
+      "kp": 0.0585,
+      "ki": 117.66,
+      "phase_margin_deg": 62.89065389326801,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 118.18003813729139,
+      "operating_duty": 0.4448006283608265,
+      "status": "STABLE"
+    },
+    {
+      "case": "ESR_plus50",
+      "variation": "ESR +50%",
+      "kp": 0.0585,
+      "ki": 117.66,
+      "phase_margin_deg": 76.2586348083813,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 117.29478316258987,
+      "operating_duty": 0.4448006283608265,
+      "status": "STABLE"
+    },
+    {
+      "case": "DCR_plus10",
+      "variation": "DCR +10%",
+      "kp": 0.0585,
+      "ki": 117.66,
+      "phase_margin_deg": 64.14259582768679,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 117.25956370722913,
+      "operating_duty": 0.4456086108126328,
+      "status": "STABLE"
+    },
+    {
+      "case": "Rds_plus21",
+      "variation": "Rds(on) +21%",
+      "kp": 0.0585,
+      "ki": 117.66,
+      "phase_margin_deg": 61.14171369458755,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 117.24255846274917,
+      "operating_duty": 0.4450163676214288,
+      "status": "STABLE"
+    },
+    {
+      "case": "temp_85c",
+      "variation": "85 °C（DCR +23.5%、Rds +21%）",
+      "kp": 0.0585,
+      "ki": 117.66,
+      "phase_margin_deg": 73.01658364592329,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 117.13173900574714,
+      "operating_duty": 0.44691604731924595,
+      "status": "STABLE"
+    },
+    {
+      "case": "kp_minus20",
+      "variation": "Kp −20%",
+      "kp": 0.04680000000000001,
+      "ki": 117.66,
+      "phase_margin_deg": 108.81326612302784,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 121.58656900522264,
+      "operating_duty": 0.4448006283608265,
+      "status": "STABLE"
+    },
+    {
+      "case": "kp_plus20",
+      "variation": "Kp +20%",
+      "kp": 0.0702,
+      "ki": 117.66,
+      "phase_margin_deg": 51.102407199824256,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 114.04025997174475,
+      "operating_duty": 0.4448006283608265,
+      "status": "STABLE"
+    },
+    {
+      "case": "ki_minus20",
+      "variation": "Ki −20%",
+      "kp": 0.0585,
+      "ki": 94.128,
+      "phase_margin_deg": 64.96301968852448,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 92.74398880235096,
+      "operating_duty": 0.4448006283608265,
+      "status": "STABLE"
+    },
+    {
+      "case": "ki_plus20",
+      "variation": "Ki +20%",
+      "kp": 0.0585,
+      "ki": 141.19199999999998,
+      "phase_margin_deg": 54.97668361676389,
+      "gain_margin_db": NaN,
+      "bandwidth_hz": 142.7025636696212,
+      "operating_duty": 0.4448006283608265,
+      "status": "STABLE"
+    }
+  ],
+  "tolerance_spice": [
+    {
+      "case": "load_step_1a_to_2a",
+      "run_id": "20261202_155815_1b8b2b9a",
+      "metrics": [
+        {
+          "event": {
+            "event_id": "load_step_0",
+            "event_type": "load_step",
+            "start_time_s": 0.005,
+            "end_time_s": 0.00501,
+            "initial_value": 1.0,
+            "final_value": 2.0,
+            "step_size": 1.0,
+            "unit": "A"
+          },
+          "data_source": "spice_simulation",
+          "target_v": 5.0,
+          "tolerance_v": 0.05,
+          "period_s": 1e-05,
+          "pre_window_s": 0.001,
+          "post_window_s": 0.0069900000000000006,
+          "pre_event_mean_v": 4.970709284573788,
+          "post_event_mean_v": 4.982765325842503,
+          "post_event_min_v": 4.733497202760722,
+          "post_event_max_v": 5.107479433188326,
+          "post_event_peak_time_s": 0.005195279721944011,
+          "droop_v": 0.23721208181306608,
+          "overshoot_v": 0.13677014861453785,
+          "maximum_absolute_deviation_v": 0.23721208181306608,
+          "maximum_relative_deviation_percent": 4.772197854121854,
+          "final_mean_v": 4.999266663763621,
+          "steady_state_error_v": -0.0007333362363786122,
+          "iae_vs": 0.000202259002327673,
+          "ise_v2s": 2.2271843763257645e-05,
+          "recovery_strict": {
+            "status": "OK",
+            "recovery_time_s": 0.0062150308402420034,
+            "mode": "strict",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "recovery_loose": {
+            "status": "OK",
+            "recovery_time_s": 0.006216526226209872,
+            "mode": "loose",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "status": "OK",
+          "notes": []
+        }
+      ],
+      "limit_check": {
+        "checks": [
+          {
+            "name": "maximum_absolute_deviation_v",
+            "limit": 0.3,
+            "value": 0.23721208181306608,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_time_s",
+            "limit": 0.01,
+            "value": 0.0062150308402420034,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_tolerance_v",
+            "limit": 0.05,
+            "value": 0.05,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "point_count": 484051,
+      "data_source": "spice_simulation",
+      "corner": "C_minus20"
+    },
+    {
+      "case": "load_step_1a_to_2a",
+      "run_id": "20261202_155823_3b68e782",
+      "metrics": [
+        {
+          "event": {
+            "event_id": "load_step_0",
+            "event_type": "load_step",
+            "start_time_s": 0.005,
+            "end_time_s": 0.00501,
+            "initial_value": 1.0,
+            "final_value": 2.0,
+            "step_size": 1.0,
+            "unit": "A"
+          },
+          "data_source": "spice_simulation",
+          "target_v": 5.0,
+          "tolerance_v": 0.05,
+          "period_s": 1e-05,
+          "pre_window_s": 0.001,
+          "post_window_s": 0.0069900000000000006,
+          "pre_event_mean_v": 4.971167011462949,
+          "post_event_mean_v": 4.983349091427313,
+          "post_event_min_v": 4.781270680069484,
+          "post_event_max_v": 5.058326094463745,
+          "post_event_peak_time_s": 0.005195295300807941,
+          "droop_v": 0.18989633139346473,
+          "overshoot_v": 0.08715908300079622,
+          "maximum_absolute_deviation_v": 0.18989633139346473,
+          "maximum_relative_deviation_percent": 3.81995477029006,
+          "final_mean_v": 4.998993790271393,
+          "steady_state_error_v": -0.0010062097286072103,
+          "iae_vs": 0.00015102137879113915,
+          "ise_v2s": 1.3173595980221978e-05,
+          "recovery_strict": {
+            "status": "OK",
+            "recovery_time_s": 0.00542504405618436,
+            "mode": "strict",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "recovery_loose": {
+            "status": "OK",
+            "recovery_time_s": 0.006215796506884821,
+            "mode": "loose",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "status": "OK",
+          "notes": []
+        }
+      ],
+      "limit_check": {
+        "checks": [
+          {
+            "name": "maximum_absolute_deviation_v",
+            "limit": 0.3,
+            "value": 0.18989633139346473,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_time_s",
+            "limit": 0.01,
+            "value": 0.00542504405618436,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_tolerance_v",
+            "limit": 0.05,
+            "value": 0.05,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "point_count": 484240,
+      "data_source": "spice_simulation",
+      "corner": "L_minus20"
+    }
+  ],
+  "line_steps": [
+    {
+      "case": "vin_step_down_12_to_9",
+      "run_id": "20261202_155747_2f71a43d",
+      "vout_final_v": 4.989701650233835,
+      "vout_min_v": 4.442476570450087,
+      "vout_max_v": 5.002264601590595,
+      "data_source": "spice_simulation"
+    },
+    {
+      "case": "vin_step_up_12_to_16",
+      "run_id": "20261202_155755_df8d08d7",
+      "vout_final_v": 5.002076910434663,
+      "vout_min_v": 4.962423422234782,
+      "vout_max_v": 5.542650086312619,
+      "data_source": "spice_simulation"
+    }
+  ],
+  "startup": {
+    "run_id": "20261202_155800_9d34d192",
+    "vout_peak_v": 5.009384643481209,
+    "point_count": 240592
+  },
+  "tuning": {
+    "candidate_kp": 0.02925,
+    "candidate_ki": 117.66,
+    "candidate_pm_deg": 57.70161421540085,
+    "candidate_bandwidth_hz": 198.28103538619166,
+    "spice_verification": {
+      "case": "load_step_1a_to_2a",
+      "run_id": "20261202_155807_04ccc8af",
+      "metrics": [
+        {
+          "event": {
+            "event_id": "load_step_0",
+            "event_type": "load_step",
+            "start_time_s": 0.005,
+            "end_time_s": 0.00501,
+            "initial_value": 1.0,
+            "final_value": 2.0,
+            "step_size": 1.0,
+            "unit": "A"
+          },
+          "data_source": "spice_simulation",
+          "target_v": 5.0,
+          "tolerance_v": 0.05,
+          "period_s": 1e-05,
+          "pre_window_s": 0.001,
+          "post_window_s": 0.0069900000000000006,
+          "pre_event_mean_v": 4.982376039556327,
+          "post_event_mean_v": 4.983361297952334,
+          "post_event_min_v": 4.7472768581134,
+          "post_event_max_v": 5.103218246925265,
+          "post_event_peak_time_s": 0.005235303192980103,
+          "droop_v": 0.2350991814429264,
+          "overshoot_v": 0.12084220736893858,
+          "maximum_absolute_deviation_v": 0.2350991814429264,
+          "maximum_relative_deviation_percent": 4.718615768388723,
+          "final_mean_v": 4.999775496292053,
+          "steady_state_error_v": -0.00022450370794668828,
+          "iae_vs": 0.00021453901860264514,
+          "ise_v2s": 2.3556640417349755e-05,
+          "recovery_strict": {
+            "status": "OK",
+            "recovery_time_s": 0.006465029854862964,
+            "mode": "strict",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "recovery_loose": {
+            "status": "OK",
+            "recovery_time_s": 0.006475822504824417,
+            "mode": "loose",
+            "hold_time_s": 0.0002,
+            "tolerance_v": 0.05,
+            "checked_from_s": 0.00501,
+            "notes": []
+          },
+          "status": "OK",
+          "notes": []
+        }
+      ],
+      "limit_check": {
+        "checks": [
+          {
+            "name": "maximum_absolute_deviation_v",
+            "limit": 0.3,
+            "value": 0.2350991814429264,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_time_s",
+            "limit": 0.01,
+            "value": 0.006465029854862964,
+            "status": "PASS"
+          },
+          {
+            "name": "recovery_tolerance_v",
+            "limit": 0.05,
+            "value": 0.05,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "point_count": 483818,
+      "data_source": "spice_simulation"
+    },
+    "selected_for_default": false,
+    "note": "默认 PI 参数未替换；候选仅在单工况验证，需更全面复核"
+  },
+  "data_source": "spice_simulation_plus_linearized_average_model",
+  "limitations": [
+    "Bode 来自线性化平均模型，不是 SPICE AC 扫描",
+    "温度对 Rds(on)/DCR 的影响未进入 SPICE 模型，由解析热模型单独评估",
+    "关断与重复启动未建模使能引脚，标记 NOT_VERIFIED",
+    "负载阶跃为恒流源阶跃，不是电子负载实测",
+    "容差敏感性中 DCR/Rds 的温度缩放为线性近似，非器件实测曲线"
+  ]
+}

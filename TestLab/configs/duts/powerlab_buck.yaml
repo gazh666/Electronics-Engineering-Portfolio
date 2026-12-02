@@ -1,0 +1,110 @@
+# PowerLab 非同步 Buck 电源规格（TestLab 第二阶段统一 DUT 模型）
+#
+# 来源：
+#   PowerLab/configs/buck_config.yaml
+#   PowerLab/configs/performance_limits.yaml
+#   PowerLab/configs/transient_limits.yaml
+#   PowerLab/docs/Design_Specification.md
+#   PowerLab/docs/Verification_Report.md
+#
+# 边界：PowerLab 规格本身是“工程研究版设计规格”，不是量产规格书，
+# 也不是 AEC-Q100/Q200 认证文件。当前无硬件实测（hardware_verified: false）。
+
+id: powerlab_buck
+name: PowerLab 12V→5V/2A 非同步 Buck
+project: PowerLab
+family: buck
+
+source:
+  evidence_level: project_assumption
+  hardware_verified: false
+  spec_files:
+    - PowerLab/configs/buck_config.yaml
+    - PowerLab/configs/performance_limits.yaml
+    - PowerLab/configs/transient_limits.yaml
+    - PowerLab/docs/Design_Specification.md
+    - PowerLab/docs/Verification_Report.md
+  verification_refs:
+    - PowerLab/results/hardware_audit_20261202_111039_37596fdb/audit_report.json
+    - PowerLab/results/hardware_loop_20261202_104125_b34b4280/loop_summary.json
+    - PowerLab/results/hardware_loop_20261202_104125_b34b4280/load_step_results.json
+
+input:
+  min_v: 9.0
+  nominal_v: 12.0
+  max_v: 16.0
+
+output:
+  min_v: 4.75
+  nominal_v: 5.0
+  max_v: 5.25
+  rated_current_a: 2.0
+  max_current_a: 2.0
+
+switching_frequency_hz: 100000.0
+
+ripple:
+  max_vpp: 0.05
+  limit_source: "PowerLab/docs/Design_Specification.md 第 2 节：输出纹波工程目标 ≤50 mVpp"
+
+efficiency:
+  min_percent: 88.0
+  measured_percent: 94.8808
+  measured_source: "imported_simulation:PowerLab/results/hardware_audit_20261202_111039_37596fdb/audit_report.json"
+  note: "88% 是 2 A/85 °C 工程目标；94.8808% 是 25 °C 历史仿真复现值，不是硬件实测"
+
+dynamic:
+  load_step_max_v: 0.30
+  load_step_recovery_max_s: 0.010
+  load_step_recovery_tolerance_v: 0.05
+  load_step_generic_max_v: 0.60
+  line_step_max_v: 0.50
+  line_step_recovery_max_s: 0.015
+  soft_start_overshoot_max_percent: 10.0
+  phase_margin_min_deg: 45.0
+  gain_margin_min_db: 6.0
+  limit_source: "PowerLab/configs/transient_limits.yaml（不得事后放宽）"
+
+protection:
+  input_uvlo_v: 4.25
+  input_ov_clamp_v: 24.0
+  overcurrent_sense_resistor_ohm: 0.025
+  overcurrent_threshold_a: null
+  output_overvoltage_protection: false
+  over_temperature_protection: false
+  short_circuit_protection: false
+  source: "PowerLab/docs/Design_Specification.md 第 6 节"
+  notes:
+    - "输出过压保护与过温保护在设计上缺失，属 DFMEA 高风险项，不能判 PASS"
+    - "过流阈值依赖 TPS40200 手册公式，当前未确认，标 hardware_required"
+
+thermal:
+  operating_min_c: -40.0
+  operating_max_c: 85.0
+  max_junction_c: 125.0
+  simulated_q1_junction_c: 86.3
+  simulated_d1_junction_c: 109.0
+  simulated_source: "PowerLab/docs/Verification_Report.md 第 3.2 节（一维热模型）"
+
+model_parameters:
+  topology: asynchronous_buck
+  duty_nominal: 0.4448
+  inductance_h: 0.000047
+  inductor_dcr_ohm: 0.0723
+  capacitance_f: 0.00066
+  capacitor_esr_ohm: 0.007
+  output_resistance_ohm: 0.02
+  efficiency_rated_percent: 92.08
+  efficiency_rated_condition: "85 °C、12 V/2 A、真实 BOM 重算"
+  load_step_legacy_capacitance_f: 0.0001
+
+test_limits:
+  vin_test_min_v: 9.0
+  vin_test_max_v: 16.0
+  load_test_max_a: 2.0
+  ambient_temperature_c: 25.0
+
+notes:
+  - "全部数值来自 PowerLab 既有工程规格与可复现仿真产物，本文件不新造指标。"
+  - "负载阶跃历史失败（100 µF，0.5493 V）必须保留为问题单，不得通过放宽限值消除。"
+  - "真实硬件验证状态：NOT_VERIFIED。"

@@ -1,0 +1,129 @@
+# 已知问题单（来自 PowerLab / BatteryLab 真实运行结果）
+#
+# 规则：
+#   1. 真实失败结果不得删除、不得改限值；
+#   2. 问题单必须记录现象、触发条件、检测过程、可能原因、定位步骤、
+#      恢复措施与验证结果；
+#   3. 状态只能 OPEN / CLOSED / ACCEPTED_RISK。
+
+version: "1.0"
+issues:
+  - id: ISSUE-PL-001
+    title: 负载阶跃 1→2 A 偏差 0.5493 V 超 0.30 V（100 µF 配置）
+    dut: powerlab_buck
+    severity: MAJOR
+    status: CLOSED
+    detected_by: PL-DYN-003
+    observed: "maximum_absolute_deviation_v = 0.5492807356893383 V"
+    limit: "≤0.30 V"
+    trigger: "输出电容 100 µF，负载 1 A→2 A 阶跃（10 µs 边沿）"
+    phenomenon: "VOUT 下陷 0.5493 V，恢复时间 7.285 ms"
+    detection: "PowerLab load_step_results.json 的限值判定为 FAIL"
+    possible_causes:
+      - "输出电容储能不足，瞬态电荷由电容提供"
+      - "环路带宽偏低，恢复依赖误差放大器"
+    localization_steps:
+      - "对比 100/330/660 µF 三组真实 SPICE 结果"
+      - "检查最大偏差随电容的单调关系"
+    corrective_action: "输出电容改为 660 µF（当前 BOM）"
+    verification: "PL-DYN-005 660 µF 结果 0.2031 V PASS；原 FAIL 结果保留"
+    source_file: "PowerLab/results/hardware_loop_20261202_104125_b34b4280/load_step_results.json"
+
+  - id: ISSUE-PL-002
+    title: 负载阶跃 1→2 A 偏差 0.3035 V 仍超 0.30 V（330 µF 候选）
+    dut: powerlab_buck
+    severity: MINOR
+    status: CLOSED
+    detected_by: PL-DYN-004
+    observed: "maximum_absolute_deviation_v = 0.3034786407661576 V"
+    limit: "≤0.30 V"
+    trigger: "输出电容 330 µF，负载 1 A→2 A 阶跃"
+    phenomenon: "仅超限 3.5 mV，但按固定限值仍判 FAIL"
+    detection: "PowerLab 限值判定 FAIL"
+    possible_causes:
+      - "330 µF 处于限值临界，容差与温度会放大风险"
+    localization_steps:
+      - "与 660 µF 结果比较，确认裕量不足"
+    corrective_action: "不采用 330 µF，改用 660 µF"
+    verification: "PL-DYN-005 PASS；本 FAIL 保留作为选型证据"
+    source_file: "PowerLab/results/hardware_loop_20261202_104125_b34b4280/load_step_results.json"
+
+  - id: ISSUE-PL-003
+    title: 输入 12→9 V 阶跃输出最低 4.4425 V，偏差 0.5575 V 超 0.50 V
+    dut: powerlab_buck
+    severity: MAJOR
+    status: OPEN
+    detected_by: PL-DYN-008
+    observed: "vout_min_v = 4.442476570450087 V"
+    limit: "line_step maximum_absolute_deviation_v ≤0.50 V"
+    trigger: "VIN 12 V→9 V 阶跃，负载 1 A"
+    phenomenon: "输入下跌时输出瞬时低于 4.75 V"
+    detection: "按 PowerLab transient_limits.yaml line_step 限值复算为 FAIL；PowerLab 原文未给出该项判定"
+    possible_causes:
+      - "输入电容储能不足"
+      - "环路对输入扰动响应偏慢"
+      - "占空比饱和后恢复延迟"
+    localization_steps:
+      - "复核 line_step_results.json 的 min/max 与限值口径"
+      - "对比 12→16 V 上升阶跃"
+    corrective_action: "待设计评审：增大输入电容或提高环路带宽"
+    verification: "尚未复测；状态保持 OPEN"
+    source_file: "PowerLab/results/hardware_loop_20261202_104125_b34b4280/line_step_results.json"
+
+  - id: ISSUE-PL-004
+    title: 输入 12→16 V 阶跃输出最高 5.5427 V，偏差 0.5427 V 超 0.50 V
+    dut: powerlab_buck
+    severity: MAJOR
+    status: OPEN
+    detected_by: PL-DYN-009
+    observed: "vout_max_v = 5.542650086312619 V"
+    limit: "line_step maximum_absolute_deviation_v ≤0.50 V"
+    trigger: "VIN 12 V→16 V 阶跃，负载 1 A"
+    phenomenon: "输入上升时输出瞬时过冲"
+    detection: "按 line_step 限值复算为 FAIL"
+    possible_causes:
+      - "环路对输入前馈不足"
+      - "输出电容 ESR 与补偿网络相位裕度不足"
+    localization_steps:
+      - "复核环路 Bode 与 line step 波形"
+    corrective_action: "待设计评审：增加输入前馈或调整补偿"
+    verification: "尚未复测；状态保持 OPEN"
+    source_file: "PowerLab/results/hardware_loop_20261202_104125_b34b4280/line_step_results.json"
+
+  - id: ISSUE-BMS-001
+    title: BMS 直采精度缺少硬件验证
+    dut: batterylab_bms
+    severity: MAJOR
+    status: OPEN
+    detected_by: BMS-FUNC-002
+    observed: "仅 Datasheet ±5 mV@25 °C、±10 mV@0-60 °C；外部前端模型 3.837 mV 不适用于直采链路"
+    limit: "±5 mV@25 °C"
+    trigger: "无标准源与样机"
+    phenomenon: "无法给出真实采集精度"
+    detection: "BMS-FUNC-002 状态 BLOCKED"
+    possible_causes:
+      - "缺少标准电压源与校准设备"
+    localization_steps:
+      - "准备 6.5 位 DMM 与可编程标准源"
+    corrective_action: "硬件台架搭建后执行"
+    verification: "NOT_VERIFIED"
+    source_file: "BatteryLab/docs/stage2/03_Analog_Accuracy_Report.md"
+
+  - id: ISSUE-CHG-001
+    title: 充电板输入保护与反接保护未验证
+    dut: batterylab_charger
+    severity: MAJOR
+    status: OPEN
+    detected_by: CHG-PROT-001
+    observed: "仅有 BQ24610 器件工作范围，无实测保护动作"
+    limit: "输入异常时停止充电且无损坏"
+    trigger: "无真实充电板"
+    phenomenon: "保护动作时序不可验证"
+    detection: "CHG-PROT-001/002 状态 BLOCKED"
+    possible_causes:
+      - "PCB 的 VCC/CE/ACDRV/BATDRV/STAT 网络为单端"
+    localization_steps:
+      - "复核 BatteryLab 阶段二 PCB 评审"
+    corrective_action: "修订 PCB 并搭建硬件台架"
+    verification: "NOT_VERIFIED"
+    source_file: "BatteryLab/docs/stage2/05_PCB_Design_Review.md"

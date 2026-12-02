@@ -1,0 +1,16 @@
+﻿board,designator,current,candidate,same_footprint,change_required,comparison,status
+BMS,Q1/Q2,CSD18540Q5B,CSD18532Q5B,是（SON 5x6）,无需改 PCB；重算 Rds/Qg/损耗,60 V；Rds(max) 3.2 mΩ vs 2.2 mΩ；Qg 58 nC vs 53 nC；损耗升高，需重算,理论兼容，未上板
+BMS,Q1/Q2,CSD18540Q5B,CSD18542Q5B,待核（同级 SON）,需取得 Datasheet 并核对封装,参数未本地归档，不能给出结论,NOT_VERIFIED
+BMS,RS1,WSK2512R0100FEA,WSK2512R0100DEA,是（WSK2512 四端）,无需改 PCB；容差由 ±1% 提升到 ±0.5%,TCR 同为 ±35 ppm/°C；1 W；0.5% 档可降低电流增益误差,同封装可替换，未上板
+BMS,RS1,WSK2512R0100FEA,WSL3637R0100FEA,否（2512 四端→3637 两端）,需改封装/铺铜并重做 Kelvin,3 W，TCR ±50 ppm/°C；面积显著增大,备选，未上板
+BMS,R101-R105,47 Ω 2512 1 W,CRCW251247R0FKEG,是（2512）,无需改 PCB；阻值不变,同为 1 W，TCR/容差需按 Vishay 数据手册复核,同封装可替换，未上板
+BMS,U1,BQ76922,BQ76942,待核（RSN 32）,需核对引脚与寄存器,同为 3-5S 级别但配置不同,NOT_VERIFIED
+CHG,Q3,CSD17578Q5A,CSD17581Q5A,是,无需改 PCB；重算开关损耗,Rds 更低、Qg 更高,理论兼容，未上板
+CHG,Q4,CSD17581Q5A,CSD17578Q5A,是,无需改 PCB；重算开关损耗,Rds 更高、Qg 更低,理论兼容，未上板
+CHG,L1,SRN6045-220M,SRN6045-150M,是,无需改 PCB；重算纹波/LC 谐振,"15 µH, Isat 2.3 A, DCR 95.8 mΩ；纹波升高",理论兼容，未上板
+CHG,L1,SRN6045-220M,SRN6045-330M,是,无需改 PCB；Isat 余量不足,"33 µH, Isat 1.5 A；1.15 A 峰值下余量 30%",余量不足，不推荐
+CHG,D1,"BAT54,215","BAT54S,215",否（单管→双管）,改封装与连线,双管共阴，适合双路钳位,需改 PCB
+CHG,C205/C206,4.7 µF 25 V X7R 1206,CL31B475KBHNNNE,是,无需改 PCB；需核对 DC Bias,标称相同，DC Bias 曲线待核,DATASHEET_PENDING
+CHG,U2,BQ24610,BQ24617,是（RGE 24）,核对 ACOV 26 V 与外围,ACOV 阈值不同；18 V 适配器下均可用,理论兼容，未上板
+BOTH,—,未装,SMBJ16A / SMBJ18A TVS,新增,需新增封装与布局,输入瞬态抑制；当前设计无 TVS,设计建议，未验证
+BMS,J4 外部,未装,Murata NCP15XH103F03RC,探头,无 PCB 改动（外部探头）,10 kΩ B=3380；与 B=3950 模型有偏差，需重标定,DATASHEET_PENDING

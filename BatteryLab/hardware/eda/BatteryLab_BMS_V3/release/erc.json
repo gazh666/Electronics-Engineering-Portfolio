@@ -1,0 +1,923 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-02T18:20:07",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/71797f72-4fee-42c8-af92-7c75326cbf65",
+            "violations": [
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 118.11
+                            },
+                            "uuid": "de4d8bd4-8240-4729-9f80-cbf73ccef145"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 120.65
+                            },
+                            "uuid": "89915b27-bd20-4f17-911f-bf66c9b2c576"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 115.57
+                            },
+                            "uuid": "087c56e0-9b4b-4179-8f95-6bd04d029740"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 123.19
+                            },
+                            "uuid": "f2fa3c68-2648-4a4b-a301-289751b86f8f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 113.03
+                            },
+                            "uuid": "af23b67e-0e9c-4c8e-bf2a-940761b0f5a9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 125.73
+                            },
+                            "uuid": "abc480ec-641b-4fb2-8ce5-f8b90297ce50"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 110.49
+                            },
+                            "uuid": "480784e6-9561-4920-948e-920860933903"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 128.27
+                            },
+                            "uuid": "628dacc6-600d-4c06-8344-a922c5604e03"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 107.95
+                            },
+                            "uuid": "a3ae966a-a25d-49e5-88dc-cdfa37a40a5b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 130.81
+                            },
+                            "uuid": "d12b4627-ab87-4cb5-a00a-3b5ff7ed336f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 105.41
+                            },
+                            "uuid": "af44e06f-0ae1-45dc-94ef-99f5d4fb2eb2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 102.87
+                            },
+                            "uuid": "2d04bad5-f016-4e81-805f-ff7c9e6f5b23"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 135.89
+                            },
+                            "uuid": "0f16319f-f0a4-493e-a23b-1c919a8e3108"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 100.33
+                            },
+                            "uuid": "53fa2b17-fbcf-48a6-9c32-865e62f1ed7a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 138.43
+                            },
+                            "uuid": "d3aa7cb2-d5aa-4697-a134-f5e5ec1c22b7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "在 'D:\\桌面\\kaifa\\BatteryLab\\hardware\\eda\\BatteryLab_BMS_V3/../libraries/BatteryLab.kicad_sym' 中找不到符号库 'BatteryLab'",
+                    "items": [
+                        {
+                            "description": "符号 U1 [BQ76922]",
+                            "pos": {
+                                "x": 78.74,
+                                "y": 119.38
+                            },
+                            "uuid": "4c930f10-dc4d-49a4-af98-d2e0049c537c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 100.33
+                            },
+                            "uuid": "11095f5f-ffd0-4cc1-ba92-bf9a53a66e0a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 138.43
+                            },
+                            "uuid": "9a1f5005-817c-40b4-8ce1-eb13b396035d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 102.87
+                            },
+                            "uuid": "83ab15cc-e2b7-4b74-b203-8dc9983c39e5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 135.89
+                            },
+                            "uuid": "ed3afb22-2eb8-4b61-b135-f0690825a8f3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 105.41
+                            },
+                            "uuid": "402f552c-4653-4274-8033-4f2702842cc7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 133.35
+                            },
+                            "uuid": "5e314c09-2fc9-481b-9d97-c9fd98903c7f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 107.95
+                            },
+                            "uuid": "2be0791a-2f93-4a62-a1e9-aaf9c82ce5a2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 130.81
+                            },
+                            "uuid": "57acc43d-e54d-4318-a700-c45ad4ff1357"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 110.49
+                            },
+                            "uuid": "a63565d1-f29c-4397-acfb-48449ec34312"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 128.27
+                            },
+                            "uuid": "43b6da46-5c24-4ca3-a93f-2c6e89e25f9c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 113.03
+                            },
+                            "uuid": "16a2963f-6d94-4c95-9d5c-228505b40765"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 115.57
+                            },
+                            "uuid": "b6577286-e252-4347-b2dd-a9e227728430"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 118.11
+                            },
+                            "uuid": "e2ae8a73-1461-463e-b9a5-d701b4d97399"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 96.52,
+                                "y": 120.65
+                            },
+                            "uuid": "bad84c6f-ed15-4d78-ab47-c344586ef8ca"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 182.88,
+                                "y": 58.42
+                            },
+                            "uuid": "2e93791b-39d2-4e44-8810-8a003171b530"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 182.88,
+                                "y": 63.5
+                            },
+                            "uuid": "7a11db2a-275c-4ba6-a392-1a845780ad5c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 182.88,
+                                "y": 116.84
+                            },
+                            "uuid": "75a3b1d5-c5a4-4be1-ada8-519c33268d43"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 182.88,
+                                "y": 121.92
+                            },
+                            "uuid": "2fb8f7a4-8d30-4fc2-985a-b0a338696c6c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 182.88,
+                                "y": 55.88
+                            },
+                            "uuid": "2dacf57a-8492-4d9e-bcb4-38b6261c6520"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 182.88,
+                                "y": 66.04
+                            },
+                            "uuid": "6d818f0d-87b2-48e8-afd8-2cee2cd443cb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 182.88,
+                                "y": 114.3
+                            },
+                            "uuid": "de021f7b-d9e9-4435-933d-5918bff8013f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 182.88,
+                                "y": 124.46
+                            },
+                            "uuid": "bd6a6e0a-c1ec-45a8-bbc6-5493330d4451"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "在 'D:\\桌面\\kaifa\\BatteryLab\\hardware\\eda\\BatteryLab_BMS_V3/../libraries/BatteryLab.kicad_sym' 中找不到符号库 'BatteryLab'",
+                    "items": [
+                        {
+                            "description": "符号 Q1 [NMOS_SON5x6]",
+                            "pos": {
+                                "x": 200.66,
+                                "y": 60.96
+                            },
+                            "uuid": "08a02b0f-a850-41f7-8cc5-e5d499b13a08"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "在 'D:\\桌面\\kaifa\\BatteryLab\\hardware\\eda\\BatteryLab_BMS_V3/../libraries/BatteryLab.kicad_sym' 中找不到符号库 'BatteryLab'",
+                    "items": [
+                        {
+                            "description": "符号 Q2 [NMOS_SON5x6]",
+                            "pos": {
+                                "x": 200.66,
+                                "y": 119.38
+                            },
+                            "uuid": "4f68b449-ffeb-45a4-aa86-9700d225d770"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 218.44,
+                                "y": 55.88
+                            },
+                            "uuid": "5eec70cd-2684-4a2f-9b0f-b686651acd60"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 218.44,
+                                "y": 114.3
+                            },
+                            "uuid": "c5da503c-b367-4554-a068-1179ed1d4628"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 218.44,
+                                "y": 58.42
+                            },
+                            "uuid": "046bb390-5d29-4eb8-a1f2-ee0317191cb6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 218.44,
+                                "y": 63.5
+                            },
+                            "uuid": "78f91631-cd5c-40d0-9963-ed4f08d2499b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 218.44,
+                                "y": 116.84
+                            },
+                            "uuid": "2d70e252-2fd1-4ba5-9096-5c10578dbde1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 218.44,
+                                "y": 121.92
+                            },
+                            "uuid": "64d4f832-a46e-4691-8df2-724281842418"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 241.3,
+                                "y": 59.69
+                            },
+                            "uuid": "ba2b741f-a6b8-487e-8454-90a93b71858a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 241.3,
+                                "y": 62.23
+                            },
+                            "uuid": "2a5129d7-b843-4c1c-a2ce-07caa3fa02bc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "在 'D:\\桌面\\kaifa\\BatteryLab\\hardware\\eda\\BatteryLab_BMS_V3/../libraries/BatteryLab.kicad_sym' 中找不到符号库 'BatteryLab'",
+                    "items": [
+                        {
+                            "description": "符号 RS1 [Shunt_WSK2512_4T]",
+                            "pos": {
+                                "x": 259.08,
+                                "y": 60.96
+                            },
+                            "uuid": "014351d2-1821-41fb-96bc-0f934dbda970"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 276.86,
+                                "y": 59.69
+                            },
+                            "uuid": "838ebcf0-bf04-4d47-8098-40dadc903e27"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 276.86,
+                                "y": 62.23
+                            },
+                            "uuid": "92930b39-ea70-4234-a320-f799b7d5e6ec"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 414.02,
+                                "y": 58.42
+                            },
+                            "uuid": "284ac867-d0a0-458b-9306-1aaf64bd5b95"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 414.02,
+                                "y": 63.5
+                            },
+                            "uuid": "0cbd0f4b-5cf8-4727-b5d8-c7deade09538"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 414.02,
+                                "y": 101.6
+                            },
+                            "uuid": "4b2113ff-1655-4f33-8b9c-fea785f47bd7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 414.02,
+                                "y": 137.16
+                            },
+                            "uuid": "3b6a7bb2-a931-454f-9ceb-86332feca536"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 414.02,
+                                "y": 142.24
+                            },
+                            "uuid": "33be0648-c5e3-4d40-a52f-4abb15c31a18"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 414.02,
+                                "y": 182.88
+                            },
+                            "uuid": "a003c72c-9126-4555-b5c1-d31f74865d57"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 414.02,
+                                "y": 66.04
+                            },
+                            "uuid": "2b1d9567-10ca-461e-bafc-1e2717125952"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "线, 长度 3.81 mm",
+                            "pos": {
+                                "x": 414.02,
+                                "y": 144.78
+                            },
+                            "uuid": "47b9ff1f-8de8-4440-8c59-18f140da5e53"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                }
+            ]
+        }
+    ],
+    "source": "BatteryLab_BMS_V3.kicad_sch"
+}

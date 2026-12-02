@@ -1,0 +1,18 @@
+[
+  {
+    "case": "vin_step_down_12_to_9",
+    "run_id": "20261202_155747_2f71a43d",
+    "vout_final_v": 4.989701650233835,
+    "vout_min_v": 4.442476570450087,
+    "vout_max_v": 5.002264601590595,
+    "data_source": "spice_simulation"
+  },
+  {
+    "case": "vin_step_up_12_to_16",
+    "run_id": "20261202_155755_df8d08d7",
+    "vout_final_v": 5.002076910434663,
+    "vout_min_v": 4.962423422234782,
+    "vout_max_v": 5.542650086312619,
+    "data_source": "spice_simulation"
+  }
+]

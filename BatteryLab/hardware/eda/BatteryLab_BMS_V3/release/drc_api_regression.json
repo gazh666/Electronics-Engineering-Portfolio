@@ -1,0 +1,189 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-02T18:26:37",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "封装特性与符号不匹配: '从物料清单中移除' 设置不一致",
+            "items": [
+                {
+                    "description": "封装 TP1",
+                    "pos": {
+                        "x": 69.0,
+                        "y": 13.0
+                    },
+                    "uuid": "b6dc5547-e247-412b-a5e0-3e7d4ae84d01"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "封装特性与符号不匹配: '从物料清单中移除' 设置不一致",
+            "items": [
+                {
+                    "description": "封装 TP2",
+                    "pos": {
+                        "x": 69.0,
+                        "y": 21.0
+                    },
+                    "uuid": "ef3fcf4e-c616-4f3b-8c12-fb5332b557b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "封装特性与符号不匹配: '从物料清单中移除' 设置不一致",
+            "items": [
+                {
+                    "description": "封装 TP3",
+                    "pos": {
+                        "x": 76.0,
+                        "y": 48.0
+                    },
+                    "uuid": "2b5f59e7-53e0-490d-9518-a109f98b0e04"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "封装特性与符号不匹配: '从物料清单中移除' 设置不一致",
+            "items": [
+                {
+                    "description": "封装 TP4",
+                    "pos": {
+                        "x": 76.0,
+                        "y": 54.0
+                    },
+                    "uuid": "8dd938ef-f230-4950-acaa-9ddb9316707a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "字段 'Datasheet' 不一致: (PCB: '', 原理图: 'https://www.ti.com/lit/ds/symlink/bq76922.pdf')",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 36.0
+                    },
+                    "uuid": "eace0faa-ccbc-44d7-adad-5c0b10cfedbb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "封装 H4",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 67.0
+                    },
+                    "uuid": "3ae4c3f6-be7b-492b-b7d6-1d51a5dc1d4d"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "封装 H2",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 5.0
+                    },
+                    "uuid": "46c30e21-9e20-44c9-a6a6-3a7ae92ee636"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "封装 H1",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 5.0
+                    },
+                    "uuid": "aa811734-a126-4c17-a5ee-b8b868e97821"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "封装 H3",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 67.0
+                    },
+                    "uuid": "d40fdccc-9a32-4e62-803d-9baf1e2dda96"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        }
+    ],
+    "source": "BatteryLab_BMS_V3.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "封装 'Texas_RSN_WQFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm' 与库 'Package_DFN_QFN' 中的副本不匹配",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 36.0
+                    },
+                    "uuid": "eace0faa-ccbc-44d7-adad-5c0b10cfedbb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        }
+    ]
+}

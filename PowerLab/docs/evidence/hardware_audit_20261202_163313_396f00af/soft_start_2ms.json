@@ -1,0 +1,9 @@
+{
+  "run_id": "20261202_163318_e055086c",
+  "soft_start_duration_s": 0.002,
+  "overshoot_percent": 0.45798245534541593,
+  "peak_inductor_current_a": 2.4446602729987603,
+  "peak_input_current_a": 3.830548840566268,
+  "point_count": 240871,
+  "data_source": "spice_simulation"
+}

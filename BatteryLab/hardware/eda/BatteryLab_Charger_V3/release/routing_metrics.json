@@ -1,0 +1,508 @@
+{
+  "file": "D:\\桌面\\kaifa\\BatteryLab\\hardware\\eda\\BatteryLab_Charger_V3\\BatteryLab_Charger_V3.kicad_pcb",
+  "footprint_count": 44,
+  "copper_layer_count": 4,
+  "track_segment_count": 376,
+  "via_count": 58,
+  "total_track_length_mm": 1216.527,
+  "board_width_mm": 100.1,
+  "board_height_mm": 72.1,
+  "zone_count": 3,
+  "zone_filled_count": 3,
+  "zone_layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu"
+  ],
+  "arc_count": 0,
+  "segments_per_layer": {
+    "B.Cu": 8,
+    "F.Cu": 298,
+    "In2.Cu": 70
+  },
+  "via_drill_mm_values": [
+    0.3
+  ],
+  "via_diameter_mm_values": [
+    0.6
+  ],
+  "via_types": [
+    "through"
+  ],
+  "via_diameter_by_layer": {
+    "B.Cu": [
+      0.6
+    ],
+    "F.Cu": [
+      0.6
+    ],
+    "In1.Cu": [
+      0.6
+    ],
+    "In2.Cu": [
+      0.6
+    ]
+  },
+  "net_track_length_mm": {
+    "ACDRV_GATE": 10.168,
+    "ACSET": 15.87,
+    "ADAPTER_N": 45.358,
+    "ADAPTER_P": 105.211,
+    "BATDRV_GATE": 6.556,
+    "BTST": 25.765,
+    "CHARGE_ENABLE": 4.915,
+    "GND": 319.174,
+    "HIDRV_GATE": 0.2,
+    "INPUT_RAW": 48.565,
+    "ISET1": 21.927,
+    "ISET2": 26.885,
+    "LED_PG_A": 4.125,
+    "LED_STAT1_A": 4.108,
+    "LED_STAT2_A": 4.127,
+    "LODRV_GATE": 31.363,
+    "PG_LED": 9.652,
+    "PHASE": 107.762,
+    "REGN": 53.516,
+    "SENSE_N": 85.374,
+    "SENSE_P": 105.81,
+    "STAT1_LED": 6.111,
+    "STAT2_LED": 10.384,
+    "TS_NTC": 22.767,
+    "TTC": 25.176,
+    "VCC": 6.476,
+    "VFB": 25.828,
+    "VREF_3V3": 83.353
+  },
+  "net_segment_count": {
+    "ACDRV_GATE": 6,
+    "ACSET": 6,
+    "ADAPTER_N": 4,
+    "ADAPTER_P": 46,
+    "BATDRV_GATE": 3,
+    "BTST": 9,
+    "CHARGE_ENABLE": 4,
+    "GND": 71,
+    "HIDRV_GATE": 1,
+    "INPUT_RAW": 9,
+    "ISET1": 10,
+    "ISET2": 13,
+    "LED_PG_A": 3,
+    "LED_STAT1_A": 3,
+    "LED_STAT2_A": 3,
+    "LODRV_GATE": 12,
+    "PG_LED": 8,
+    "PHASE": 50,
+    "REGN": 13,
+    "SENSE_N": 16,
+    "SENSE_P": 17,
+    "STAT1_LED": 4,
+    "STAT2_LED": 8,
+    "TS_NTC": 8,
+    "TTC": 11,
+    "VCC": 5,
+    "VFB": 11,
+    "VREF_3V3": 22
+  },
+  "net_via_count": {
+    "ACDRV_GATE": 2,
+    "ACSET": 2,
+    "ADAPTER_N": 1,
+    "ADAPTER_P": 3,
+    "BTST": 2,
+    "GND": 24,
+    "INPUT_RAW": 1,
+    "ISET1": 2,
+    "LODRV_GATE": 2,
+    "PG_LED": 2,
+    "SENSE_N": 2,
+    "SENSE_P": 3,
+    "STAT2_LED": 2,
+    "TS_NTC": 2,
+    "TTC": 2,
+    "VFB": 2,
+    "VREF_3V3": 4
+  },
+  "footprints": [
+    {
+      "reference": "C201",
+      "value": "56nF",
+      "layer": "F.Cu",
+      "x_mm": 56.0,
+      "y_mm": 46.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "C202",
+      "value": "1uF",
+      "layer": "F.Cu",
+      "x_mm": 62.0,
+      "y_mm": 46.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "C203",
+      "value": "1uF",
+      "layer": "F.Cu",
+      "x_mm": 68.0,
+      "y_mm": 46.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "C204",
+      "value": "0.1uF",
+      "layer": "F.Cu",
+      "x_mm": 56.0,
+      "y_mm": 40.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "C205",
+      "value": "4.7uF",
+      "layer": "F.Cu",
+      "x_mm": 66.0,
+      "y_mm": 26.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "C206",
+      "value": "4.7uF",
+      "layer": "F.Cu",
+      "x_mm": 72.0,
+      "y_mm": 26.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "C207",
+      "value": "10uF",
+      "layer": "F.Cu",
+      "x_mm": 26.0,
+      "y_mm": 10.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "C208",
+      "value": "1uF",
+      "layer": "F.Cu",
+      "x_mm": 34.0,
+      "y_mm": 42.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "D1",
+      "value": "BAT54",
+      "layer": "F.Cu",
+      "x_mm": 62.0,
+      "y_mm": 40.0,
+      "rotation_deg": 180.0
+    },
+    {
+      "reference": "D3",
+      "value": "LED",
+      "layer": "F.Cu",
+      "x_mm": 36.5,
+      "y_mm": 51.5,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "D4",
+      "value": "LED",
+      "layer": "F.Cu",
+      "x_mm": 36.5,
+      "y_mm": 54.5,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "D5",
+      "value": "LED",
+      "layer": "F.Cu",
+      "x_mm": 44.0,
+      "y_mm": 54.5,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "H1",
+      "value": "MountingHole_3.2mm_M3",
+      "layer": "F.Cu",
+      "x_mm": 5.0,
+      "y_mm": 5.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "H2",
+      "value": "MountingHole_3.2mm_M3",
+      "layer": "F.Cu",
+      "x_mm": 95.0,
+      "y_mm": 5.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "H3",
+      "value": "MountingHole_3.2mm_M3",
+      "layer": "F.Cu",
+      "x_mm": 5.0,
+      "y_mm": 67.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "H4",
+      "value": "MountingHole_3.2mm_M3",
+      "layer": "F.Cu",
+      "x_mm": 95.0,
+      "y_mm": 67.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "J5",
+      "value": "ADAPTER",
+      "layer": "F.Cu",
+      "x_mm": 9.0,
+      "y_mm": 14.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "J6",
+      "value": "BATTERY",
+      "layer": "F.Cu",
+      "x_mm": 72.0,
+      "y_mm": 15.0,
+      "rotation_deg": -90.0
+    },
+    {
+      "reference": "L1",
+      "value": "22uH",
+      "layer": "F.Cu",
+      "x_mm": 51.0,
+      "y_mm": 20.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "Q3",
+      "value": "CSD17578Q5A",
+      "layer": "F.Cu",
+      "x_mm": 33.0,
+      "y_mm": 20.0,
+      "rotation_deg": 180.0
+    },
+    {
+      "reference": "Q4",
+      "value": "CSD17581Q5A",
+      "layer": "F.Cu",
+      "x_mm": 41.0,
+      "y_mm": 20.0,
+      "rotation_deg": 180.0
+    },
+    {
+      "reference": "R201",
+      "value": "100k",
+      "layer": "F.Cu",
+      "x_mm": 26.0,
+      "y_mm": 38.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R202",
+      "value": "475k",
+      "layer": "F.Cu",
+      "x_mm": 32.0,
+      "y_mm": 38.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R203",
+      "value": "154k",
+      "layer": "F.Cu",
+      "x_mm": 22.0,
+      "y_mm": 46.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R204",
+      "value": "10k",
+      "layer": "F.Cu",
+      "x_mm": 28.0,
+      "y_mm": 46.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R205",
+      "value": "316k",
+      "layer": "F.Cu",
+      "x_mm": 22.0,
+      "y_mm": 52.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R206",
+      "value": "10k",
+      "layer": "F.Cu",
+      "x_mm": 28.0,
+      "y_mm": 52.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R207",
+      "value": "100k",
+      "layer": "F.Cu",
+      "x_mm": 46.0,
+      "y_mm": 38.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R208",
+      "value": "10k",
+      "layer": "F.Cu",
+      "x_mm": 52.0,
+      "y_mm": 38.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R209",
+      "value": "430k",
+      "layer": "F.Cu",
+      "x_mm": 46.0,
+      "y_mm": 58.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R210",
+      "value": "9.31k",
+      "layer": "F.Cu",
+      "x_mm": 52.0,
+      "y_mm": 58.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R211",
+      "value": "10R",
+      "layer": "F.Cu",
+      "x_mm": 30.5,
+      "y_mm": 42.5,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R212",
+      "value": "10k",
+      "layer": "F.Cu",
+      "x_mm": 32.5,
+      "y_mm": 46.5,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R213",
+      "value": "1k",
+      "layer": "F.Cu",
+      "x_mm": 33.0,
+      "y_mm": 51.5,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R214",
+      "value": "1k",
+      "layer": "F.Cu",
+      "x_mm": 33.0,
+      "y_mm": 54.5,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R215",
+      "value": "1k",
+      "layer": "F.Cu",
+      "x_mm": 40.5,
+      "y_mm": 54.5,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R216",
+      "value": "100k",
+      "layer": "F.Cu",
+      "x_mm": 40.5,
+      "y_mm": 40.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "R217",
+      "value": "100k",
+      "layer": "F.Cu",
+      "x_mm": 43.5,
+      "y_mm": 42.5,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "RS2",
+      "value": "0.01R",
+      "layer": "F.Cu",
+      "x_mm": 60.0,
+      "y_mm": 20.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "RS3",
+      "value": "0.01R",
+      "layer": "F.Cu",
+      "x_mm": 20.0,
+      "y_mm": 16.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "TP5",
+      "value": "ADAPTER_P",
+      "layer": "F.Cu",
+      "x_mm": 78.0,
+      "y_mm": 58.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "TP6",
+      "value": "PHASE",
+      "layer": "F.Cu",
+      "x_mm": 84.0,
+      "y_mm": 58.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "TP7",
+      "value": "SENSE_P",
+      "layer": "F.Cu",
+      "x_mm": 90.0,
+      "y_mm": 58.0,
+      "rotation_deg": 0.0
+    },
+    {
+      "reference": "U2",
+      "value": "BQ24610",
+      "layer": "F.Cu",
+      "x_mm": 38.0,
+      "y_mm": 46.0,
+      "rotation_deg": 0.0
+    }
+  ],
+  "project": "BatteryLab_Charger_V3",
+  "erc": {
+    "total": 43,
+    "by_severity": {
+      "warning": 43
+    },
+    "by_type": {
+      "warning:endpoint_off_grid": 40,
+      "warning:lib_symbol_issues": 3
+    }
+  },
+  "drc": {
+    "by_severity": {
+      "warning": 1
+    },
+    "by_type": {
+      "warning:lib_footprint_mismatch": 1
+    },
+    "unconnected_items": 1,
+    "schematic_parity": 8
+  },
+  "unconnected_net_count": 1,
+  "pin_audit": {
+    "total": 25,
+    "match": 25,
+    "ok_unconnected": 0,
+    "mismatch": 0
+  },
+  "disclaimer": "ENGINEERING DESIGN PROTOTYPE / NOT HARDWARE VALIDATED / NOT APPROVED FOR MANUFACTURING"
+}

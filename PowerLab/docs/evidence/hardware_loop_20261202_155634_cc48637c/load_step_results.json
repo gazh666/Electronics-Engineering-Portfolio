@@ -1,0 +1,482 @@
+[
+  {
+    "case": "load_step_1a_to_2a",
+    "run_id": "20261202_155643_9037ef54",
+    "metrics": [
+      {
+        "event": {
+          "event_id": "load_step_0",
+          "event_type": "load_step",
+          "start_time_s": 0.005,
+          "end_time_s": 0.00501,
+          "initial_value": 1.0,
+          "final_value": 2.0,
+          "step_size": 1.0,
+          "unit": "A"
+        },
+        "data_source": "spice_simulation",
+        "target_v": 5.0,
+        "tolerance_v": 0.05,
+        "period_s": 1e-05,
+        "pre_window_s": 0.001,
+        "post_window_s": 0.0069900000000000006,
+        "pre_event_mean_v": 4.969909318324626,
+        "post_event_mean_v": 4.982750407560486,
+        "post_event_min_v": 4.420628582635287,
+        "post_event_max_v": 5.398929446925978,
+        "post_event_peak_time_s": 0.005095215556765772,
+        "droop_v": 0.5492807356893383,
+        "overshoot_v": 0.4290201286013522,
+        "maximum_absolute_deviation_v": 0.5492807356893383,
+        "maximum_relative_deviation_percent": 11.052127926440775,
+        "final_mean_v": 4.998901296954332,
+        "steady_state_error_v": -0.001098703045667726,
+        "iae_vs": 0.00038985405344437146,
+        "ise_v2s": 8.787617529236748e-05,
+        "recovery_strict": {
+          "status": "OK",
+          "recovery_time_s": 0.007285004783805487,
+          "mode": "strict",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "recovery_loose": {
+          "status": "OK",
+          "recovery_time_s": 0.007287335587581198,
+          "mode": "loose",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "status": "OK",
+        "notes": []
+      }
+    ],
+    "limit_check": {
+      "checks": [
+        {
+          "name": "maximum_absolute_deviation_v",
+          "limit": 0.3,
+          "value": 0.5492807356893383,
+          "status": "FAIL"
+        },
+        {
+          "name": "recovery_time_s",
+          "limit": 0.01,
+          "value": 0.007285004783805487,
+          "status": "PASS"
+        },
+        {
+          "name": "recovery_tolerance_v",
+          "limit": 0.05,
+          "value": 0.05,
+          "status": "PASS"
+        }
+      ],
+      "status": "FAIL"
+    },
+    "point_count": 484561,
+    "data_source": "spice_simulation",
+    "capacitance": "cinternal_100uF"
+  },
+  {
+    "case": "load_step_2a_to_1a",
+    "run_id": "20261202_155653_90cd2e42",
+    "metrics": [
+      {
+        "event": {
+          "event_id": "load_step_0",
+          "event_type": "load_step",
+          "start_time_s": 0.005,
+          "end_time_s": 0.00501,
+          "initial_value": 2.0,
+          "final_value": 1.0,
+          "step_size": -1.0,
+          "unit": "A"
+        },
+        "data_source": "spice_simulation",
+        "target_v": 5.0,
+        "tolerance_v": 0.05,
+        "period_s": 1e-05,
+        "pre_window_s": 0.001,
+        "post_window_s": 0.0069900000000000006,
+        "pre_event_mean_v": 4.964319627192015,
+        "post_event_mean_v": 5.005226475914886,
+        "post_event_min_v": 4.642262550461377,
+        "post_event_max_v": 5.522025979688728,
+        "post_event_peak_time_s": 0.005089771621432118,
+        "droop_v": 0.32205707673063877,
+        "overshoot_v": 0.5577063524967123,
+        "maximum_absolute_deviation_v": 0.5577063524967123,
+        "maximum_relative_deviation_percent": 11.23429582257115,
+        "final_mean_v": 4.998769303278686,
+        "steady_state_error_v": -0.0012306967213140396,
+        "iae_vs": 0.0003038679221255958,
+        "ise_v2s": 5.860071180474678e-05,
+        "recovery_strict": {
+          "status": "OK",
+          "recovery_time_s": 0.0072549914808311446,
+          "mode": "strict",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "recovery_loose": {
+          "status": "OK",
+          "recovery_time_s": 0.007261903980831103,
+          "mode": "loose",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "status": "OK",
+        "notes": []
+      }
+    ],
+    "limit_check": {
+      "checks": [
+        {
+          "name": "maximum_absolute_deviation_v",
+          "limit": 0.6,
+          "value": 0.5577063524967123,
+          "status": "PASS"
+        },
+        {
+          "name": "recovery_time_s",
+          "limit": 0.012,
+          "value": 0.0072549914808311446,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    "point_count": 483132,
+    "data_source": "spice_simulation",
+    "capacitance": "cinternal_100uF"
+  },
+  {
+    "case": "load_step_1a_to_2a",
+    "run_id": "20261202_155701_b6fd9004",
+    "metrics": [
+      {
+        "event": {
+          "event_id": "load_step_0",
+          "event_type": "load_step",
+          "start_time_s": 0.005,
+          "end_time_s": 0.00501,
+          "initial_value": 1.0,
+          "final_value": 2.0,
+          "step_size": 1.0,
+          "unit": "A"
+        },
+        "data_source": "spice_simulation",
+        "target_v": 5.0,
+        "tolerance_v": 0.05,
+        "period_s": 1e-05,
+        "pre_window_s": 0.001,
+        "post_window_s": 0.0069900000000000006,
+        "pre_event_mean_v": 4.97243993195445,
+        "post_event_mean_v": 4.98300168047229,
+        "post_event_min_v": 4.6689612911882925,
+        "post_event_max_v": 5.165364533102299,
+        "post_event_peak_time_s": 0.005155258873457395,
+        "droop_v": 0.3034786407661576,
+        "overshoot_v": 0.19292460114784848,
+        "maximum_absolute_deviation_v": 0.3034786407661576,
+        "maximum_relative_deviation_percent": 6.103213812919271,
+        "final_mean_v": 5.000013210328813,
+        "steady_state_error_v": 1.3210328813073602e-05,
+        "iae_vs": 0.0002356954381588338,
+        "ise_v2s": 3.136034992584279e-05,
+        "recovery_strict": {
+          "status": "OK",
+          "recovery_time_s": 0.006595003832461988,
+          "mode": "strict",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "recovery_loose": {
+          "status": "OK",
+          "recovery_time_s": 0.006596099751644454,
+          "mode": "loose",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "status": "OK",
+        "notes": []
+      }
+    ],
+    "limit_check": {
+      "checks": [
+        {
+          "name": "maximum_absolute_deviation_v",
+          "limit": 0.3,
+          "value": 0.3034786407661576,
+          "status": "FAIL"
+        },
+        {
+          "name": "recovery_time_s",
+          "limit": 0.01,
+          "value": 0.006595003832461988,
+          "status": "PASS"
+        },
+        {
+          "name": "recovery_tolerance_v",
+          "limit": 0.05,
+          "value": 0.05,
+          "status": "PASS"
+        }
+      ],
+      "status": "FAIL"
+    },
+    "point_count": 484355,
+    "data_source": "spice_simulation",
+    "capacitance": "cbom_330uF"
+  },
+  {
+    "case": "load_step_2a_to_1a",
+    "run_id": "20261202_155708_c705e462",
+    "metrics": [
+      {
+        "event": {
+          "event_id": "load_step_0",
+          "event_type": "load_step",
+          "start_time_s": 0.005,
+          "end_time_s": 0.00501,
+          "initial_value": 2.0,
+          "final_value": 1.0,
+          "step_size": -1.0,
+          "unit": "A"
+        },
+        "data_source": "spice_simulation",
+        "target_v": 5.0,
+        "tolerance_v": 0.05,
+        "period_s": 1e-05,
+        "pre_window_s": 0.001,
+        "post_window_s": 0.0069900000000000006,
+        "pre_event_mean_v": 4.968450132152981,
+        "post_event_mean_v": 5.005415015529561,
+        "post_event_min_v": 4.822844890465327,
+        "post_event_max_v": 5.281615796389581,
+        "post_event_peak_time_s": 0.005159669839242796,
+        "droop_v": 0.14560524168765365,
+        "overshoot_v": 0.3131656642366005,
+        "maximum_absolute_deviation_v": 0.3131656642366005,
+        "maximum_relative_deviation_percent": 6.303085588199238,
+        "final_mean_v": 4.999824643554813,
+        "steady_state_error_v": -0.0001753564451867362,
+        "iae_vs": 0.00019137763232680098,
+        "ise_v2s": 2.205144587015373e-05,
+        "recovery_strict": {
+          "status": "OK",
+          "recovery_time_s": 0.0065350085144348135,
+          "mode": "strict",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "recovery_loose": {
+          "status": "OK",
+          "recovery_time_s": 0.006550791234611911,
+          "mode": "loose",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "status": "OK",
+        "notes": []
+      }
+    ],
+    "limit_check": {
+      "checks": [
+        {
+          "name": "maximum_absolute_deviation_v",
+          "limit": 0.6,
+          "value": 0.3131656642366005,
+          "status": "PASS"
+        },
+        {
+          "name": "recovery_time_s",
+          "limit": 0.012,
+          "value": 0.0065350085144348135,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    "point_count": 482774,
+    "data_source": "spice_simulation",
+    "capacitance": "cbom_330uF"
+  },
+  {
+    "case": "load_step_1a_to_2a",
+    "run_id": "20261202_155716_abba3e25",
+    "metrics": [
+      {
+        "event": {
+          "event_id": "load_step_0",
+          "event_type": "load_step",
+          "start_time_s": 0.005,
+          "end_time_s": 0.00501,
+          "initial_value": 1.0,
+          "final_value": 2.0,
+          "step_size": 1.0,
+          "unit": "A"
+        },
+        "data_source": "spice_simulation",
+        "target_v": 5.0,
+        "tolerance_v": 0.05,
+        "period_s": 1e-05,
+        "pre_window_s": 0.001,
+        "post_window_s": 0.0069900000000000006,
+        "pre_event_mean_v": 4.9736879533735365,
+        "post_event_mean_v": 4.9827950073967076,
+        "post_event_min_v": 4.770592100348824,
+        "post_event_max_v": 5.081546492950808,
+        "post_event_peak_time_s": 0.005225282987281226,
+        "droop_v": 0.20309585302471245,
+        "overshoot_v": 0.1078585395772711,
+        "maximum_absolute_deviation_v": 0.20309585302471245,
+        "maximum_relative_deviation_percent": 4.083405612267196,
+        "final_mean_v": 4.999089142832973,
+        "steady_state_error_v": -0.0009108571670273236,
+        "iae_vs": 0.0001755953168013601,
+        "ise_v2s": 1.7085934797114926e-05,
+        "recovery_strict": {
+          "status": "OK",
+          "recovery_time_s": 0.006345045336925366,
+          "mode": "strict",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "recovery_loose": {
+          "status": "OK",
+          "recovery_time_s": 0.00636567341426657,
+          "mode": "loose",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "status": "OK",
+        "notes": []
+      }
+    ],
+    "limit_check": {
+      "checks": [
+        {
+          "name": "maximum_absolute_deviation_v",
+          "limit": 0.3,
+          "value": 0.20309585302471245,
+          "status": "PASS"
+        },
+        {
+          "name": "recovery_time_s",
+          "limit": 0.01,
+          "value": 0.006345045336925366,
+          "status": "PASS"
+        },
+        {
+          "name": "recovery_tolerance_v",
+          "limit": 0.05,
+          "value": 0.05,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    "point_count": 484364,
+    "data_source": "spice_simulation",
+    "capacitance": "cbom_660uF"
+  },
+  {
+    "case": "load_step_2a_to_1a",
+    "run_id": "20261202_155724_ea6247ae",
+    "metrics": [
+      {
+        "event": {
+          "event_id": "load_step_0",
+          "event_type": "load_step",
+          "start_time_s": 0.005,
+          "end_time_s": 0.00501,
+          "initial_value": 2.0,
+          "final_value": 1.0,
+          "step_size": -1.0,
+          "unit": "A"
+        },
+        "data_source": "spice_simulation",
+        "target_v": 5.0,
+        "tolerance_v": 0.05,
+        "period_s": 1e-05,
+        "pre_window_s": 0.001,
+        "post_window_s": 0.0069900000000000006,
+        "pre_event_mean_v": 4.976539854130394,
+        "post_event_mean_v": 5.005313774847336,
+        "post_event_min_v": 4.892552730522268,
+        "post_event_max_v": 5.209142091249709,
+        "post_event_peak_time_s": 0.0051997024513859074,
+        "droop_v": 0.08398712360812599,
+        "overshoot_v": 0.23260223711931527,
+        "maximum_absolute_deviation_v": 0.23260223711931527,
+        "maximum_relative_deviation_percent": 4.673975170243271,
+        "final_mean_v": 4.999412668512402,
+        "steady_state_error_v": -0.0005873314875977087,
+        "iae_vs": 0.00016374596509683434,
+        "ise_v2s": 1.3886018459129111e-05,
+        "recovery_strict": {
+          "status": "OK",
+          "recovery_time_s": 0.00587500036741587,
+          "mode": "strict",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "recovery_loose": {
+          "status": "OK",
+          "recovery_time_s": 0.006329821582173059,
+          "mode": "loose",
+          "hold_time_s": 0.0002,
+          "tolerance_v": 0.05,
+          "checked_from_s": 0.00501,
+          "notes": []
+        },
+        "status": "OK",
+        "notes": []
+      }
+    ],
+    "limit_check": {
+      "checks": [
+        {
+          "name": "maximum_absolute_deviation_v",
+          "limit": 0.6,
+          "value": 0.23260223711931527,
+          "status": "PASS"
+        },
+        {
+          "name": "recovery_time_s",
+          "limit": 0.012,
+          "value": 0.00587500036741587,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    "point_count": 242151,
+    "data_source": "spice_simulation",
+    "capacitance": "cbom_660uF"
+  }
+]

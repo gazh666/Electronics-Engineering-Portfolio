@@ -1,0 +1,263 @@
+﻿{
+  "run_id": "stage2_v3_20261202",
+  "started_at": "2026-12-02T10:25:44.940+00:00",
+  "finished_at": "2026-12-02T10:25:44+00:00",
+  "stage2_version": "2.0.0",
+  "model_version": "unified-dut-model-1.0",
+  "environment": {
+    "python_version": "3.11.18",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "project_root": "TestLab",
+    "results_dir": "TestLab/results"
+  },
+  "config_fingerprint": "fbf0c48c780fedc3",
+  "counts": {
+    "PASS": 78,
+    "FAIL": 4,
+    "ERROR": 0,
+    "BLOCKED": 12,
+    "SKIP": 0
+  },
+  "execution_total": 94,
+  "judged_total": 82,
+  "pass_rate_percent": 95.1219512195122,
+  "completion_rate_percent": 87.2340425531915,
+  "pass_rate_definition": "PASS/(PASS+FAIL)，ERROR/BLOCKED/SKIP 不计入分母",
+  "completion_rate_definition": "(PASS+FAIL+ERROR)/执行总数",
+  "requirement_coverage_percent": 70.0,
+  "requirement_coverage_definition": "至少有一条 PASS/FAIL 执行记录的需求数/需求总数（含仅硬件需求）",
+  "executable_requirement_coverage_percent": 100.0,
+  "executable_requirement_coverage_definition": "已覆盖需求数/非纯硬件需求数",
+  "requirements_total": 40,
+  "requirements_executable_total": 28,
+  "requirements_covered": 28,
+  "requirements_hardware_only": [
+    "REQ-BMS-02",
+    "REQ-BMS-03",
+    "REQ-BMS-05",
+    "REQ-CHG-09",
+    "REQ-CHG-10",
+    "REQ-CHG-11",
+    "REQ-PL-09",
+    "REQ-PL-11",
+    "REQ-PL-12",
+    "REQ-PL-13",
+    "REQ-PL-14",
+    "REQ-PL-15"
+  ],
+  "per_dut": {
+    "powerlab_buck": {
+      "planned_items": 26,
+      "executions": 33,
+      "PASS": 23,
+      "FAIL": 4,
+      "ERROR": 0,
+      "BLOCKED": 6,
+      "SKIP": 0
+    },
+    "batterylab_bms": {
+      "planned_items": 17,
+      "executions": 45,
+      "PASS": 42,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 3,
+      "SKIP": 0
+    },
+    "batterylab_charger": {
+      "planned_items": 12,
+      "executions": 16,
+      "PASS": 13,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 3,
+      "SKIP": 0
+    }
+  },
+  "failures": [
+    {
+      "execution_id": "stage2_v3_20261202-PL-DYN-003",
+      "item_id": "PL-DYN-003",
+      "dut": "powerlab_buck",
+      "title": "负载突加 1→2 A（历史 100 µF 配置）",
+      "actual": {
+        "deviation_v": 0.5492807356893383,
+        "recovery_s": 0.007285004783805487,
+        "final_mean_v": 4.998901296954332
+      },
+      "expected": {
+        "deviation_v": {
+          "min": 0.0,
+          "max": 0.3
+        }
+      },
+      "issue_id": "ISSUE-PL-001",
+      "source": "imported_spice_simulation"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-PL-DYN-004",
+      "item_id": "PL-DYN-004",
+      "dut": "powerlab_buck",
+      "title": "负载突加 1→2 A（330 µF 候选）",
+      "actual": {
+        "deviation_v": 0.3034786407661576,
+        "recovery_s": 0.006595003832461988,
+        "final_mean_v": 5.000013210328813
+      },
+      "expected": {
+        "deviation_v": {
+          "min": 0.0,
+          "max": 0.3
+        }
+      },
+      "issue_id": "ISSUE-PL-002",
+      "source": "imported_spice_simulation"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-PL-DYN-008",
+      "item_id": "PL-DYN-008",
+      "dut": "powerlab_buck",
+      "title": "输入电压突变 12→9 V",
+      "actual": {
+        "vout_final_v": 4.989701650233835,
+        "vout_min_v": 4.442476570450087,
+        "deviation_v": 0.557523429549913
+      },
+      "expected": {
+        "deviation_v": {
+          "min": 0.0,
+          "max": 0.5
+        }
+      },
+      "issue_id": "ISSUE-PL-003",
+      "source": "imported_spice_simulation"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-PL-DYN-009",
+      "item_id": "PL-DYN-009",
+      "dut": "powerlab_buck",
+      "title": "输入电压突变 12→16 V",
+      "actual": {
+        "vout_final_v": 5.002076910434663,
+        "vout_max_v": 5.542650086312619,
+        "deviation_v": 0.542650086312619
+      },
+      "expected": {
+        "deviation_v": {
+          "min": 0.0,
+          "max": 0.5
+        }
+      },
+      "issue_id": "ISSUE-PL-004",
+      "source": "imported_spice_simulation"
+    }
+  ],
+  "blocked": [
+    {
+      "execution_id": "stage2_v3_20261202-PL-DYN-011",
+      "item_id": "PL-DYN-011",
+      "dut": "powerlab_buck",
+      "reason": "扫描频段内无 -180° 穿越，增益裕度无法确定（PowerLab P3）"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-PL-PROT-001",
+      "item_id": "PL-PROT-001",
+      "dut": "powerlab_buck",
+      "reason": "需要真实样机与可编程电源；模型无法可靠复现 UVLO 迟滞与启动行为"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-PL-PROT-002",
+      "item_id": "PL-PROT-002",
+      "dut": "powerlab_buck",
+      "reason": "设计未实现输出过压保护，任何 PASS 都是伪造"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-PL-PROT-003",
+      "item_id": "PL-PROT-003",
+      "dut": "powerlab_buck",
+      "reason": "过流阈值依赖手册公式与实测，模型无逐周期限流"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-PL-PROT-004",
+      "item_id": "PL-PROT-004",
+      "dut": "powerlab_buck",
+      "reason": "短路能量、器件应力与恢复行为必须硬件验证"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-PL-PROT-005",
+      "item_id": "PL-PROT-005",
+      "dut": "powerlab_buck",
+      "reason": "设计未实现过温保护，不能生成 PASS"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-BMS-FUNC-002",
+      "item_id": "BMS-FUNC-002",
+      "dut": "batterylab_bms",
+      "reason": "需标准电压源与校准设备；模型不得生成采集精度 PASS"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-BMS-FUNC-003",
+      "item_id": "BMS-FUNC-003",
+      "dut": "batterylab_bms",
+      "reason": "需标准电流源与分流器；当前 BOM Shunt 为 F 档 ±1.0%"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-BMS-FUNC-006",
+      "item_id": "BMS-FUNC-006",
+      "dut": "batterylab_bms",
+      "reason": "需恒温槽与标准温度计；模型不能替代温度采样实测"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-CHG-PROT-001",
+      "item_id": "CHG-PROT-001",
+      "dut": "batterylab_charger",
+      "reason": "需真实充电板；模型只有工作范围判断，无保护动作时序"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-CHG-PROT-002",
+      "item_id": "CHG-PROT-002",
+      "dut": "batterylab_charger",
+      "reason": "反接应力与保护器件行为必须硬件验证"
+    },
+    {
+      "execution_id": "stage2_v3_20261202-CHG-PROT-003",
+      "item_id": "CHG-PROT-003",
+      "dut": "batterylab_charger",
+      "reason": "设计未给出电池过压保护阈值，需先完成设计评审"
+    }
+  ],
+  "known_issues": [
+    "ISSUE-BMS-001",
+    "ISSUE-CHG-001",
+    "ISSUE-PL-001",
+    "ISSUE-PL-002",
+    "ISSUE-PL-003",
+    "ISSUE-PL-004"
+  ],
+  "dut_specs": {
+    "batterylab_bms": {
+      "name": "BatteryLab 3S1P BMS 采集保护板（BQ76922）",
+      "project": "BatteryLab",
+      "evidence_level": "project_assumption",
+      "hardware_verified": false
+    },
+    "batterylab_charger": {
+      "name": "BatteryLab 3S CC-CV 充电板（BQ24610）",
+      "project": "BatteryLab",
+      "evidence_level": "project_assumption",
+      "hardware_verified": false
+    },
+    "powerlab_buck": {
+      "name": "PowerLab 12V→5V/2A 非同步 Buck",
+      "project": "PowerLab",
+      "evidence_level": "project_assumption",
+      "hardware_verified": false
+    }
+  },
+  "files": {
+    "executions": "results/stage2/stage2_v3_20261202/executions.jsonl",
+    "summary": "results/stage2/stage2_v3_20261202/summary.json"
+  }
+}

@@ -1,0 +1,1250 @@
+# PCBA 单板测试大纲（可执行配置）
+#
+# 字段：
+#   id                    唯一测试编号
+#   dut                   DUT 规格 ID（configs/duts/*.yaml）
+#   category              basic/dynamic/protection/bms/charging/thermal
+#   requirement_ids       关联需求编号
+#   purpose               测试目的
+#   equipment             测试设备
+#   wiring                接线说明
+#   conditions            测试条件（模型不含的物理布置也从这里读取）
+#   steps                 执行步骤
+#   acceptance            验收限值（人可读）
+#   judgement_basis       判定依据
+#   verification_layer    model/imported/hardware/blocked
+#   measurement           {kind, adapter, key}
+#   params                模型参数
+#   parameter_sets        参数化集合；expect 用于覆盖指标期望值
+#   metrics               [{name, unit, limits:{min,max}}]
+#   hardware_required     是否需要真实硬件
+#   issue_id              已知问题单编号（只在真实失败时填写）
+#
+# 重要：hardware/blocked 项绝不产生 PASS；模型项只代表行为模型验证通过。
+
+version: "1.0"
+items:
+  # ==================================================================
+  # PowerLab Buck — 基础功能
+  # ==================================================================
+  - id: PL-FUNC-001
+    dut: powerlab_buck
+    category: basic
+    title: 上电与关断
+    requirement_ids: [REQ-PL-01]
+    purpose: 验证使能后输出建立、关断后输出归零
+    equipment: [可编程直流电源, 数字万用表]
+    wiring: "电源 VIN→DUT VIN；DUT VOUT→电子负载；DMM 并在 VOUT/GND"
+    conditions: {vin: 12.0, load_current: 1.0, ambient_temperature_c: 25.0}
+    steps:
+      - 设定 VIN=12 V、限流 3 A，关闭输出
+      - 打开电源输出，等待 100 ms，读取 VOUT
+      - 关闭电源输出，读取 VOUT
+    acceptance: "使能时 4.75-5.25 V；关断时 ≤0.1 V"
+    judgement_basis: "输出建立/关断功能判定，限值来自 Design_Specification 第 2 节"
+    verification_layer: model
+    measurement: {kind: model, adapter: buck_steady}
+    params: {vin: 12.0, load_current: 1.0}
+    parameter_sets:
+      - {name: enabled, params: {output_enabled: true}}
+      - {name: disabled, params: {output_enabled: false}, expect: {vout: 0.0}}
+    metrics:
+      - {name: vout, unit: V, limits: {min: 4.75, max: 5.25}}
+    hardware_required: false
+
+  - id: PL-FUNC-002
+    dut: powerlab_buck
+    category: basic
+    title: 输入电压范围
+    requirement_ids: [REQ-PL-01]
+    purpose: 验证 9-16 V 输入范围内均能稳压
+    equipment: [可编程直流电源, 数字万用表]
+    wiring: "同 PL-FUNC-001"
+    conditions: {load_current: 1.0, ambient_temperature_c: 25.0}
+    steps:
+      - 分别在 9 V / 12 V / 16 V 输入下设置负载 1 A
+      - 每个点稳定后读取 VOUT
+    acceptance: "4.75-5.25 V"
+    judgement_basis: "输入范围下限/标称/上限三点，限值来自 REQ-PL-01"
+    verification_layer: model
+    measurement: {kind: model, adapter: buck_steady}
+    params: {load_current: 1.0}
+    parameter_sets:
+      - {name: vin_9v, params: {vin: 9.0}}
+      - {name: vin_12v, params: {vin: 12.0}}
+      - {name: vin_16v, params: {vin: 16.0}}
+    metrics:
+      - {name: vout, unit: V, limits: {min: 4.75, max: 5.25}}
+    hardware_required: false
+
+  - id: PL-FUNC-003
+    dut: powerlab_buck
+    category: basic
+    title: 输出电压精度
+    requirement_ids: [REQ-PL-01, REQ-PL-02]
+    purpose: 验证不同负载下输出电压在 ±5% 内
+    equipment: [可编程直流电源, 电子负载, 数字万用表]
+    wiring: "同 PL-FUNC-001"
+    conditions: {vin: 12.0, ambient_temperature_c: 25.0}
+    steps:
+      - 设置 VIN=12 V
+      - 分别在 0.5 A / 1.0 A / 2.0 A 下读取 VOUT
+    acceptance: "4.75-5.25 V"
+    judgement_basis: "三点负载，限值来自 REQ-PL-02"
+    verification_layer: model
+    measurement: {kind: model, adapter: buck_steady}
+    params: {vin: 12.0}
+    parameter_sets:
+      - {name: load_0p5a, params: {load_current: 0.5}}
+      - {name: load_1p0a, params: {load_current: 1.0}}
+      - {name: load_2p0a, params: {load_current: 2.0}}
+    metrics:
+      - {name: vout, unit: V, limits: {min: 4.75, max: 5.25}}
+    hardware_required: false
+
+  - id: PL-FUNC-004
+    dut: powerlab_buck
+    category: basic
+    title: 空载性能
+    requirement_ids: [REQ-PL-01]
+    purpose: 验证空载时输出稳定且输出电流为零
+    equipment: [可编程直流电源, 数字万用表]
+    wiring: "DUT VOUT 接 DMM，电子负载输入关闭"
+    conditions: {vin: 12.0, load_current: 0.0}
+    steps:
+      - 设置 VIN=12 V，关闭电子负载输入
+      - 读取 VOUT 与 IOUT
+    acceptance: "4.75-5.25 V；IOUT=0 A；空载效率记 N/A"
+    judgement_basis: "空载效率不可定义，不参与效率判定"
+    verification_layer: model
+    measurement: {kind: model, adapter: buck_steady}
+    params: {vin: 12.0, load_current: 0.0}
+    metrics:
+      - {name: vout, unit: V, limits: {min: 4.75, max: 5.25}}
+      - {name: iout, unit: A, limits: {min: 0.0, max: 0.0}}
+    hardware_required: false
+
+  - id: PL-FUNC-005
+    dut: powerlab_buck
+    category: basic
+    title: 满载性能
+    requirement_ids: [REQ-PL-01]
+    purpose: 验证 2 A 满载时输出与效率
+    equipment: [可编程直流电源, 电子负载, 数字万用表]
+    wiring: "同 PL-FUNC-001"
+    conditions: {vin: 12.0, load_current: 2.0}
+    steps:
+      - 设置 VIN=12 V、负载 2 A
+      - 稳定后读取 VOUT、IOUT、效率
+    acceptance: "4.75-5.25 V；效率 ≥88%"
+    judgement_basis: "满载点来自 REQ-PL-01/REQ-PL-04"
+    verification_layer: model
+    measurement: {kind: model, adapter: buck_steady}
+    params: {vin: 12.0, load_current: 2.0}
+    metrics:
+      - {name: vout, unit: V, limits: {min: 4.75, max: 5.25}}
+      - {name: efficiency_percent, unit: "%", limits: {min: 88.0, max: 100.0}}
+    hardware_required: false
+
+  - id: PL-FUNC-006
+    dut: powerlab_buck
+    category: basic
+    title: 输入调整率
+    requirement_ids: [REQ-PL-16]
+    purpose: 验证输入电压变化时输出变化量
+    equipment: [可编程直流电源, 数字万用表]
+    wiring: "同 PL-FUNC-001"
+    conditions: {load_current: 1.0}
+    steps:
+      - 在 9-16 V 范围扫描输入
+      - 记录 VOUT 极差并折算百分比
+    acceptance: "≤1%"
+    judgement_basis: "闭环模型输入调整率，限值为测试工程限值（REQ-PL-16）"
+    verification_layer: model
+    measurement: {kind: model, adapter: buck_steady}
+    params: {vin: 12.0, load_current: 1.0}
+    metrics:
+      - {name: line_regulation_percent, unit: "%", limits: {min: 0.0, max: 1.0}}
+    hardware_required: false
+
+  - id: PL-FUNC-007
+    dut: powerlab_buck
+    category: basic
+    title: 负载调整率
+    requirement_ids: [REQ-PL-16]
+    purpose: 验证 0→2 A 输出变化量
+    equipment: [可编程直流电源, 电子负载, 数字万用表]
+    wiring: "同 PL-FUNC-001"
+    conditions: {vin: 12.0}
+    steps:
+      - 记录空载 VOUT
+      - 加载 2 A 后记录 VOUT
+      - 按 |ΔV|/5.0 V×100% 计算
+    acceptance: "≤1%"
+    judgement_basis: "分母为标称 5.0 V（AGENTS 约定）"
+    verification_layer: model
+    measurement: {kind: model, adapter: buck_steady}
+    params: {vin: 12.0, load_current: 2.0}
+    metrics:
+      - {name: load_regulation_percent, unit: "%", limits: {min: 0.0, max: 1.0}}
+    hardware_required: false
+
+  - id: PL-FUNC-008
+    dut: powerlab_buck
+    category: basic
+    title: 电源纹波
+    requirement_ids: [REQ-PL-03]
+    purpose: 验证输出纹波不超过 50 mVpp
+    equipment: [可编程直流电源, 电子负载, 示波器]
+    wiring: "示波器 20 MHz 带宽、探头弹簧地接 VOUT/GND"
+    conditions: {load_current: 2.0, ambient_temperature_c: 25.0}
+    steps:
+      - 分别在 9 V / 12 V / 16 V 输入、2 A 负载下测量 Vpp
+      - 记录峰峰值
+    acceptance: "≤50 mVpp"
+    judgement_basis: "ΔIL·(ESR+1/(8fC)) 模型估算；限值来自 REQ-PL-03"
+    verification_layer: model
+    measurement: {kind: model, adapter: buck_steady}
+    params: {load_current: 2.0}
+    parameter_sets:
+      - {name: vin_9v, params: {vin: 9.0}}
+      - {name: vin_12v, params: {vin: 12.0}}
+      - {name: vin_16v, params: {vin: 16.0}}
+    metrics:
+      - {name: ripple_vpp, unit: V, limits: {min: 0.0, max: 0.05}}
+    hardware_required: false
+
+  - id: PL-FUNC-009
+    dut: powerlab_buck
+    category: basic
+    title: 转换效率
+    requirement_ids: [REQ-PL-04]
+    purpose: 验证 2 A 满载效率不低于 88%
+    equipment: [可编程直流电源, 电子负载, 数字万用表]
+    wiring: "电源侧测 VIN/IIN，负载侧测 VOUT/IOUT"
+    conditions: {vin: 12.0}
+    steps:
+      - 设置 VIN=12 V、负载 2 A
+      - 测输入/输出功率并计算 Pout/Pin×100
+    acceptance: "2 A 点 ≥88%"
+    judgement_basis: "效率公式与限值来自 REQ-PL-04 与 analysis/metrics.py；轻载效率不设强制下限"
+    verification_layer: model
+    measurement: {kind: model, adapter: buck_steady}
+    params: {vin: 12.0}
+    parameter_sets:
+      - {name: load_2p0a, params: {load_current: 2.0}}
+    metrics:
+      - {name: efficiency_percent, unit: "%", limits: {min: 88.0, max: 100.0}}
+    hardware_required: false
+
+  # ==================================================================
+  # PowerLab Buck — 动态性能（导入 PowerLab 真实 SPICE 结果）
+  # ==================================================================
+  - id: PL-DYN-001
+    dut: powerlab_buck
+    category: dynamic
+    title: 软启动过冲
+    requirement_ids: [REQ-PL-07]
+    purpose: 验证 2 ms 软启动过冲不超过 10%
+    equipment: [可编程直流电源, 电子负载, 示波器]
+    wiring: "示波器 CH1 VOUT、CH2 电感电流探头"
+    conditions: {vin: 12.0, soft_start: 2 ms}
+    steps:
+      - 从 PowerLab 已完成的软启动 SPICE 运行导入波形指标
+      - 计算峰值相对目标电压的过冲百分比
+    acceptance: "≤10%"
+    judgement_basis: "导入 PowerLab 真实仿真结果，不重新生成数据"
+    verification_layer: imported
+    measurement: {kind: imported, key: pl_soft_start_2ms}
+    metrics:
+      - {name: overshoot_percent, unit: "%", limits: {min: 0.0, max: 10.0}}
+    hardware_required: false
+
+  - id: PL-DYN-002
+    dut: powerlab_buck
+    category: dynamic
+    title: 启动峰值电流
+    requirement_ids: [REQ-PL-07]
+    purpose: 验证软启动峰值电感/输入电流不超过 4 A
+    equipment: [可编程直流电源, 电流探头, 示波器]
+    wiring: "电流探头夹在电感与输入电容支路"
+    conditions: {vin: 12.0, soft_start: 2 ms}
+    steps:
+      - 读取导入的峰值电感电流与峰值输入电流
+    acceptance: "≤4.0 A"
+    judgement_basis: "PowerLab transient_limits.yaml soft_start 段"
+    verification_layer: imported
+    measurement: {kind: imported, key: pl_soft_start_2ms}
+    metrics:
+      - {name: peak_inductor_current_a, unit: A, limits: {min: 0.0, max: 4.0}}
+      - {name: peak_input_current_a, unit: A, limits: {min: 0.0, max: 4.0}}
+    hardware_required: false
+
+  - id: PL-DYN-003
+    dut: powerlab_buck
+    category: dynamic
+    title: 负载突加 1→2 A（历史 100 µF 配置）
+    requirement_ids: [REQ-PL-05]
+    purpose: 保留历史真实失败结果，验证问题单可追溯
+    equipment: [可编程电子负载, 示波器]
+    wiring: "电子负载动态模式 1 A↔2 A，示波器测 VOUT"
+    conditions: {vin: 12.0, capacitance: 100 uF}
+    steps:
+      - 导入 PowerLab 100 µF 配置的负载阶跃结果
+      - 按 ≤0.30 V 判定
+    acceptance: "最大偏差 ≤0.30 V"
+    judgement_basis: "PowerLab transient_limits.yaml；历史结果不得删除或改限值"
+    verification_layer: imported
+    measurement: {kind: imported, key: pl_load_step_100uf_1to2}
+    metrics:
+      - {name: deviation_v, unit: V, limits: {min: 0.0, max: 0.30}}
+    hardware_required: false
+    issue_id: ISSUE-PL-001
+
+  - id: PL-DYN-004
+    dut: powerlab_buck
+    category: dynamic
+    title: 负载突加 1→2 A（330 µF 候选）
+    requirement_ids: [REQ-PL-05]
+    purpose: 验证 330 µF 候选是否满足 0.30 V 限值
+    equipment: [可编程电子负载, 示波器]
+    wiring: "同 PL-DYN-003"
+    conditions: {vin: 12.0, capacitance: 330 uF}
+    steps:
+      - 导入 330 µF 真实仿真结果
+      - 按 ≤0.30 V 判定
+    acceptance: "≤0.30 V"
+    judgement_basis: "结果 0.3035 V，超限值 0.0035 V，保留 FAIL"
+    verification_layer: imported
+    measurement: {kind: imported, key: pl_load_step_330uf_1to2}
+    metrics:
+      - {name: deviation_v, unit: V, limits: {min: 0.0, max: 0.30}}
+    hardware_required: false
+    issue_id: ISSUE-PL-002
+
+  - id: PL-DYN-005
+    dut: powerlab_buck
+    category: dynamic
+    title: 负载突加 1→2 A（当前 660 µF BOM）
+    requirement_ids: [REQ-PL-05]
+    purpose: 验证当前 BOM 负载阶跃满足限值
+    equipment: [可编程电子负载, 示波器]
+    wiring: "同 PL-DYN-003"
+    conditions: {vin: 12.0, capacitance: 660 uF}
+    steps:
+      - 导入 660 µF 真实仿真结果
+      - 按 ≤0.30 V 判定
+    acceptance: "≤0.30 V"
+    judgement_basis: "PowerLab Verification_Report 当前 BOM 结果"
+    verification_layer: imported
+    measurement: {kind: imported, key: pl_load_step_660uf_1to2}
+    metrics:
+      - {name: deviation_v, unit: V, limits: {min: 0.0, max: 0.30}}
+    hardware_required: false
+
+  - id: PL-DYN-006
+    dut: powerlab_buck
+    category: dynamic
+    title: 负载突卸 2→1 A（当前 660 µF BOM）
+    requirement_ids: [REQ-PL-05]
+    purpose: 验证突卸过冲不超过 0.60 V
+    equipment: [可编程电子负载, 示波器]
+    wiring: "电子负载 2 A→1 A 阶跃"
+    conditions: {vin: 12.0, capacitance: 660 uF}
+    steps:
+      - 导入突卸结果
+      - 按 ≤0.60 V 判定
+    acceptance: "≤0.60 V"
+    judgement_basis: "transient_limits.yaml load_step_generic"
+    verification_layer: imported
+    measurement: {kind: imported, key: pl_load_step_660uf_2to1}
+    metrics:
+      - {name: deviation_v, unit: V, limits: {min: 0.0, max: 0.60}}
+    hardware_required: false
+
+  - id: PL-DYN-007
+    dut: powerlab_buck
+    category: dynamic
+    title: 动态恢复时间
+    requirement_ids: [REQ-PL-05]
+    purpose: 验证 1→2 A 后恢复到 ±50 mV 的时间
+    equipment: [示波器]
+    wiring: "同 PL-DYN-005"
+    conditions: {vin: 12.0, tolerance_v: 0.05}
+    steps:
+      - 导入 660 µF 负载阶跃恢复时间
+    acceptance: "≤10 ms"
+    judgement_basis: "transient_limits.yaml load_step 1→2 A"
+    verification_layer: imported
+    measurement: {kind: imported, key: pl_load_step_660uf_1to2}
+    metrics:
+      - {name: recovery_s, unit: s, limits: {min: 0.0, max: 0.010}}
+    hardware_required: false
+
+  - id: PL-DYN-008
+    dut: powerlab_buck
+    category: dynamic
+    title: 输入电压突变 12→9 V
+    requirement_ids: [REQ-PL-06]
+    purpose: 验证输入下跌时输出偏差
+    equipment: [可编程直流电源, 示波器]
+    wiring: "电源阶跃输出，示波器测 VOUT"
+    conditions: {vin_initial: 12.0, vin_final: 9.0}
+    steps:
+      - 导入 PowerLab 输入阶跃结果
+      - 按最大偏差 ≤0.50 V 判定
+    acceptance: "≤0.50 V"
+    judgement_basis: "transient_limits.yaml line_step；实测最低 4.4425 V"
+    verification_layer: imported
+    measurement: {kind: imported, key: pl_line_step_down}
+    metrics:
+      - {name: deviation_v, unit: V, limits: {min: 0.0, max: 0.50}}
+    hardware_required: false
+    issue_id: ISSUE-PL-003
+
+  - id: PL-DYN-009
+    dut: powerlab_buck
+    category: dynamic
+    title: 输入电压突变 12→16 V
+    requirement_ids: [REQ-PL-06]
+    purpose: 验证输入上升时输出过冲
+    equipment: [可编程直流电源, 示波器]
+    wiring: "同 PL-DYN-008"
+    conditions: {vin_initial: 12.0, vin_final: 16.0}
+    steps:
+      - 导入 PowerLab 输入阶跃结果
+      - 按最大偏差 ≤0.50 V 判定
+    acceptance: "≤0.50 V"
+    judgement_basis: "transient_limits.yaml line_step；实测最高 5.5427 V"
+    verification_layer: imported
+    measurement: {kind: imported, key: pl_line_step_up}
+    metrics:
+      - {name: deviation_v, unit: V, limits: {min: 0.0, max: 0.50}}
+    hardware_required: false
+    issue_id: ISSUE-PL-004
+
+  - id: PL-DYN-010
+    dut: powerlab_buck
+    category: dynamic
+    title: 相位裕度
+    requirement_ids: [REQ-PL-08]
+    purpose: 验证平均模型相位裕度 ≥45°
+    equipment: [频率响应分析仪（未接入）]
+    wiring: "注入 10 Hz-100 kHz 扰动到反馈节点"
+    conditions: {capacitance: 660 uF}
+    steps:
+      - 导入 PowerLab 平均模型环路结果
+    acceptance: "≥45°"
+    judgement_basis: "transient_limits.yaml average_model_stability"
+    verification_layer: imported
+    measurement: {kind: imported, key: pl_loop_margins}
+    metrics:
+      - {name: phase_margin_deg, unit: deg, limits: {min: 45.0, max: 180.0}}
+    hardware_required: false
+
+  - id: PL-DYN-011
+    dut: powerlab_buck
+    category: dynamic
+    title: 增益裕度
+    requirement_ids: [REQ-PL-09]
+    purpose: 确认增益裕度是否可解析
+    equipment: [频率响应分析仪（未接入）]
+    wiring: "同 PL-DYN-010"
+    conditions: {capacitance: 660 uF}
+    steps:
+      - 检查导入的环路结果是否包含 -180° 穿越
+    acceptance: "≥6 dB"
+    judgement_basis: "PowerLab 结果中 gain_margin_db 为空，属 NOT_RESOLVED，禁止判 PASS"
+    verification_layer: blocked
+    measurement: {kind: blocked}
+    blocked_reason: "扫描频段内无 -180° 穿越，增益裕度无法确定（PowerLab P3）"
+    metrics:
+      - {name: gain_margin_db, unit: dB, limits: {min: 6.0, max: 60.0}}
+    hardware_required: true
+
+  - id: PL-THERM-001
+    dut: powerlab_buck
+    category: thermal
+    title: 关键器件结温
+    requirement_ids: [REQ-PL-10]
+    purpose: 验证 85 °C/2 A 下 Q1、D1 结温不超过 125 °C
+    equipment: [热箱, 热电偶/热像仪]
+    wiring: "热电偶贴 Q1、D1 散热焊盘"
+    conditions: {ambient_temperature_c: 85.0, load_current: 2.0}
+    steps:
+      - 导入 PowerLab 一维热模型结果
+      - 与 125 °C 降额目标比较
+    acceptance: "≤125 °C（模型）"
+    judgement_basis: "PowerLab Verification_Report 第 3.2 节；不是实测结温"
+    verification_layer: imported
+    measurement: {kind: imported, key: pl_thermal}
+    metrics:
+      - {name: q1_junction_c, unit: °C, limits: {min: 0.0, max: 125.0}}
+      - {name: d1_junction_c, unit: °C, limits: {min: 0.0, max: 125.0}}
+    hardware_required: false
+
+  # ==================================================================
+  # PowerLab Buck — 保护
+  # ==================================================================
+  - id: PL-PROT-001
+    dut: powerlab_buck
+    category: protection
+    title: 输入欠压保护
+    requirement_ids: [REQ-PL-11]
+    purpose: 验证 VIN 低于 UVLO 时输出关闭
+    equipment: [可编程直流电源, 示波器]
+    wiring: "VIN 可调，VOUT 接示波器"
+    conditions: {vin_sweep: 3.0-5.0, load_current: 0.5}
+    steps:
+      - 缓慢下调 VIN，记录输出关断点
+      - 恢复 VIN，确认自恢复
+    acceptance: "4.25 V ±0.2 V 关断"
+    judgement_basis: "TPS40200 UVLO 为器件特性，未在本项目实验验证"
+    verification_layer: hardware
+    measurement: {kind: hardware}
+    blocked_reason: "需要真实样机与可编程电源；模型无法可靠复现 UVLO 迟滞与启动行为"
+    metrics:
+      - {name: uvlo_trip_v, unit: V, limits: {min: 4.05, max: 4.45}}
+    hardware_required: true
+
+  - id: PL-PROT-002
+    dut: powerlab_buck
+    category: protection
+    title: 输出过压保护
+    requirement_ids: [REQ-PL-12]
+    purpose: 验证输出过压时保护动作
+    equipment: [可编程直流电源, 电子负载, 示波器]
+    wiring: "反馈注入或输出叠加电源"
+    conditions: {vin: 12.0}
+    steps:
+      - 检查设计是否存在独立 OVP
+    acceptance: "设计要求；当前设计缺失"
+    judgement_basis: "Design_Specification 第 6 节明确无独立 OVP，DFMEA 高风险"
+    verification_layer: blocked
+    measurement: {kind: blocked}
+    blocked_reason: "设计未实现输出过压保护，任何 PASS 都是伪造"
+    metrics:
+      - {name: ovp_trip_v, unit: V, limits: {min: 5.25, max: 6.0}}
+    hardware_required: true
+
+  - id: PL-PROT-003
+    dut: powerlab_buck
+    category: protection
+    title: 输出过流保护
+    requirement_ids: [REQ-PL-13]
+    purpose: 验证过流限值动作
+    equipment: [可编程电子负载, 示波器]
+    wiring: "电子负载 CC 模式逐步加载"
+    conditions: {vin: 12.0}
+    steps:
+      - 从 2 A 逐步加载至 3.5 A
+      - 记录限流/关断点
+    acceptance: "按 TPS40200 公式确认后的阈值"
+    judgement_basis: "阈值未确认（Design_Specification 第 6 节）"
+    verification_layer: hardware
+    measurement: {kind: hardware}
+    blocked_reason: "过流阈值依赖手册公式与实测，模型无逐周期限流"
+    metrics:
+      - {name: ocp_trip_a, unit: A, limits: {min: 2.2, max: 3.5}}
+    hardware_required: true
+
+  - id: PL-PROT-004
+    dut: powerlab_buck
+    category: protection
+    title: 输出短路保护
+    requirement_ids: [REQ-PL-14]
+    purpose: 验证短路后无损坏并可恢复
+    equipment: [电子负载, 示波器, 热像仪]
+    wiring: "电子负载 CR/短路模式"
+    conditions: {vin: 12.0}
+    steps:
+      - 输出短路 5 s
+      - 移除短路，检查恢复与器件温升
+    acceptance: "无器件损坏，可恢复"
+    judgement_basis: "设计要求；模型无短路能量与热应力"
+    verification_layer: hardware
+    measurement: {kind: hardware}
+    blocked_reason: "短路能量、器件应力与恢复行为必须硬件验证"
+    metrics:
+      - {name: short_recovery_ok, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: true
+
+  - id: PL-PROT-005
+    dut: powerlab_buck
+    category: protection
+    title: 过温保护
+    requirement_ids: [REQ-PL-15]
+    purpose: 验证过温关断与恢复
+    equipment: [热箱, 热电偶]
+    wiring: "整板置于热箱"
+    conditions: {ambient_temperature_c: 85-125}
+    steps:
+      - 检查是否存在 NTC/关断电路
+    acceptance: "设计要求；当前设计缺失"
+    judgement_basis: "Design_Specification 第 6 节明确无过温关断"
+    verification_layer: blocked
+    measurement: {kind: blocked}
+    blocked_reason: "设计未实现过温保护，不能生成 PASS"
+    metrics:
+      - {name: otp_trip_c, unit: °C, limits: {min: 100.0, max: 130.0}}
+    hardware_required: true
+
+  # ==================================================================
+  # BatteryLab BMS
+  # ==================================================================
+  - id: BMS-FUNC-001
+    dut: batterylab_bms
+    category: basic
+    title: 上电自检与组端电压窗口
+    requirement_ids: [REQ-BMS-01]
+    purpose: 验证组端电压在 9.0-12.6 V 内自检通过、超范围拒绝
+    equipment: [电芯模拟器, 数字万用表]
+    wiring: "三路电芯模拟器接 VC1-VC3；组端接 DMM"
+    conditions: {ambient_temperature_c: 25.0}
+    steps:
+      - 设置组端 11.1 V，读取自检标志
+      - 设置组端 8.0 V，读取自检标志
+    acceptance: "11.1 V 通过；8.0 V 不通过"
+    judgement_basis: "BatteryLab battery_system.yaml 组端范围"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: self_test_ok}
+    parameter_sets:
+      - {name: pack_11p1v, params: {pack_voltage_v: 11.1}, expect: {self_test_ok: 1.0}}
+      - {name: pack_8p0v, params: {pack_voltage_v: 8.0}, expect: {self_test_ok: 0.0}}
+    metrics:
+      - {name: self_test_ok, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-FUNC-002
+    dut: batterylab_bms
+    category: bms
+    title: 电压采集精度
+    requirement_ids: [REQ-BMS-02]
+    purpose: 用标准源验证单体电压采集误差
+    equipment: [标准电压源, 高精度数字万用表]
+    wiring: "标准源逐通道注入 3.0-4.2 V，读 BMS 上报值"
+    conditions: {ambient_temperature_c: 25.0, points: [3.6, 3.8, 4.0]}
+    steps:
+      - 逐点注入并记录 BMS 读数
+      - 计算误差并与 ±5 mV 比较
+    acceptance: "±5 mV@25 °C（Datasheet）"
+    judgement_basis: "BQ76922 Datasheet p.7；3.837 mV 是外部前端模型，不是直采实测"
+    verification_layer: hardware
+    measurement: {kind: hardware}
+    blocked_reason: "需标准电压源与校准设备；模型不得生成采集精度 PASS"
+    metrics:
+      - {name: cell_voltage_error_mv, unit: mV, limits: {min: -5.0, max: 5.0}}
+    hardware_required: true
+
+  - id: BMS-FUNC-003
+    dut: batterylab_bms
+    category: bms
+    title: 电流采集精度
+    requirement_ids: [REQ-BMS-03]
+    purpose: 用标准电流源验证充放电电流采集误差
+    equipment: [可编程直流电源, 电子负载, 高精度分流器]
+    wiring: "标准电流回路串入 BMS Shunt"
+    conditions: {points_a: [-2.0, 0.0, 2.0]}
+    steps:
+      - 逐点加载并记录 BMS 读数
+      - 与标准表比较
+    acceptance: "按当前 BOM ≤±1% FS（36.666 mA 模型值仅作参考）"
+    judgement_basis: "current_sensing.yaml + 阶段二精度报告"
+    verification_layer: hardware
+    measurement: {kind: hardware}
+    blocked_reason: "需标准电流源与分流器；当前 BOM Shunt 为 F 档 ±1.0%"
+    metrics:
+      - {name: current_error_ma, unit: mA, limits: {min: -20.0, max: 20.0}}
+    hardware_required: true
+
+  - id: BMS-FUNC-004
+    dut: batterylab_bms
+    category: bms
+    title: 电芯均衡启动判据
+    requirement_ids: [REQ-BMS-04]
+    purpose: 验证 ≥4.10 V 且压差 ≥30 mV 才开启均衡
+    equipment: [电芯模拟器]
+    wiring: "三路电芯模拟器独立可调"
+    conditions: {ambient_temperature_c: 25.0}
+    steps:
+      - 设置不同单体组合，读取均衡标志
+    acceptance: "满足判据开启，否则关闭"
+    judgement_basis: "protection_config.yaml balancing 段"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: balancing_enabled}
+    parameter_sets:
+      - {name: delta_100mv, params: {cell_max_v: 4.20, cell_min_v: 4.10}, expect: {balancing_enabled: 1.0}}
+      - {name: delta_10mv, params: {cell_max_v: 4.20, cell_min_v: 4.19}, expect: {balancing_enabled: 0.0}}
+      - {name: below_start, params: {cell_max_v: 4.05, cell_min_v: 3.90}, expect: {balancing_enabled: 0.0}}
+    metrics:
+      - {name: balancing_enabled, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-FUNC-005
+    dut: batterylab_bms
+    category: bms
+    title: 均衡电流
+    requirement_ids: [REQ-BMS-04]
+    purpose: 验证 100 Ω 被动均衡电流
+    equipment: [电芯模拟器, 数字万用表]
+    wiring: "DMM 串入均衡电阻支路"
+    conditions: {cell_voltage_v: 4.20}
+    steps:
+      - 强制开启均衡，测量均衡电流
+    acceptance: "30-50 mA"
+    judgement_basis: "I=V/(100+0.04) Ω；限值为工程判定范围"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: balancing_current_a, cell_voltage_v: 4.20}
+    metrics:
+      - {name: balancing_current_a, unit: A, limits: {min: 0.030, max: 0.050}}
+    hardware_required: false
+
+  - id: BMS-FUNC-006
+    dut: batterylab_bms
+    category: bms
+    title: 温度采样
+    requirement_ids: [REQ-BMS-05]
+    purpose: 验证 0-60 °C 温度采样误差
+    equipment: [恒温槽, 标准温度计]
+    wiring: "NTC 置于恒温槽，读 BMS 温度"
+    conditions: {points_c: [0, 25, 45, 60]}
+    steps:
+      - 逐点稳定 10 min 后读数
+      - 与标准温度计比较
+    acceptance: "≤±2 °C"
+    judgement_basis: "ntc_config.yaml 量程 0-60 °C；容差为测试工程限值"
+    verification_layer: hardware
+    measurement: {kind: hardware}
+    blocked_reason: "需恒温槽与标准温度计；模型不能替代温度采样实测"
+    metrics:
+      - {name: temperature_error_c, unit: °C, limits: {min: -2.0, max: 2.0}}
+    hardware_required: true
+
+  - id: BMS-PROT-001
+    dut: batterylab_bms
+    category: protection
+    title: 单体过压触发
+    requirement_ids: [REQ-BMS-06]
+    purpose: 验证 4.25 V 过压触发（含边界与异常值）
+    equipment: [电芯模拟器]
+    wiring: "单体通道注入可调电压"
+    conditions: {ambient_temperature_c: 25.0}
+    steps:
+      - 分别注入 4.24 / 4.25 / 4.26 V
+      - 读取保护标志
+    acceptance: "≥4.25 V 触发；<4.25 V 不触发"
+    judgement_basis: "protection_config.yaml cell_overvoltage_trip_v"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: cell_overvoltage_trip}
+    parameter_sets:
+      - {name: below_4p24v, params: {cell_voltage_v: 4.24}, expect: {cell_overvoltage_trip: 0.0}}
+      - {name: at_4p25v, params: {cell_voltage_v: 4.25}, expect: {cell_overvoltage_trip: 1.0}}
+      - {name: above_4p26v, params: {cell_voltage_v: 4.26}, expect: {cell_overvoltage_trip: 1.0}}
+    metrics:
+      - {name: cell_overvoltage_trip, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-PROT-002
+    dut: batterylab_bms
+    category: protection
+    title: 单体过压恢复
+    requirement_ids: [REQ-BMS-06]
+    purpose: 验证 4.15 V 释放阈值
+    equipment: [电芯模拟器]
+    wiring: "同 BMS-PROT-001"
+    conditions: {ambient_temperature_c: 25.0}
+    steps:
+      - 注入 4.16 / 4.15 / 4.10 V
+      - 读取保护标志
+    acceptance: "≤4.15 V 释放"
+    judgement_basis: "protection_config.yaml cell_overvoltage_release_v"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: cell_overvoltage_release}
+    parameter_sets:
+      - {name: above_4p16v, params: {cell_voltage_v: 4.16}, expect: {cell_overvoltage_release: 0.0}}
+      - {name: at_4p15v, params: {cell_voltage_v: 4.15}, expect: {cell_overvoltage_release: 1.0}}
+      - {name: below_4p10v, params: {cell_voltage_v: 4.10}, expect: {cell_overvoltage_release: 1.0}}
+    metrics:
+      - {name: cell_overvoltage_release, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-PROT-003
+    dut: batterylab_bms
+    category: protection
+    title: 单体欠压触发
+    requirement_ids: [REQ-BMS-07]
+    purpose: 验证 2.80 V 欠压触发
+    equipment: [电芯模拟器]
+    wiring: "同 BMS-PROT-001"
+    conditions: {ambient_temperature_c: 25.0}
+    steps:
+      - 注入 2.81 / 2.80 / 2.70 V
+    acceptance: "≤2.80 V 触发"
+    judgement_basis: "protection_config.yaml cell_undervoltage_trip_v"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: cell_undervoltage_trip}
+    parameter_sets:
+      - {name: above_2p81v, params: {cell_voltage_v: 2.81}, expect: {cell_undervoltage_trip: 0.0}}
+      - {name: at_2p80v, params: {cell_voltage_v: 2.80}, expect: {cell_undervoltage_trip: 1.0}}
+      - {name: below_2p70v, params: {cell_voltage_v: 2.70}, expect: {cell_undervoltage_trip: 1.0}}
+    metrics:
+      - {name: cell_undervoltage_trip, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-PROT-004
+    dut: batterylab_bms
+    category: protection
+    title: 单体欠压恢复
+    requirement_ids: [REQ-BMS-07]
+    purpose: 验证 3.00 V 释放阈值
+    equipment: [电芯模拟器]
+    wiring: "同 BMS-PROT-001"
+    conditions: {ambient_temperature_c: 25.0}
+    steps:
+      - 注入 2.99 / 3.00 / 3.10 V
+    acceptance: "≥3.00 V 释放"
+    judgement_basis: "protection_config.yaml cell_undervoltage_release_v"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: cell_undervoltage_release}
+    parameter_sets:
+      - {name: below_2p99v, params: {cell_voltage_v: 2.99}, expect: {cell_undervoltage_release: 0.0}}
+      - {name: at_3p00v, params: {cell_voltage_v: 3.00}, expect: {cell_undervoltage_release: 1.0}}
+      - {name: above_3p10v, params: {cell_voltage_v: 3.10}, expect: {cell_undervoltage_release: 1.0}}
+    metrics:
+      - {name: cell_undervoltage_release, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-PROT-005
+    dut: batterylab_bms
+    category: protection
+    title: 充电过流保护
+    requirement_ids: [REQ-BMS-08]
+    purpose: 验证 1.50 A 充电过流触发
+    equipment: [可编程直流电源]
+    wiring: "充电电流回路串入 BMS"
+    conditions: {ambient_temperature_c: 25.0}
+    steps:
+      - 注入 1.49 / 1.50 / 1.60 A
+    acceptance: "≥1.50 A 触发"
+    judgement_basis: "protection_config.yaml charge_overcurrent_trip_a"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: charge_overcurrent_trip}
+    parameter_sets:
+      - {name: at_1p49a, params: {current_a: 1.49}, expect: {charge_overcurrent_trip: 0.0}}
+      - {name: at_1p50a, params: {current_a: 1.50}, expect: {charge_overcurrent_trip: 1.0}}
+      - {name: at_1p60a, params: {current_a: 1.60}, expect: {charge_overcurrent_trip: 1.0}}
+    metrics:
+      - {name: charge_overcurrent_trip, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-PROT-006
+    dut: batterylab_bms
+    category: protection
+    title: 放电过流保护
+    requirement_ids: [REQ-BMS-09]
+    purpose: 验证 4.00 A 放电过流触发
+    equipment: [电子负载]
+    wiring: "放电回路串入 BMS"
+    conditions: {ambient_temperature_c: 25.0}
+    steps:
+      - 注入 3.99 / 4.00 / 4.50 A
+    acceptance: "≥4.00 A 触发"
+    judgement_basis: "protection_config.yaml discharge_overcurrent_trip_a"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: discharge_overcurrent_trip}
+    parameter_sets:
+      - {name: at_3p99a, params: {current_a: 3.99}, expect: {discharge_overcurrent_trip: 0.0}}
+      - {name: at_4p00a, params: {current_a: 4.00}, expect: {discharge_overcurrent_trip: 1.0}}
+      - {name: at_4p50a, params: {current_a: 4.50}, expect: {discharge_overcurrent_trip: 1.0}}
+    metrics:
+      - {name: discharge_overcurrent_trip, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-PROT-007
+    dut: batterylab_bms
+    category: protection
+    title: 短路保护
+    requirement_ids: [REQ-BMS-10]
+    purpose: 验证 8.00 A 短路阈值
+    equipment: [电子负载, 示波器]
+    wiring: "低阻短路回路，分流器接示波器"
+    conditions: {ambient_temperature_c: 25.0}
+    steps:
+      - 注入 7.99 / 8.00 / 9.00 A
+    acceptance: "≥8.00 A 触发"
+    judgement_basis: "protection_config.yaml short_circuit_trip_a"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: short_circuit_trip}
+    parameter_sets:
+      - {name: at_7p99a, params: {current_a: 7.99}, expect: {short_circuit_trip: 0.0}}
+      - {name: at_8p00a, params: {current_a: 8.00}, expect: {short_circuit_trip: 1.0}}
+      - {name: at_9p00a, params: {current_a: 9.00}, expect: {short_circuit_trip: 1.0}}
+    metrics:
+      - {name: short_circuit_trip, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-PROT-008
+    dut: batterylab_bms
+    category: protection
+    title: 过温保护
+    requirement_ids: [REQ-BMS-11]
+    purpose: 验证 65 °C 过温触发
+    equipment: [恒温槽]
+    wiring: "NTC 置于恒温槽"
+    conditions: {points_c: [64.9, 65.0, 70.0]}
+    steps:
+      - 逐点升温并读取保护标志
+    acceptance: "≥65 °C 触发"
+    judgement_basis: "protection_config.yaml over_temperature_trip_c（需外推）"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: over_temperature_trip}
+    parameter_sets:
+      - {name: at_64p9c, params: {temperature_c: 64.9}, expect: {over_temperature_trip: 0.0}}
+      - {name: at_65p0c, params: {temperature_c: 65.0}, expect: {over_temperature_trip: 1.0}}
+      - {name: at_70p0c, params: {temperature_c: 70.0}, expect: {over_temperature_trip: 1.0}}
+    metrics:
+      - {name: over_temperature_trip, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-PROT-009
+    dut: batterylab_bms
+    category: protection
+    title: 过温恢复
+    requirement_ids: [REQ-BMS-11]
+    purpose: 验证 55 °C 释放
+    equipment: [恒温槽]
+    wiring: "同 BMS-PROT-008"
+    conditions: {points_c: [56.0, 55.0]}
+    steps:
+      - 注入 56 / 55 °C
+    acceptance: "≤55 °C 释放"
+    judgement_basis: "protection_config.yaml over_temperature_release_c"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: over_temperature_release}
+    parameter_sets:
+      - {name: at_56c, params: {temperature_c: 56.0}, expect: {over_temperature_release: 0.0}}
+      - {name: at_55c, params: {temperature_c: 55.0}, expect: {over_temperature_release: 1.0}}
+    metrics:
+      - {name: over_temperature_release, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-PROT-010
+    dut: batterylab_bms
+    category: protection
+    title: 充电温度窗口
+    requirement_ids: [REQ-BMS-12]
+    purpose: 验证 0-45 °C 外禁止充电
+    equipment: [恒温槽]
+    wiring: "同 BMS-PROT-008"
+    conditions: {points_c: [-1.0, 0.0, 45.0, 46.0]}
+    steps:
+      - 逐点读取充电禁止标志
+    acceptance: "窗口外禁止充电"
+    judgement_basis: "protection_config.yaml charge_temperature_min/max_c"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: charge_temperature_inhibit}
+    parameter_sets:
+      - {name: at_minus1c, params: {temperature_c: -1.0}, expect: {charge_temperature_inhibit: 1.0}}
+      - {name: at_0c, params: {temperature_c: 0.0}, expect: {charge_temperature_inhibit: 0.0}}
+      - {name: at_45c, params: {temperature_c: 45.0}, expect: {charge_temperature_inhibit: 0.0}}
+      - {name: at_46c, params: {temperature_c: 46.0}, expect: {charge_temperature_inhibit: 1.0}}
+    metrics:
+      - {name: charge_temperature_inhibit, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: BMS-PROT-011
+    dut: batterylab_bms
+    category: protection
+    title: 保护确认延时
+    requirement_ids: [REQ-BMS-13]
+    purpose: 验证各保护延时配置与去抖逻辑
+    equipment: [电芯模拟器, 示波器]
+    wiring: "保护触发信号接示波器"
+    conditions: {ambient_temperature_c: 25.0}
+    steps:
+      - 分别读取 OV/UV/OCP/SC/OT 延时
+    acceptance: "OV 50 ms、UV 100 ms、放电 OCP 200 ms、充电 OCP 500 ms、SC 5 ms、OT 2 s"
+    judgement_basis: "protection_config.yaml timing 段（允许 ±1 ms 配置误差）"
+    verification_layer: model
+    measurement: {kind: model, adapter: bms}
+    params: {metric: protection_delay_s}
+    parameter_sets:
+      - {name: overvoltage, params: {kind: overvoltage}, limits: {protection_delay_s: {min: 0.049, max: 0.051}}}
+      - {name: undervoltage, params: {kind: undervoltage}, limits: {protection_delay_s: {min: 0.099, max: 0.101}}}
+      - {name: discharge_overcurrent, params: {kind: discharge_overcurrent}, limits: {protection_delay_s: {min: 0.199, max: 0.201}}}
+      - {name: charge_overcurrent, params: {kind: charge_overcurrent}, limits: {protection_delay_s: {min: 0.499, max: 0.501}}}
+      - {name: short_circuit, params: {kind: short_circuit}, limits: {protection_delay_s: {min: 0.004, max: 0.006}}}
+      - {name: over_temperature, params: {kind: over_temperature}, limits: {protection_delay_s: {min: 1.999, max: 2.001}}}
+    metrics:
+      - {name: protection_delay_s, unit: s, limits: {min: 0.049, max: 0.051}}
+    hardware_required: false
+
+  # ==================================================================
+  # BatteryLab Charger
+  # ==================================================================
+  - id: CHG-FUNC-001
+    dut: batterylab_charger
+    category: basic
+    title: 上电与关断
+    requirement_ids: [REQ-CHG-01]
+    purpose: 验证使能/关闭时充电输出状态
+    equipment: [可编程直流电源, 电子负载]
+    wiring: "18 V 输入，输出接 3S 电池模拟负载"
+    conditions: {vin: 18.0}
+    steps:
+      - 使能充电，读取输出电压
+      - 关闭使能，读取输出电压
+    acceptance: "使能 12.15 V；关闭 0 V"
+    judgement_basis: "charger_config.yaml 控制逻辑"
+    verification_layer: model
+    measurement: {kind: model, adapter: charger}
+    params: {metric: output_off_v}
+    parameter_sets:
+      - {name: enabled, params: {output_enabled: true}, expect: {vout: 12.15}}
+      - {name: disabled, params: {output_enabled: false}, expect: {vout: 0.0}}
+    metrics:
+      - {name: vout, unit: V, limits: {min: 12.09, max: 12.21}}
+    hardware_required: false
+
+  - id: CHG-FUNC-002
+    dut: batterylab_charger
+    category: basic
+    title: 输入电压工作范围
+    requirement_ids: [REQ-CHG-02]
+    purpose: 验证 16-20 V 工作、15 V 不工作
+    equipment: [可编程直流电源]
+    wiring: "VIN 可调"
+    conditions: {points_v: [15.0, 16.0, 18.0, 20.0]}
+    steps:
+      - 逐点设置输入并读取工作标志
+    acceptance: "16-20 V 工作；15 V 不工作"
+    judgement_basis: "charger_config.yaml 设计工作范围"
+    verification_layer: model
+    measurement: {kind: model, adapter: charger}
+    params: {metric: input_range_ok}
+    parameter_sets:
+      - {name: vin_15v, params: {vin: 15.0}, expect: {input_range_ok: 0.0}}
+      - {name: vin_16v, params: {vin: 16.0}, expect: {input_range_ok: 1.0}}
+      - {name: vin_18v, params: {vin: 18.0}, expect: {input_range_ok: 1.0}}
+      - {name: vin_20v, params: {vin: 20.0}, expect: {input_range_ok: 1.0}}
+    metrics:
+      - {name: input_range_ok, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: false
+
+  - id: CHG-FUNC-003
+    dut: batterylab_charger
+    category: charging
+    title: 恒压充电精度
+    requirement_ids: [REQ-CHG-03]
+    purpose: 验证 CV 阶段电压 12.15 V ±0.5%
+    equipment: [电池模拟器, 数字万用表]
+    wiring: "输出接 3S 电池模拟器"
+    conditions: {vin: 18.0, initial_soc: 0.85}
+    steps:
+      - 运行 CC-CV 模型至 CV 阶段
+      - 统计 CV 阶段平均/峰值电压
+    acceptance: "12.09-12.21 V"
+    judgement_basis: "charger_config.yaml CV 目标 + BQ24610 VFB ±0.5%"
+    verification_layer: model
+    measurement: {kind: model, adapter: charger}
+    params: {metric: profile}
+    metrics:
+      - {name: cv_voltage_v, unit: V, limits: {min: 12.09, max: 12.21}}
+      - {name: peak_voltage_v, unit: V, limits: {min: 0.0, max: 12.21}}
+    hardware_required: false
+
+  - id: CHG-FUNC-004
+    dut: batterylab_charger
+    category: charging
+    title: 恒流充电精度
+    requirement_ids: [REQ-CHG-04]
+    purpose: 验证 CC 阶段电流 1.0 A ±5%
+    equipment: [电池模拟器, 数字万用表]
+    wiring: "同 CHG-FUNC-003"
+    conditions: {vin: 18.0, initial_soc: 0.10}
+    steps:
+      - 运行 CC-CV 模型
+      - 统计 CC 阶段平均电流
+    acceptance: "0.95-1.05 A"
+    judgement_basis: "charger_config.yaml constant_current_a；±5% 为测试工程容差"
+    verification_layer: model
+    measurement: {kind: model, adapter: charger}
+    params: {metric: cc_current_a}
+    metrics:
+      - {name: cc_current_a, unit: A, limits: {min: 0.95, max: 1.05}}
+    hardware_required: false
+
+  - id: CHG-FUNC-005
+    dut: batterylab_charger
+    category: charging
+    title: CV 阶段电压峰值
+    requirement_ids: [REQ-CHG-03]
+    purpose: 验证充电全过程电压不超 12.21 V
+    equipment: [电池模拟器, 示波器]
+    wiring: "同 CHG-FUNC-003"
+    conditions: {vin: 18.0, initial_soc: 0.10}
+    steps:
+      - 运行全充电轨迹并取峰值
+    acceptance: "≤12.21 V"
+    judgement_basis: "CV 目标 +0.5% 上限"
+    verification_layer: model
+    measurement: {kind: model, adapter: charger}
+    params: {metric: cv_peak_voltage_v}
+    metrics:
+      - {name: cv_peak_voltage_v, unit: V, limits: {min: 0.0, max: 12.21}}
+    hardware_required: false
+
+  - id: CHG-FUNC-006
+    dut: batterylab_charger
+    category: charging
+    title: CC→CV 切换
+    requirement_ids: [REQ-CHG-05]
+    purpose: 验证 CC 到 CV 的有序切换
+    equipment: [电池模拟器, 数据记录仪]
+    wiring: "同 CHG-FUNC-003"
+    conditions: {vin: 18.0, initial_soc: 0.10}
+    steps:
+      - 记录切换时刻与电流/电压连续性
+    acceptance: "切换时间在 (0, 14400] s 内且无电压断开"
+    judgement_basis: "charger_config.yaml 控制逻辑 + 103_system_design_review"
+    verification_layer: model
+    measurement: {kind: model, adapter: charger}
+    params: {metric: cc_cv_transition_s}
+    metrics:
+      - {name: cc_cv_transition_s, unit: s, limits: {min: 1.0, max: 14400.0}}
+    hardware_required: false
+
+  - id: CHG-FUNC-007
+    dut: batterylab_charger
+    category: charging
+    title: 充电终止
+    requirement_ids: [REQ-CHG-06]
+    purpose: 验证电流降至 0.1 A 并保持 60 s 后终止
+    equipment: [电池模拟器, 数据记录仪]
+    wiring: "同 CHG-FUNC-003"
+    conditions: {vin: 18.0, initial_soc: 0.10}
+    steps:
+      - 运行完整充电轨迹
+      - 读取终止时刻电流
+    acceptance: "终止电流 ≤0.11 A"
+    judgement_basis: "charger_config.yaml termination_current_a/hold"
+    verification_layer: model
+    measurement: {kind: model, adapter: charger}
+    params: {metric: termination_current_a}
+    metrics:
+      - {name: termination_current_a, unit: A, limits: {min: 0.0, max: 0.11}}
+    hardware_required: false
+
+  - id: CHG-FUNC-008
+    dut: batterylab_charger
+    category: charging
+    title: 最大充电时间
+    requirement_ids: [REQ-CHG-07]
+    purpose: 验证充电时间不超过 4 h
+    equipment: [电池模拟器, 数据记录仪]
+    wiring: "同 CHG-FUNC-003"
+    conditions: {vin: 18.0, initial_soc: 0.10}
+    steps:
+      - 运行完整充电轨迹并记录总时间
+    acceptance: "≤14400 s"
+    judgement_basis: "charger_config.yaml maximum_charge_time_s"
+    verification_layer: model
+    measurement: {kind: model, adapter: charger}
+    params: {metric: charge_time_s}
+    metrics:
+      - {name: charge_time_s, unit: s, limits: {min: 1.0, max: 14400.0}}
+    hardware_required: false
+
+  - id: CHG-FUNC-009
+    dut: batterylab_charger
+    category: charging
+    title: 软启动
+    requirement_ids: [REQ-CHG-08]
+    purpose: 验证 1 ms 软启动峰值不超过 CC 设定
+    equipment: [示波器, 电流探头]
+    wiring: "电流探头测充电电流"
+    conditions: {vin: 18.0}
+    steps:
+      - 读取软启动峰值电流与软启动时间
+    acceptance: "峰值 ≤1.05 A；时间 1 ms"
+    judgement_basis: "charger_config.yaml soft_start_time_s"
+    verification_layer: model
+    measurement: {kind: model, adapter: charger}
+    params: {metric: soft_start_peak_current_a}
+    metrics:
+      - {name: soft_start_peak_current_a, unit: A, limits: {min: 0.0, max: 1.05}}
+      - {name: soft_start_time_s, unit: s, limits: {min: 0.0009, max: 0.0011}}
+    hardware_required: false
+
+  - id: CHG-PROT-001
+    dut: batterylab_charger
+    category: protection
+    title: 输入欠压/过压保护
+    requirement_ids: [REQ-CHG-09]
+    purpose: 验证输入异常时充电停止
+    equipment: [可编程直流电源]
+    wiring: "VIN 可调"
+    conditions: {vin_sweep: 0-30}
+    steps:
+      - 下调至 UV 点、上调至 OV 点，记录动作与恢复
+    acceptance: "按 BQ24610 器件规格动作"
+    judgement_basis: "器件工作范围不是本项目实测保护动作"
+    verification_layer: hardware
+    measurement: {kind: hardware}
+    blocked_reason: "需真实充电板；模型只有工作范围判断，无保护动作时序"
+    metrics:
+      - {name: input_protection_ok, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: true
+
+  - id: CHG-PROT-002
+    dut: batterylab_charger
+    category: protection
+    title: 电池反接保护
+    requirement_ids: [REQ-CHG-10]
+    purpose: 验证电池反接无损坏
+    equipment: [可编程直流电源, 电池模拟器]
+    wiring: "电池端反接"
+    conditions: {}
+    steps:
+      - 反接电池端 30 s，检查电流与器件温度
+    acceptance: "无损坏、无反灌"
+    judgement_basis: "PCB 评审要求；无硬件不可验证"
+    verification_layer: hardware
+    measurement: {kind: hardware}
+    blocked_reason: "反接应力与保护器件行为必须硬件验证"
+    metrics:
+      - {name: reverse_protection_ok, unit: "1/0", limits: {min: 1.0, max: 1.0}}
+    hardware_required: true
+
+  - id: CHG-PROT-003
+    dut: batterylab_charger
+    category: protection
+    title: 电池过压保护
+    requirement_ids: [REQ-CHG-11]
+    purpose: 验证电池过压时停止充电
+    equipment: [电池模拟器, 示波器]
+    wiring: "电池模拟器可调"
+    conditions: {points_v: [12.6, 12.75, 13.0]}
+    steps:
+      - 逐点升高电池电压，记录充电停止点
+    acceptance: "设计要求；当前配置未给出阈值"
+    judgement_basis: "charger_config.yaml 未定义电池 OVP，禁止判 PASS"
+    verification_layer: blocked
+    measurement: {kind: blocked}
+    blocked_reason: "设计未给出电池过压保护阈值，需先完成设计评审"
+    metrics:
+      - {name: battery_ovp_trip_v, unit: V, limits: {min: 12.6, max: 13.5}}
+    hardware_required: true

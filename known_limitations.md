@@ -2,9 +2,19 @@
 
 本文件如实记录 BatteryLab 两块四层 PCB 及整个作品集的工程局限。
 **不得为了美化作品集而删除或淡化以下内容。**
+三项目统一版见 [docs/final_acceptance/Known_Limitations.md](docs/final_acceptance/Known_Limitations.md)。
 
 > 明确禁止的表述：**Production Ready、Hardware Validated**。
 > 本项目是个人工程研究原型，未经过任何正式投产或硬件验证。
+
+## 0. 阻断级缺陷：V2 存在 12 个 SINGLE_NODE_NET
+
+- BMS V2：5 个（REGIN/BREG 无外部供电；LD/PACK、ALERT、CFETOFF/DFETOFF 单端）。
+- Charger V2：7 个（VCC、CE、ACDRV、BATDRV、STAT1、STAT2、PG 单端）。
+- ERC 将这些报为 `isolated_pin_label` 警告而不是 error，因此 **ERC 0 错误不等于可上电**。
+- 已生成 V3 原理图补齐 18 个供电/检测/使能/状态器件，`isolated_pin_label` 12→0；
+  **V3 PCB 尚未布局布线，V2 制造候选板仍不可投板/上电**。
+- 证据：[BatteryLab/docs/stage2/10_Blocking_Defect_Repair_Record.md](BatteryLab/docs/stage2/10_Blocking_Defect_Repair_Record.md)。
 
 ## 1. 布线状态
 
@@ -23,6 +33,8 @@
 - 但仍存在 **109 项警告**：BMS 59 项、充电器 50 项（`endpoint_off_grid`、`isolated_pin_label`、
   `lib_symbol_issues`）。
 - 这些警告已在 `BatteryLab/hardware/eda/review/schematic_warning_review.csv` 中逐条分类。
+- **V3 原理图已把其中 12 条 `isolated_pin_label` 降为 0**，但 `endpoint_off_grid` 与
+  符号库提示仍保留；V2 的 109 条警告作为缺陷证据保留，不删除。
 - **分类归档不等于问题全部消除**，部分警告反映符号/连线规范问题仍未彻底解决。
 
 ## 4. 安装孔导致的一致性差异

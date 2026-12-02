@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "id": "CHG-PROT-003",
+    "dut": "batterylab_charger",
+    "category": "protection",
+    "title": "电池过压保护",
+    "requirement_ids": [
+      "REQ-CHG-11"
+    ],
+    "purpose": "验证电池过压时停止充电",
+    "equipment": [
+      "电池模拟器",
+      "示波器"
+    ],
+    "wiring": "电池模拟器可调",
+    "conditions": {
+      "points_v": [
+        12.6,
+        12.75,
+        13.0
+      ]
+    },
+    "steps": [
+      "逐点升高电池电压，记录充电停止点"
+    ],
+    "acceptance": "设计要求；当前配置未给出阈值",
+    "judgement_basis": "charger_config.yaml 未定义电池 OVP，禁止判 PASS",
+    "verification_layer": "blocked",
+    "measurement": {
+      "kind": "blocked",
+      "adapter": null,
+      "key": null
+    },
+    "hardware_required": true,
+    "blocked_reason": "设计未给出电池过压保护阈值，需先完成设计评审",
+    "issue_id": null,
+    "metrics": [
+      {
+        "name": "battery_ovp_trip_v",
+        "unit": "V",
+        "limits": {
+          "min": 12.6,
+          "max": 13.5
+        }
+      }
+    ]
+  }
+}

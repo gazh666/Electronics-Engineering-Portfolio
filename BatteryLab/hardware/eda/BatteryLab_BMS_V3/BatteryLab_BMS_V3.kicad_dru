@@ -1,0 +1,10 @@
+(version 1)
+(rule "signal routing minimum 0.18mm"
+	(constraint track_width (min 0.18mm))
+	(condition "A.Type == 'Track'"))
+(rule "U1 QFN-32 0.4mm fine pitch"
+	(condition "A.memberOfFootprint('U1') && B.memberOfFootprint('U1')")
+	(constraint clearance (min 0.15mm)))
+(rule "SENSE_N Kelvin escape 0.15mm"
+	(condition "A.NetName == 'SENSE_N'")
+	(constraint track_width (min 0.15mm)))

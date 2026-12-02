@@ -1,0 +1,1696 @@
+(export
+	(version "E")
+	(design
+		(source "D:\\桌面\\kaifa\\PowerLab\\hardware\\kicad\\powerlab_buck.kicad_sch")
+		(date "2026-12-02T11:27:05")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "powerlab_buck.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "CCOMP")
+			(value "10nF")
+			(footprint "C_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a97ac5f7-d239-47e7-8874-55954f32c81e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "CCOMP2")
+			(value "100pF")
+			(footprint "C_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "81003fb1-3d84-4602-99d4-d9c88e6ed3df")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "CIN1")
+			(value "47uF")
+			(footprint "C_1210_3225Metric")
+			(fields
+				(field
+					(name "Footprint") "C_1210_3225Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f6df847f-d095-4769-b897-d08482041ccd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "CIN2")
+			(value "47uF")
+			(footprint "C_1210_3225Metric")
+			(fields
+				(field
+					(name "Footprint") "C_1210_3225Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a5a01d3b-c7ab-4009-8de4-88f7db0ca9e3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "COUT1")
+			(value "330uF")
+			(footprint "CP_Radial_D6.3mm_P2.50mm")
+			(fields
+				(field
+					(name "Footprint") "CP_Radial_D6.3mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7f380118-73c7-4dc1-87d0-1eb060725283")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "COUT2")
+			(value "330uF")
+			(footprint "CP_Radial_D6.3mm_P2.50mm")
+			(fields
+				(field
+					(name "Footprint") "CP_Radial_D6.3mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f81f9e07-1482-4922-9456-66a9984bf000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "CRC")
+			(value "1nF")
+			(footprint "C_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7bf3e94e-8cd4-48a2-a301-b381d425c32a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "CSS")
+			(value "10nF")
+			(footprint "C_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ce842ab2-2c0a-4fbe-8519-44bbf1a01fe6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "SBR2A40P1")
+			(footprint "D_PowerDI-123")
+			(fields
+				(field
+					(name "Footprint") "D_PowerDI-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7a445cbc-16b6-439c-80de-000e93b4927e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "VIN/GND")
+			(footprint "TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "CONN2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f9db8423-a4cf-4167-9170-a1caa2bdec50")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "VOUT/GND")
+			(footprint "TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "CONN2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "05377bb5-3aaa-4365-90ee-ccba1225623c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L1")
+			(value "47uH")
+			(footprint "L_12x12mm_H8mm")
+			(fields
+				(field
+					(name "Footprint") "L_12x12mm_H8mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "L")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1dce3fc6-275f-4616-93e2-5096f3f55461")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "DMP3010LK3")
+			(footprint "TO-252-2")
+			(fields
+				(field
+					(name "Footprint") "TO-252-2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "Q_PMOS")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6cfb60ce-7009-4b81-9653-23a6256f44c2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RCOMP")
+			(value "10k")
+			(footprint "R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "98ea86f8-ea14-4c4c-b322-5ff3b1cbcd30")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RFB1")
+			(value "61.9k")
+			(footprint "R_0805_2012Metric")
+			(fields
+				(field
+					(name "Footprint") "R_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2ae636d2-639b-44d7-984b-23c3272d8a6f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RFB2")
+			(value "10k")
+			(footprint "R_0805_2012Metric")
+			(fields
+				(field
+					(name "Footprint") "R_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b65c5fdd-a2a0-4647-864c-5c7a73c45fdc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RG")
+			(value "10R")
+			(footprint "R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5535c2ac-c271-4b20-8a3e-80fc451df9d9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RGPULL")
+			(value "100k")
+			(footprint "R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00c18db6-1866-421e-88e5-72e77a2bce66")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RISNS")
+			(value "25mR")
+			(footprint "R_2512_6332Metric")
+			(fields
+				(field
+					(name "Footprint") "R_2512_6332Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e4b80b56-b579-4507-83c7-ac1eb6c90ddb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RRC")
+			(value "100k")
+			(footprint "R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "79597036-24bc-4946-bf7d-4cc9db349530")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TVS1")
+			(value "SMBJ24A")
+			(footprint "D_SMB-SMC_Universal_Handsoldering")
+			(fields
+				(field
+					(name "Footprint") "D_SMB-SMC_Universal_Handsoldering")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "TVS")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0fe585d5-78f6-451e-933e-cb5eff6bdee2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "TPS40200")
+			(footprint "SOIC-8_3.9x4.9mm_P1.27mm")
+			(fields
+				(field
+					(name "Footprint") "SOIC-8_3.9x4.9mm_P1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PL")
+				(part "IC8")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "powerlab_buck")
+			)
+			(property
+				(name "Sheetfile")
+				(value "powerlab_buck.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3e4e7bf1-2717-41bf-89bb-e5870ea4d7f9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "PL")
+			(part "C")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Value")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PL")
+			(part "CONN2")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Value")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PL")
+			(part "D")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Value")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PL")
+			(part "IC8")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Value")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "RC")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "SS")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "COMP")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "FB")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "GDRV")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "ISNS")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "VDD")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "PL")
+			(part "L")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Value")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PL")
+			(part "Q_PMOS")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Value")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PL")
+			(part "R")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Value")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PL")
+			(part "TVS")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Value")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "PL")
+			(uri "${KIPRJMOD}/powerlab.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "COMP")
+			(class "Default")
+			(node
+				(ref "CCOMP2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RCOMP")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "COMP_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "COMP_RC")
+			(class "Default")
+			(node
+				(ref "CCOMP")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RCOMP")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "FB")
+			(class "Default")
+			(node
+				(ref "CCOMP")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "CCOMP2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RFB1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RFB2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "FB_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "4")
+			(name "GATE")
+			(class "Default")
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RG")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RGPULL")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "GDRV")
+			(class "Default")
+			(node
+				(ref "RG")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "GDRV_6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "6")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "CIN1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "CIN2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "COUT1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "COUT2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "CRC")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "CSS")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RFB2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TVS1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "GND_5")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "7")
+			(name "ISNS")
+			(class "Default")
+			(node
+				(ref "RGPULL")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RISNS")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "ISNS_7")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "8")
+			(name "RC")
+			(class "Default")
+			(node
+				(ref "CRC")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RRC")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "RC_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "SS")
+			(class "Default")
+			(node
+				(ref "CSS")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "SS_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "SW")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "VIN")
+			(class "Default")
+			(node
+				(ref "CIN1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "CIN2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RISNS")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RRC")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TVS1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "VDD_8")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "12")
+			(name "VOUT")
+			(class "Default")
+			(node
+				(ref "COUT1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "COUT2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RFB1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+	)
+)

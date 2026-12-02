@@ -1,0 +1,333 @@
+# 需求登记表：Requirement ID → Test Case ID → DFMEA
+#
+# 每个关键设计要求必须至少关联一个可执行测试或明确的人工/硬件测试。
+# 需求来源逐条写明，不允许无来源限值。
+
+version: "1.0"
+
+requirements:
+  # ---------------- PowerLab Buck ----------------
+  - id: REQ-PL-01
+    dut: powerlab_buck
+    title: 输入 9-16 V，输出 5 V / 2 A
+    specification: "VIN 9/12/16 V；VOUT 4.75-5.25 V；IOUT 0-2 A"
+    source: "PowerLab/docs/Design_Specification.md 第 2 节"
+    verification: test
+    test_cases: [PL-FUNC-001, PL-FUNC-002, PL-FUNC-003, PL-FUNC-004, PL-FUNC-005]
+    dfmea_ids: [DFMEA-PL-01]
+  - id: REQ-PL-02
+    dut: powerlab_buck
+    title: 输出电压精度 ±5%
+    specification: "4.75-5.25 V"
+    source: "PowerLab/docs/Design_Specification.md 第 2 节"
+    verification: test
+    test_cases: [PL-FUNC-003]
+    dfmea_ids: [DFMEA-PL-09]
+  - id: REQ-PL-03
+    dut: powerlab_buck
+    title: 输出纹波 ≤50 mVpp
+    specification: "ripple_vpp ≤ 0.05 V"
+    source: "PowerLab/docs/Design_Specification.md 第 2 节"
+    verification: test
+    test_cases: [PL-FUNC-008]
+    dfmea_ids: [DFMEA-PL-05]
+  - id: REQ-PL-04
+    dut: powerlab_buck
+    title: 2 A 效率 ≥88%（85 °C）
+    specification: "efficiency ≥ 88%"
+    source: "PowerLab/docs/Design_Specification.md 第 2 节"
+    verification: test
+    test_cases: [PL-FUNC-009]
+    dfmea_ids: [DFMEA-PL-02]
+  - id: REQ-PL-05
+    dut: powerlab_buck
+    title: 负载 1→2 A 偏差 ≤0.30 V，恢复 ≤10 ms
+    specification: "deviation ≤0.30 V；recovery ≤10 ms"
+    source: "PowerLab/configs/transient_limits.yaml"
+    verification: test
+    test_cases: [PL-DYN-003, PL-DYN-004, PL-DYN-005, PL-DYN-006, PL-DYN-007]
+    dfmea_ids: [DFMEA-PL-04]
+  - id: REQ-PL-06
+    dut: powerlab_buck
+    title: 输入 12↔9/16 V 阶跃偏差 ≤0.50 V
+    specification: "deviation ≤0.50 V；recovery ≤15 ms"
+    source: "PowerLab/configs/transient_limits.yaml"
+    verification: test
+    test_cases: [PL-DYN-008, PL-DYN-009]
+    dfmea_ids: [DFMEA-PL-07]
+  - id: REQ-PL-07
+    dut: powerlab_buck
+    title: 软启动过冲 ≤10%
+    specification: "overshoot ≤10%；峰值电感电流 ≤4 A"
+    source: "PowerLab/configs/transient_limits.yaml"
+    verification: test
+    test_cases: [PL-DYN-001, PL-DYN-002]
+    dfmea_ids: [DFMEA-PL-03]
+  - id: REQ-PL-08
+    dut: powerlab_buck
+    title: 相位裕度 ≥45°
+    specification: "PM ≥45°"
+    source: "PowerLab/configs/transient_limits.yaml"
+    verification: test
+    test_cases: [PL-DYN-010]
+    dfmea_ids: [DFMEA-PL-08]
+  - id: REQ-PL-09
+    dut: powerlab_buck
+    title: 增益裕度 ≥6 dB
+    specification: "GM ≥6 dB"
+    source: "PowerLab/configs/transient_limits.yaml"
+    verification: hardware
+    test_cases: [PL-DYN-011]
+    dfmea_ids: [DFMEA-PL-08]
+  - id: REQ-PL-10
+    dut: powerlab_buck
+    title: 结温 ≤125 °C（85 °C、2 A）
+    specification: "Tj(Q1) ≤125 °C；Tj(D1) ≤125 °C"
+    source: "PowerLab/docs/Design_Specification.md 第 2 节"
+    verification: test
+    test_cases: [PL-THERM-001]
+    dfmea_ids: [DFMEA-PL-10]
+  - id: REQ-PL-11
+    dut: powerlab_buck
+    title: 输入欠压保护（UVLO 4.25 V）
+    specification: "VIN < UVLO 时关闭输出"
+    source: "PowerLab/docs/Design_Specification.md 第 6 节"
+    verification: hardware
+    test_cases: [PL-PROT-001]
+    dfmea_ids: [DFMEA-PL-06]
+  - id: REQ-PL-12
+    dut: powerlab_buck
+    title: 输出过压保护
+    specification: "设计要求；当前设计缺失独立 OVP"
+    source: "PowerLab/docs/Design_Specification.md 第 6 节"
+    verification: hardware
+    test_cases: [PL-PROT-002]
+    dfmea_ids: [DFMEA-PL-11]
+  - id: REQ-PL-13
+    dut: powerlab_buck
+    title: 输出过流保护
+    specification: "25 mΩ 检测 + TPS40200 限流，阈值待确认"
+    source: "PowerLab/docs/Design_Specification.md 第 6 节"
+    verification: hardware
+    test_cases: [PL-PROT-003]
+    dfmea_ids: [DFMEA-PL-12]
+  - id: REQ-PL-14
+    dut: powerlab_buck
+    title: 输出短路保护
+    specification: "短路后无器件损坏并可恢复"
+    source: "PowerLab/docs/Design_Specification.md 第 6 节"
+    verification: hardware
+    test_cases: [PL-PROT-004]
+    dfmea_ids: [DFMEA-PL-13]
+  - id: REQ-PL-15
+    dut: powerlab_buck
+    title: 过温保护
+    specification: "设计要求；当前设计无 NTC/关断"
+    source: "PowerLab/docs/Design_Specification.md 第 6 节"
+    verification: hardware
+    test_cases: [PL-PROT-005]
+    dfmea_ids: [DFMEA-PL-10]
+  - id: REQ-PL-16
+    dut: powerlab_buck
+    title: 输入/负载调整率 ≤1%
+    specification: "line/load regulation ≤1%"
+    source: "由输出 ±5% 目标推导的测试工程限值"
+    verification: test
+    test_cases: [PL-FUNC-006, PL-FUNC-007]
+    dfmea_ids: [DFMEA-PL-09]
+
+  # ---------------- BatteryLab BMS ----------------
+  - id: REQ-BMS-01
+    dut: batterylab_bms
+    title: 上电自检与组端电压窗口
+    specification: "9.0-12.6 V 内自检通过"
+    source: "BatteryLab/configs/battery_system.yaml"
+    verification: test
+    test_cases: [BMS-FUNC-001]
+    dfmea_ids: [DFMEA-BMS-01]
+  - id: REQ-BMS-02
+    dut: batterylab_bms
+    title: 单体电压采集精度
+    specification: "BQ76922 直采 ±5 mV@25 °C、±10 mV@0-60 °C（Datasheet）"
+    source: "BatteryLab/docs/stage2/03_Analog_Accuracy_Report.md"
+    verification: hardware
+    test_cases: [BMS-FUNC-002]
+    dfmea_ids: [DFMEA-BMS-02]
+  - id: REQ-BMS-03
+    dut: batterylab_bms
+    title: 电流采集精度
+    specification: "目标 ≤±1% 满量程；当前 BOM F 档 Shunt 模型 36.666 mA"
+    source: "BatteryLab/configs/current_sensing.yaml + 阶段二精度报告"
+    verification: hardware
+    test_cases: [BMS-FUNC-003]
+    dfmea_ids: [DFMEA-BMS-03]
+  - id: REQ-BMS-04
+    dut: batterylab_bms
+    title: 被动均衡启动判据与电流
+    specification: "≥4.10 V 且压差 ≥30 mV；100 Ω 均衡"
+    source: "BatteryLab/configs/protection_config.yaml balancing 段"
+    verification: test
+    test_cases: [BMS-FUNC-004, BMS-FUNC-005]
+    dfmea_ids: [DFMEA-BMS-04]
+  - id: REQ-BMS-05
+    dut: batterylab_bms
+    title: 温度采样精度
+    specification: "NTC 0-60 °C；需恒温槽实测"
+    source: "BatteryLab/configs/ntc_config.yaml"
+    verification: hardware
+    test_cases: [BMS-FUNC-006]
+    dfmea_ids: [DFMEA-BMS-05]
+  - id: REQ-BMS-06
+    dut: batterylab_bms
+    title: 单体过压保护 4.25 V / 恢复 4.15 V / 50 ms
+    specification: "trip 4.25 V，release 4.15 V，delay 50 ms"
+    source: "BatteryLab/configs/protection_config.yaml"
+    verification: test
+    test_cases: [BMS-PROT-001, BMS-PROT-002]
+    dfmea_ids: [DFMEA-BMS-06]
+  - id: REQ-BMS-07
+    dut: batterylab_bms
+    title: 单体欠压保护 2.80 V / 恢复 3.00 V / 100 ms
+    specification: "trip 2.80 V，release 3.00 V，delay 100 ms"
+    source: "BatteryLab/configs/protection_config.yaml"
+    verification: test
+    test_cases: [BMS-PROT-003, BMS-PROT-004]
+    dfmea_ids: [DFMEA-BMS-07]
+  - id: REQ-BMS-08
+    dut: batterylab_bms
+    title: 充电过流保护 1.50 A / 恢复 1.30 A
+    specification: "trip 1.50 A，release 1.30 A，delay 500 ms"
+    source: "BatteryLab/configs/protection_config.yaml"
+    verification: test
+    test_cases: [BMS-PROT-005]
+    dfmea_ids: [DFMEA-BMS-08]
+  - id: REQ-BMS-09
+    dut: batterylab_bms
+    title: 放电过流保护 4.00 A / 恢复 3.60 A
+    specification: "trip 4.00 A，release 3.60 A，delay 200 ms"
+    source: "BatteryLab/configs/protection_config.yaml"
+    verification: test
+    test_cases: [BMS-PROT-006]
+    dfmea_ids: [DFMEA-BMS-09]
+  - id: REQ-BMS-10
+    dut: batterylab_bms
+    title: 短路保护 8.00 A / 5 ms
+    specification: "trip 8.00 A，delay 5 ms"
+    source: "BatteryLab/configs/protection_config.yaml"
+    verification: test
+    test_cases: [BMS-PROT-007]
+    dfmea_ids: [DFMEA-BMS-10]
+  - id: REQ-BMS-11
+    dut: batterylab_bms
+    title: 过温保护 65 °C / 恢复 55 °C / 2 s
+    specification: "trip 65 °C，release 55 °C"
+    source: "BatteryLab/configs/protection_config.yaml"
+    verification: test
+    test_cases: [BMS-PROT-008, BMS-PROT-009]
+    dfmea_ids: [DFMEA-BMS-11]
+  - id: REQ-BMS-12
+    dut: batterylab_bms
+    title: 充电温度窗口 0-45 °C
+    specification: "窗口外禁止充电"
+    source: "BatteryLab/configs/protection_config.yaml"
+    verification: test
+    test_cases: [BMS-PROT-010]
+    dfmea_ids: [DFMEA-BMS-11]
+  - id: REQ-BMS-13
+    dut: batterylab_bms
+    title: 保护确认延时
+    specification: "OV 50 ms、UV 100 ms、OCP 200/500 ms、SC 5 ms、OT 2 s"
+    source: "BatteryLab/configs/protection_config.yaml timing 段"
+    verification: test
+    test_cases: [BMS-PROT-011]
+    dfmea_ids: [DFMEA-BMS-06]
+
+  # ---------------- BatteryLab Charger ----------------
+  - id: REQ-CHG-01
+    dut: batterylab_charger
+    title: 上电/关断
+    specification: "使能时输出 CV 目标，关闭时输出 0"
+    source: "BatteryLab/configs/charger_config.yaml"
+    verification: test
+    test_cases: [CHG-FUNC-001]
+    dfmea_ids: [DFMEA-CHG-01]
+  - id: REQ-CHG-02
+    dut: batterylab_charger
+    title: 输入电压工作范围
+    specification: "设计工作 16-20 V（器件 5-28 V）"
+    source: "BatteryLab/configs/charger_config.yaml power_stage.input_voltage_v"
+    verification: test
+    test_cases: [CHG-FUNC-002]
+    dfmea_ids: [DFMEA-CHG-02]
+  - id: REQ-CHG-03
+    dut: batterylab_charger
+    title: 恒压 12.15 V ±0.5%
+    specification: "12.09-12.21 V"
+    source: "BatteryLab/configs/charger_config.yaml + BQ24610 VFB ±0.5%"
+    verification: test
+    test_cases: [CHG-FUNC-003, CHG-FUNC-005]
+    dfmea_ids: [DFMEA-CHG-03]
+  - id: REQ-CHG-04
+    dut: batterylab_charger
+    title: 恒流 1.0 A
+    specification: "0.95-1.05 A（工程判定容差 ±5%）"
+    source: "BatteryLab/configs/charger_config.yaml charging.constant_current_a"
+    verification: test
+    test_cases: [CHG-FUNC-004]
+    dfmea_ids: [DFMEA-CHG-04]
+  - id: REQ-CHG-05
+    dut: batterylab_charger
+    title: CC→CV 平滑切换
+    specification: "切换过程无电压超调"
+    source: "BatteryLab/docs/103_system_design_review.md"
+    verification: test
+    test_cases: [CHG-FUNC-006]
+    dfmea_ids: [DFMEA-CHG-05]
+  - id: REQ-CHG-06
+    dut: batterylab_charger
+    title: 终止电流 0.1 A / 保持 60 s
+    specification: "I ≤0.1 A 持续 60 s 终止"
+    source: "BatteryLab/configs/charger_config.yaml"
+    verification: test
+    test_cases: [CHG-FUNC-007]
+    dfmea_ids: [DFMEA-CHG-06]
+  - id: REQ-CHG-07
+    dut: batterylab_charger
+    title: 最大充电时间 4 h
+    specification: "≤14400 s"
+    source: "BatteryLab/configs/charger_config.yaml"
+    verification: test
+    test_cases: [CHG-FUNC-008]
+    dfmea_ids: [DFMEA-CHG-07]
+  - id: REQ-CHG-08
+    dut: batterylab_charger
+    title: 软启动 1 ms
+    specification: "峰值电流不超过 CC 设定"
+    source: "BatteryLab/configs/charger_config.yaml"
+    verification: test
+    test_cases: [CHG-FUNC-009]
+    dfmea_ids: [DFMEA-CHG-08]
+  - id: REQ-CHG-09
+    dut: batterylab_charger
+    title: 输入欠压/过压保护
+    specification: "BQ24610 器件工作范围 5-28 V，需硬件验证动作"
+    source: "BatteryLab/configs/charger_config.yaml"
+    verification: hardware
+    test_cases: [CHG-PROT-001]
+    dfmea_ids: [DFMEA-CHG-09]
+  - id: REQ-CHG-10
+    dut: batterylab_charger
+    title: 电池反接保护
+    specification: "反接无损坏"
+    source: "BatteryLab/docs/stage2/05_PCB_Design_Review.md"
+    verification: hardware
+    test_cases: [CHG-PROT-002]
+    dfmea_ids: [DFMEA-CHG-10]
+  - id: REQ-CHG-11
+    dut: batterylab_charger
+    title: 电池过压保护
+    specification: "阈值未在设计中给出"
+    source: "BatteryLab/configs/charger_config.yaml（未定义）"
+    verification: hardware
+    test_cases: [CHG-PROT-003]
+    dfmea_ids: [DFMEA-CHG-11]

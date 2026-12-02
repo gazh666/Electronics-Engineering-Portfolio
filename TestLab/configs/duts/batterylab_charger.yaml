@@ -1,0 +1,97 @@
+# BatteryLab CC-CV 充电板（BQ24610）规格
+#
+# 来源：
+#   BatteryLab/configs/charger_config.yaml
+#   BatteryLab/configs/battery_system.yaml
+#   BatteryLab/configs/protection_config.yaml
+#   BatteryLab/docs/52_stage6_baseline_review.md
+#   BatteryLab/docs/103_system_design_review.md
+#
+# 边界：全部为教学设计假设，不是真实电芯充电规范，也不是 BQ24610 出厂参数。
+
+id: batterylab_charger
+name: BatteryLab 3S CC-CV 充电板（BQ24610）
+project: BatteryLab
+family: charger
+
+source:
+  evidence_level: project_assumption
+  hardware_verified: false
+  spec_files:
+    - BatteryLab/configs/charger_config.yaml
+    - BatteryLab/configs/battery_system.yaml
+    - BatteryLab/configs/protection_config.yaml
+    - BatteryLab/docs/52_stage6_baseline_review.md
+    - BatteryLab/docs/103_system_design_review.md
+  verification_refs:
+    - BatteryLab/results/stage6
+    - BatteryLab/docs/stage2/05_PCB_Design_Review.md
+    - BatteryLab/docs/stage2/11_KiCad10_API_Compatibility_and_V3_Closure.md
+    - BatteryLab/hardware/eda/BatteryLab_Charger_V3/release/unconnected_nets.csv
+  pcb_version: V3
+  pcb_status: "Charger V3: 376 走线 / 58 过孔 / DRC 0 error / 1 unconnected (HIDRV_GATE)；不可投板"
+
+input:
+  min_v: 16.0
+  nominal_v: 18.0
+  max_v: 20.0
+
+output:
+  min_v: 9.0
+  nominal_v: 12.15
+  max_v: 12.75
+  rated_current_a: 1.0
+  max_current_a: 1.5
+
+switching_frequency_hz: 100000.0
+
+protection:
+  input_undervoltage_v: 5.0
+  input_overvoltage_v: 28.0
+  battery_overvoltage_v: null
+  charge_overcurrent_a: 1.5
+  over_temperature_protection: false
+  source: "BatteryLab/configs/charger_config.yaml + BQ24610 Datasheet 输入范围（5-28 V）"
+  notes:
+    - "BQ24610 输入 UV/OV 为器件工作范围，不是本项目实测保护动作"
+    - "电池过压保护阈值未在本工程设计中给出，标 hardware_required"
+
+thermal:
+  operating_min_c: 0.0
+  operating_max_c: 45.0
+  max_junction_c: 125.0
+  note: "0-45 °C 为允许充电温度窗口，来自 protection_config.yaml"
+
+model_parameters:
+  series_cells: 3
+  constant_current_a: 1.0
+  constant_voltage_v: 12.15
+  termination_current_a: 0.1
+  termination_hold_s: 60.0
+  maximum_charge_time_s: 14400.0
+  soft_start_time_s: 0.001
+  precharge_enabled: false
+  automatic_restart_enabled: false
+  inductance_h: 0.0001
+  capacitance_f: 0.00022
+  inductor_dcr_ohm: 0.05
+  capacitor_esr_ohm: 0.03
+  path_resistance_ohm: 0.03
+  mosfet_rds_on_ohm: 0.02
+  pack_internal_resistance_ohm: 0.2276
+  cell_capacity_ah: 2.0280827046460144
+  cell_ocv_min_v: 3.0
+  cell_ocv_max_v: 4.2
+  initial_soc: 0.10
+  ocv_model: "linear_ocv_3p0_to_4p2（教学假设）"
+
+test_limits:
+  input_test_v: 18.0
+  charge_current_test_a: 1.0
+  ambient_temperature_c: 25.0
+
+notes:
+  - "OCV 线性模型只用于验证 CC-CV 控制逻辑，不能替代真实电芯特性。"
+  - "V3 Charger 仍有 1 条未连接网络 HIDRV_GATE（U2.21 → Q3.4），原因见 docs/stage2/11 第 4 节；PCB 不可投板。"
+  - "V3 PCB 仅为工程设计原型，未投板、未上电、未来料检验。"
+  - "真实硬件验证状态：NOT_VERIFIED。"

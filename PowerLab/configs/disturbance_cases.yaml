@@ -33,6 +33,13 @@ loads:
     steps:
       - {time_s: 0.005, current_a: 2.0}
 
+  load_step_2a_to_0p5a:
+    load_type: constant_current
+    initial_current_a: 2.0
+    transition_s: 1.0e-5
+    steps:
+      - {time_s: 0.005, current_a: 0.5}
+
   load_step_fast_1us:
     load_type: constant_current
     initial_current_a: 1.0

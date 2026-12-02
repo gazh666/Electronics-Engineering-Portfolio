@@ -1,5 +1,16 @@
 # 证据索引（每个数字都能落到文件）
 
+## 最新联合验收（2026-12-02）
+
+| 项目 | 最新结果 | 证据 |
+|---|---|---|
+| PowerLab | 876 passed；94.88% / 10.12 mVpp / 0.203 V | `PowerLab/docs/Verification_Report.md`、`results/hardware_*` |
+| BatteryLab | 605 passed；58 引脚 0 不一致；V3 原理图 isolated 12→0；V3 PCB：BMS 361 线/63 孔/0 未连接，Charger 376 线/58 孔/**1 未连接（HIDRV_GATE OPEN）** | `BatteryLab/docs/stage2/10_Blocking_Defect_Repair_Record.md`、`BatteryLab/docs/stage2/11_KiCad10_API_Compatibility_and_V3_Closure.md`、`BatteryLab/hardware/eda/BatteryLab_*_V3/release/` |
+| TestLab | 568 passed；94 条执行；通过率 95.12%；覆盖 70% | `TestLab/results/stage2/stage2_final_20261202/` |
+| 联合结论 | ACCEPTED WITH LIMITATIONS | `docs/final_acceptance/Engineering_Final_Audit.md` |
+
+> 下文 594/557 为历史阶段快照，保留不覆盖；最新数以本节为准。
+
 ## BatteryLab
 
 | 指标 | 数值 | 文件 |

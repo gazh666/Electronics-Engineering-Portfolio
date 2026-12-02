@@ -1,0 +1,231 @@
+{
+  "instrument_specs": {
+    "dmm_voltage_10v": {
+      "name": "6.5 位 DMM，10 V 量程",
+      "range": 10.0,
+      "resolution_v": 1e-06,
+      "gain_ppm": 35.0,
+      "offset_v": 5e-06,
+      "noise_rms_v": 2e-05,
+      "note": "虚拟仪器规格；噪声为注入值，不是实测"
+    },
+    "dmm_current_5a": {
+      "name": "6.5 位 DMM，5 A 量程",
+      "range": 5.0,
+      "resolution_a": 1e-05,
+      "gain_ppm": 80.0,
+      "offset_a": 0.0002,
+      "noise_rms_a": 0.0003,
+      "note": "虚拟仪器规格；噪声为注入值，不是实测"
+    },
+    "psu_setpoint": {
+      "name": "可编程电源设定",
+      "gain_ppm": 500.0,
+      "offset_v": 0.005,
+      "note": "按 0.05% + 5 mV 假设"
+    },
+    "load_setpoint": {
+      "name": "电子负载设定",
+      "gain_ppm": 1000.0,
+      "offset_a": 0.002,
+      "note": "按 0.1% + 2 mA 假设"
+    },
+    "temp_probe": {
+      "name": "温度采集（K 型 + 采集卡）",
+      "offset_c": 1.0,
+      "gain_ppm": 0.0,
+      "note": "未接入真实温度设备，仅用于预算模板"
+    }
+  },
+  "budgets": [
+    {
+      "metric": "vout",
+      "value": 5.0,
+      "unit": "V",
+      "contributions": [
+        {
+          "source": "DMM 增益",
+          "type": "B",
+          "std": 0.00010103629710818452,
+          "distribution": "rectangular",
+          "note": ""
+        },
+        {
+          "source": "DMM 偏置",
+          "type": "B",
+          "std": 2.8867513459481293e-06,
+          "distribution": "rectangular",
+          "note": ""
+        },
+        {
+          "source": "DMM 分辨率",
+          "type": "B",
+          "std": 5.773502691896258e-07,
+          "distribution": "rectangular",
+          "note": ""
+        },
+        {
+          "source": "DMM 噪声",
+          "type": "A",
+          "std": 2e-05,
+          "distribution": "normal",
+          "note": "虚拟噪声，非实测"
+        },
+        {
+          "source": "电源设定",
+          "type": "B",
+          "std": 0.002886751345948129,
+          "distribution": "rectangular",
+          "note": ""
+        },
+        {
+          "source": "ADC 量化",
+          "type": "B",
+          "std": 4.4048329863710466e-05,
+          "distribution": "rectangular",
+          "note": ""
+        }
+      ],
+      "combined_std": 0.002888925507640707,
+      "expanded_u_k2": 0.005777851015281414,
+      "expanded_u_k2_percent": 0.11555702030562828
+    },
+    {
+      "metric": "iout",
+      "value": 2.0,
+      "unit": "A",
+      "contributions": [
+        {
+          "source": "DMM 增益",
+          "type": "B",
+          "std": 9.237604307034013e-05,
+          "distribution": "rectangular",
+          "note": ""
+        },
+        {
+          "source": "DMM 偏置",
+          "type": "B",
+          "std": 0.00011547005383792517,
+          "distribution": "rectangular",
+          "note": ""
+        },
+        {
+          "source": "DMM 分辨率",
+          "type": "B",
+          "std": 5.773502691896259e-06,
+          "distribution": "rectangular",
+          "note": ""
+        },
+        {
+          "source": "DMM 噪声",
+          "type": "A",
+          "std": 0.0003,
+          "distribution": "normal",
+          "note": "虚拟噪声，非实测"
+        },
+        {
+          "source": "负载设定",
+          "type": "B",
+          "std": 0.0011547005383792516,
+          "distribution": "rectangular",
+          "note": ""
+        },
+        {
+          "source": "Shunt 容差",
+          "type": "B",
+          "std": 0.011547005383792516,
+          "distribution": "rectangular",
+          "note": "按 F 档 ±1.0%"
+        }
+      ],
+      "combined_std": 0.011609417154477079,
+      "expanded_u_k2": 0.023218834308954158,
+      "expanded_u_k2_percent": 1.160941715447708
+    },
+    {
+      "metric": "temperature",
+      "value": 25.0,
+      "unit": "°C",
+      "contributions": [
+        {
+          "source": "探头偏置",
+          "type": "B",
+          "std": 0.5773502691896258,
+          "distribution": "rectangular",
+          "note": ""
+        },
+        {
+          "source": "采集分辨率",
+          "type": "B",
+          "std": 0.05773502691896258,
+          "distribution": "rectangular",
+          "note": ""
+        },
+        {
+          "source": "冷端补偿",
+          "type": "B",
+          "std": 0.2886751345948129,
+          "distribution": "rectangular",
+          "note": ""
+        }
+      ],
+      "combined_std": 0.6480740698407862,
+      "expanded_u_k2": 1.2961481396815724,
+      "expanded_u_k2_percent": 5.1845925587262895
+    }
+  ],
+  "repeatability": {
+    "seed": 20261202,
+    "samples": 30,
+    "nominal_v": 5.0,
+    "mean_v": 4.999727041155427,
+    "std_v": 0.0027945690780873914,
+    "repeatability_2sigma_v": 0.005589138156174783,
+    "max_abs_error_v": 0.005516920224877708,
+    "source": "virtual_instrument_noise",
+    "warning": "虚拟噪声注入，不是真实仪器重复性实验",
+    "values": [
+      4.999869735334881,
+      5.001095177817442,
+      5.004780365592295,
+      4.994969018957517,
+      5.004264738956572,
+      5.00185101122419,
+      4.999796682853725,
+      4.99641433540517,
+      4.998481833468159,
+      4.997158272399884,
+      4.997047463067564,
+      4.999492272666891,
+      5.002226457285384,
+      4.995827066362214,
+      4.994483079775122,
+      4.9972303790486325,
+      4.9974361178424065,
+      4.998262501239979,
+      4.9995039644491435,
+      5.003625734252689,
+      5.000010295651547,
+      5.0001406343599415,
+      4.9999163350142215,
+      5.0015435488521,
+      5.003296195373775,
+      5.00316483980921,
+      5.001878540980287,
+      4.996589793744476,
+      5.001844919983647,
+      4.999609922893718
+    ]
+  },
+  "long_run": {
+    "cycles": 200,
+    "seed": 20261203,
+    "first_mean_v": 5.000015739598,
+    "last_mean_v": 5.000292009314432,
+    "drift_v": 0.0003035104017188317,
+    "max_deviation_v": 0.0003258968656778549,
+    "source": "virtual_instrument_noise",
+    "warning": "虚拟长时间运行，不是硬件老化/温漂实验"
+  },
+  "scope": "虚拟仪器规格与注入噪声；未接入真实仪器，不构成真实测量不确定度评定"
+}

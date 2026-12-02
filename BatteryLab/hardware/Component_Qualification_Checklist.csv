@@ -1,0 +1,14 @@
+﻿item,requirement,evidence,status,formally_approved,note
+BQ76922,3S 引脚定义/寄存器/OTP,Datasheet SLUSE86A + 引脚矩阵,DATASHEET_VERIFIED,NO,正式认定必须以来料检验与上板测试记录为前提
+BQ24610,充电电压/电流/定时公式,Datasheet SLUS892D + 设计计算,DATASHEET_VERIFIED,NO,正式认定必须以来料检验与上板测试记录为前提
+CSD18540Q5B,Rds/Qg/Rθ 与热降额,Datasheet SLPS488B + 热分析,DATASHEET_VERIFIED,NO,正式认定必须以来料检验与上板测试记录为前提
+CSD17578Q5A,Buck 高边损耗,Datasheet SLPS526 + 热分析,DATASHEET_VERIFIED,NO,正式认定必须以来料检验与上板测试记录为前提
+CSD17581Q5A,同步整流损耗,Datasheet SLPS630 + 热分析,DATASHEET_VERIFIED,NO,正式认定必须以来料检验与上板测试记录为前提
+WSL2010R0100FEA,TCR/功率/容差,Datasheet 30100 + 误差预算,DATASHEET_VERIFIED_TC_DEVIATION,NO,正式认定必须以来料检验与上板测试记录为前提
+SRN6045-220M,Isat/Irms/DCR,Datasheet SRN6045 + 设计计算,DATASHEET_VERIFIED,NO,正式认定必须以来料检验与上板测试记录为前提
+Yageo/Murata/Samsung 阻容,实际 MPN 与 Datasheet 归档,本地未归档,DATASHEET_PENDING,NO,正式认定必须以来料检验与上板测试记录为前提
+Molex 连接器,额定电流/接触电阻,本地未归档,DATASHEET_PENDING,NO,正式认定必须以来料检验与上板测试记录为前提
+Nexperia BAT54,自举二极管参数,本地未归档,DATASHEET_PENDING,NO,正式认定必须以来料检验与上板测试记录为前提
+全部器件,来料检验（外观/丝印/尺寸/电参数）,未采购,NOT_VERIFIED,NO,正式认定必须以来料检验与上板测试记录为前提
+全部器件,上板焊接与功能测试,未制板,NOT_VERIFIED,NO,正式认定必须以来料检验与上板测试记录为前提
+关键器件,温度循环/老化,未执行,NOT_VERIFIED,NO,正式认定必须以来料检验与上板测试记录为前提
