@@ -173,7 +173,9 @@
 | 4 条 FAIL | PowerLab 动态项 PL-DYN-003/004/008/009（未改限值） |
 | 12 条 BLOCKED | 无样机/仪器，**未因 PCB 布线完成而转 PASS** |
 
-**证据入口**：[HTML 测试报告](TestLab/reports/stage2/stage2_v3_20261202/report.html) ·
+**证据入口**：[HTML 测试报告](TestLab/reports/stage2/stage2_v3_20261202/report.html)
+（GitHub 不渲染 HTML：点 **Raw** 下载后本地打开；静态截图见
+[dashboard](TestLab/assets/screenshots/dashboard.jpg)）·
 [summary.json](TestLab/reports/stage2/stage2_v3_20261202/summary.json) ·
 [需求追溯矩阵](TestLab/docs/Requirement_Traceability.xlsx) ·
 [DFMEA 测试映射](TestLab/docs/DFMEA_Test_Mapping.xlsx) ·
